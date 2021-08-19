@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31424.327
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{6E9FB537-894E-4066-B6F4-EC1E1A23A3D9}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PerfectFit.API", "PerfectFit.API\PerfectFit.API.csproj", "{5DEA5664-C971-4F6B-9D57-EA4724D89E59}"
+	ProjectSection(ProjectDependencies) = postProject
+		{CC437B68-4632-4274-985A-3F9D6DF9B96E} = {CC437B68-4632-4274-985A-3F9D6DF9B96E}
+	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PerfectFit.Domain", "PerfectFit.Domain\PerfectFit.Domain.csproj", "{A1859EA2-AB2F-4999-B3F9-439E7021C168}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PerfectFit.Persistence", "PerfectFit.Persistence\PerfectFit.Persistence.csproj", "{CC437B68-4632-4274-985A-3F9D6DF9B96E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Client", "Client", "{D465119E-5C5A-4368-A6DA-A55AFF63C1FB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{43653AC8-04BD-4A74-8F3A-B904E85B4756}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5DEA5664-C971-4F6B-9D57-EA4724D89E59}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5DEA5664-C971-4F6B-9D57-EA4724D89E59}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5DEA5664-C971-4F6B-9D57-EA4724D89E59}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5DEA5664-C971-4F6B-9D57-EA4724D89E59}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1859EA2-AB2F-4999-B3F9-439E7021C168}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1859EA2-AB2F-4999-B3F9-439E7021C168}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1859EA2-AB2F-4999-B3F9-439E7021C168}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1859EA2-AB2F-4999-B3F9-439E7021C168}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CC437B68-4632-4274-985A-3F9D6DF9B96E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC437B68-4632-4274-985A-3F9D6DF9B96E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CC437B68-4632-4274-985A-3F9D6DF9B96E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CC437B68-4632-4274-985A-3F9D6DF9B96E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5DEA5664-C971-4F6B-9D57-EA4724D89E59} = {6E9FB537-894E-4066-B6F4-EC1E1A23A3D9}
+		{A1859EA2-AB2F-4999-B3F9-439E7021C168} = {6E9FB537-894E-4066-B6F4-EC1E1A23A3D9}
+		{CC437B68-4632-4274-985A-3F9D6DF9B96E} = {6E9FB537-894E-4066-B6F4-EC1E1A23A3D9}
+		{D465119E-5C5A-4368-A6DA-A55AFF63C1FB} = {6E9FB537-894E-4066-B6F4-EC1E1A23A3D9}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4B511AE4-5F2E-4276-BEFD-A24645594021}
+	EndGlobalSection
+EndGlobal

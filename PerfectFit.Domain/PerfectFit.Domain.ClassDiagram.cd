@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="FullSignature">
+  <Class Name="PerfectFit.Domain.Common.Entity">
+    <Position X="16" Y="6.5" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAgAAAgAAAAAAAAAAAAIAAAAAAAAAAAiA=</HashCode>
+      <FileName>Common\Entity.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Common.Value&lt;T&gt;">
+    <Position X="12.5" Y="0.5" Width="3.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAoAAAAAAAAAAAAIAAAAAAAAAAAiA=</HashCode>
+      <FileName>Common\Value.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Accounts.Account">
+    <Position X="18.75" Y="9.5" Width="5.75" />
+    <TypeIdentifier>
+      <HashCode>QgAAAgAAQEIAACAAAiAAQIAgAICAAAQCAACABgCAAIA=</HashCode>
+      <FileName>Entities\Accounts\Account.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Accounts.RefreshToken">
+    <Position X="10" Y="3" Width="4" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAgAAAAAAA=</HashCode>
+      <FileName>Entities\Accounts\RefreshToken.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.CalorieTrackers.CalorieTracker">
+    <Position X="30.25" Y="9.5" Width="4" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEA=</HashCode>
+      <FileName>Entities\CalorieTrackers\CalorieTracker.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.CalorieTrackers.MealCalorieTracker">
+    <Position X="31" Y="12.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\CalorieTrackers\MealCalorieTracker.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Coaches.Coach">
+    <Position X="0.75" Y="9.5" Width="4.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAAAAAgAACAIAAAAAAAAACAAABAAAAAA=</HashCode>
+      <FileName>Entities\Coaches\Coach.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Foods.Food">
+    <Position X="15.75" Y="9.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAQQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Foods\Food.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Foods.Nutrient">
+    <Position X="14.75" Y="3" Width="3.75" />
+    <TypeIdentifier>
+      <HashCode>IAAAAAAAAAAAAAAAIAAAABAAAAAAABAAAAAAAAAEAAA=</HashCode>
+      <FileName>Entities\Foods\Nutrient.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.MealPlans.Meal">
+    <Position X="0.5" Y="3" Width="3.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAAAAAAAIAAAAAAQAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\MealPlans\Meal.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.MealPlans.MealPlan">
+    <Position X="25.25" Y="9.5" Width="4.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAAAAgAAAAAgAACAYAAAAAAAAAAABAAAAAAAA=</HashCode>
+      <FileName>Entities\MealPlans\MealPlan.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.MealPlans.Serving">
+    <Position X="19.25" Y="3" Width="3.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAIAAAAACAAAAAAAAAAAAAAgAAAAA=</HashCode>
+      <FileName>Entities\MealPlans\Serving.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Ratings.CoachRating">
+    <Position X="11" Y="12.25" Width="4" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAABAAAAAAAAAAgAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Ratings\CoachRating.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Ratings.MealPlanRating">
+    <Position X="5.75" Y="12.25" Width="4.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAQAAAAAAAgAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Ratings\MealPlanRating.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Ratings.Rating">
+    <Position X="9.25" Y="9.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAEA=</HashCode>
+      <FileName>Entities\Ratings\Rating.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Shared.Anthropometry">
+    <Position X="4.75" Y="3" Width="4.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABAAAAAAAIAAAAAAAACAAAAAAACACAAAAAAA=</HashCode>
+      <FileName>Entities\Shared\Anthropometry.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Shared.PersonalInformation">
+    <Position X="23.5" Y="3" Width="4.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAICAIAAAAAQAAAAAAAACAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Shared\PersonalInformation.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Extensions.GuardExtensions" Collapsed="true">
+    <Position X="35.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAAAABAAAAAAAAAAAAAgAAAAAAAAAAEAA=</HashCode>
+      <FileName>Extensions\GuardExtensions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Enum Name="PerfectFit.Domain.Entities.MealPlans.Enums.DaysOfWeek" Collapsed="true">
+    <Position X="35.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAIAACAAAAAAAAAAACAAIACAIAAAAAAAAAEAAAA=</HashCode>
+      <FileName>Entities\MealPlans\Enums\DaysOfWeek.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="PerfectFit.Domain.Entities.MealPlans.Enums.MealType" Collapsed="true">
+    <Position X="37" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgAAAAAAAAAAAAEAAAAAAABAAAAAAAAAAAAAAAAEA=</HashCode>
+      <FileName>Entities\MealPlans\Enums\MealType.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

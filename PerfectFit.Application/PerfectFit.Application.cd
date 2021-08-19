@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="FullSignature">
+  <Class Name="PerfectFit.Application.Models.JwtSettings">
+    <Position X="4.5" Y="3.75" Width="3.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAAAQAAEAAAAAEAAAAAAUAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\JwtSettings.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Application.Services.AccountService">
+    <Position X="15" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAABAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Services\AccountService.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Application.Services.TokenGenerator" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="1.25" Width="7.5" />
+    <TypeIdentifier>
+      <HashCode>IAAAEAAAAAAAAEAAAAAAAAAAAACAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Services\TokenGenerator.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="PerfectFit.Application.Services.TokenValidator" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="3.75" Width="3.75" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAAAAAAAAAAAAAAAAAAAAACAACAAAAAAAAAAABA=</HashCode>
+      <FileName>Services\TokenValidator.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="PerfectFit.Application.DependencyInjection">
+    <Position X="12.5" Y="0.5" Width="8" />
+    <TypeIdentifier>
+      <HashCode>IAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DependencyInjection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="PerfectFit.Application.Contracts.Services.ITokenGenerator">
+    <Position X="8.25" Y="1.25" Width="3.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAACAAAA=</HashCode>
+      <FileName>Contracts\Services\ITokenGenerator.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="PerfectFit.Application.Contracts.Services.ITokenValidator">
+    <Position X="8.25" Y="2.75" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAACAAAAAAAAAAAAAEAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Contracts\Services\ITokenValidator.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="PerfectFit.Application.ResultStatus">
+    <Position X="13.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAAAAAAAAQAAAAEAAAAAAgAAAAAAABAAAAAAAAA=</HashCode>
+      <FileName>ResultStatus.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
