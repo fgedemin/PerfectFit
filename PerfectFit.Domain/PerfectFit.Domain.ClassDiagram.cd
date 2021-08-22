@@ -1,140 +1,217 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="FullSignature">
-  <Class Name="PerfectFit.Domain.Common.Entity">
-    <Position X="16" Y="6.5" Width="3" />
+  <Class Name="PerfectFit.Domain.Common.Entity" Collapsed="true">
+    <Position X="51.5" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAgAAAgAAAAAAAAAAAAIAAAAAAAAAAAiA=</HashCode>
       <FileName>Common\Entity.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Common.Value&lt;T&gt;">
-    <Position X="12.5" Y="0.5" Width="3.5" />
+  <Class Name="PerfectFit.Domain.Common.Value&lt;T&gt;" Collapsed="true">
+    <Position X="41.5" Y="4.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAoAAAAAAAAAAAAIAAAAAAAAAAAiA=</HashCode>
       <FileName>Common\Value.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.Accounts.Account">
-    <Position X="18.75" Y="9.5" Width="5.75" />
+  <Class Name="PerfectFit.Domain.Entities.Accounts.Account" Collapsed="true">
+    <Position X="50.25" Y="1.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>QgAAAgAAQEIAACAAAiAAQIAgAICAAAQCAACABgCAAIA=</HashCode>
+      <HashCode>wgAAAwAAQEIAACAAQiAAQAAgAIAAAAQCAACAhoCEAIA=</HashCode>
       <FileName>Entities\Accounts\Account.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.Accounts.RefreshToken">
-    <Position X="10" Y="3" Width="4" />
+  <Class Name="PerfectFit.Domain.Entities.Accounts.RefreshToken" Collapsed="true">
+    <Position X="40.5" Y="5.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAgAAAAAAA=</HashCode>
       <FileName>Entities\Accounts\RefreshToken.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.CalorieTrackers.CalorieTracker">
-    <Position X="30.25" Y="9.5" Width="4" />
+  <Class Name="PerfectFit.Domain.Entities.Activities.Activity" Collapsed="true">
+    <Position X="62.75" Y="1.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEA=</HashCode>
-      <FileName>Entities\CalorieTrackers\CalorieTracker.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCAAAAAAA=</HashCode>
+      <FileName>Entities\Activities\Activity.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.CalorieTrackers.MealCalorieTracker">
-    <Position X="31" Y="12.25" Width="2.5" />
+  <Class Name="PerfectFit.Domain.Entities.Activities.MealActivity" Collapsed="true">
+    <Position X="63.75" Y="3.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAA=</HashCode>
-      <FileName>Entities\CalorieTrackers\MealCalorieTracker.cs</FileName>
+      <FileName>Entities\Activities\MealActivity.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.Coaches.Coach">
-    <Position X="0.75" Y="9.5" Width="4.25" />
+  <Class Name="PerfectFit.Domain.Entities.Activities.WorkoutSessionActivity" Collapsed="true">
+    <Position X="61.5" Y="3.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAEAAAAAAAAAgAACAIAAAAAAAAACAAABAAAAAA=</HashCode>
+      <HashCode>AAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Activities\WorkoutSessionActivity.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Coaches.Coach" Collapsed="true">
+    <Position X="43.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAQAEAAAAAAAAAgAAAAIAAAAACAAACAAABAAAAAA=</HashCode>
       <FileName>Entities\Coaches\Coach.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.Foods.Food">
-    <Position X="15.75" Y="9.5" Width="2.25" />
+  <Class Name="PerfectFit.Domain.Entities.Coaches.PreferredMealPlan" Collapsed="true">
+    <Position X="70.25" Y="0.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAQQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAIAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Coaches\PreferredMealPlan.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Coaches.PreferredWorkoutPlan" Collapsed="true">
+    <Position X="68.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Coaches\PreferredWorkoutPlan.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Foods.Food" Collapsed="true">
+    <Position X="59.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAIAAQQAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Entities\Foods\Food.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.Foods.Nutrient">
-    <Position X="14.75" Y="3" Width="3.75" />
+  <Class Name="PerfectFit.Domain.Entities.Foods.Nutrient" Collapsed="true">
+    <Position X="45" Y="5.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>IAAAAAAAAAAAAAAAIAAAABAAAAAAABAAAAAAAAAEAAA=</HashCode>
       <FileName>Entities\Foods\Nutrient.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.MealPlans.Meal">
-    <Position X="0.5" Y="3" Width="3.5" />
+  <Class Name="PerfectFit.Domain.Entities.MealPlans.Meal" Collapsed="true">
+    <Position X="45.75" Y="1.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAIAAAAAAAAAAAAAIAAAAAAQAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAIAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAEAAAAAAA=</HashCode>
       <FileName>Entities\MealPlans\Meal.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.MealPlans.MealPlan">
-    <Position X="25.25" Y="9.5" Width="4.25" />
+  <Class Name="PerfectFit.Domain.Entities.MealPlans.MealPlan" Collapsed="true">
+    <Position X="52.5" Y="1.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAgAAAAgAAAAAgAACAYAAAAAAAAAAABAAAAAAAA=</HashCode>
+      <HashCode>AAEAAQgAAAAgAAAAAgAAAAYAAAAAAAAAAAACAAAAAAA=</HashCode>
       <FileName>Entities\MealPlans\MealPlan.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.MealPlans.Serving">
-    <Position X="19.25" Y="3" Width="3.5" />
+  <Class Name="PerfectFit.Domain.Entities.MealPlans.Serving" Collapsed="true">
+    <Position X="42.75" Y="5.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAIAAAAACAAAAAAAAAAAAAAgAAAAA=</HashCode>
+      <HashCode>AAAAAABAAAAAAAAAIAIAAAAAAAAAAAAAAAAAAgAAAAA=</HashCode>
       <FileName>Entities\MealPlans\Serving.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.Ratings.CoachRating">
-    <Position X="11" Y="12.25" Width="4" />
+  <Class Name="PerfectFit.Domain.Entities.Ratings.CoachRating" Collapsed="true">
+    <Position X="36.75" Y="3.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAABAAAAAAAAAAgAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAABAAAIAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Entities\Ratings\CoachRating.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.Ratings.MealPlanRating">
-    <Position X="5.75" Y="12.25" Width="4.5" />
+  <Class Name="PerfectFit.Domain.Entities.Ratings.MealPlanRating" Collapsed="true">
+    <Position X="39" Y="3.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAQAAAAAAAgAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Entities\Ratings\MealPlanRating.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.Ratings.Rating">
-    <Position X="9.25" Y="9.5" Width="2.5" />
+  <Class Name="PerfectFit.Domain.Entities.Ratings.Rating" Collapsed="true">
+    <Position X="38" Y="1.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAEA=</HashCode>
+      <HashCode>ABAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAgAAAAAAA=</HashCode>
       <FileName>Entities\Ratings\Rating.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.Shared.Anthropometry">
-    <Position X="4.75" Y="3" Width="4.5" />
+  <Class Name="PerfectFit.Domain.Entities.Shared.Anthropometry" Collapsed="true">
+    <Position X="36" Y="5.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAABAAAAAAAIAAAAAAAACAAAAAAACACAAAAAAA=</HashCode>
       <FileName>Entities\Shared\Anthropometry.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="PerfectFit.Domain.Entities.Shared.PersonalInformation">
-    <Position X="23.5" Y="3" Width="4.75" />
+  <Class Name="PerfectFit.Domain.Entities.Shared.PersonalInformation" Collapsed="true">
+    <Position X="38.25" Y="5.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAICAIAAAAAQAAAAAAAACAAAAAAAAAAA=</HashCode>
       <FileName>Entities\Shared\PersonalInformation.cs</FileName>
     </TypeIdentifier>
   </Class>
+  <Class Name="PerfectFit.Domain.Entities.Workouts.MainWorkoutRoutine">
+    <Position X="57" Y="6.5" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAAAAAAIACAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Workouts\MainWorkoutRoutine.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Workouts.RestWorkoutRoutine">
+    <Position X="54.25" Y="4.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Workouts\RestWorkoutRoutine.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Workouts.ActivityWorkoutRoutine">
+    <Position X="57" Y="4.25" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Workouts\ActivityWorkoutRoutine.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Workouts.Workout" Collapsed="true">
+    <Position X="41.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Workouts\Workout.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Workouts.WorkoutPlan" Collapsed="true">
+    <Position X="48" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Workouts\WorkoutPlan.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Workouts.WorkoutRoutine">
+    <Position X="56" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Workouts\WorkoutRoutine.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Workouts.WorkoutRoutineOnPlan" Collapsed="true">
+    <Position X="70.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Workouts\WorkoutRoutineOnPlan.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Workouts.WorkoutSession" Collapsed="true">
+    <Position X="66" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAhAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Workouts\WorkoutSession.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.Domain.Entities.Workouts.WorkoutSessionDetails" Collapsed="true">
+    <Position X="47.25" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAAACAAAAIAIAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entities\Workouts\WorkoutSessionDetails.cs</FileName>
+    </TypeIdentifier>
+  </Class>
   <Class Name="PerfectFit.Domain.Extensions.GuardExtensions" Collapsed="true">
-    <Position X="35.25" Y="0.5" Width="1.5" />
+    <Position X="68.5" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAACAAAABAAAAAAAAAAAAAgAAAAAAAAAAEAA=</HashCode>
       <FileName>Extensions\GuardExtensions.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Enum Name="PerfectFit.Domain.Entities.MealPlans.Enums.DaysOfWeek" Collapsed="true">
-    <Position X="35.25" Y="1.75" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAAQAAIAACAAAAAAAAAAACAAIACAIAAAAAAAAAEAAAA=</HashCode>
-      <FileName>Entities\MealPlans\Enums\DaysOfWeek.cs</FileName>
-    </TypeIdentifier>
-  </Enum>
   <Enum Name="PerfectFit.Domain.Entities.MealPlans.Enums.MealType" Collapsed="true">
-    <Position X="37" Y="1.75" Width="1.5" />
+    <Position X="68.5" Y="2.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAgAAAAAAAAAAAAEAAAAAAABAAAAAAAAAAAAAAAAEA=</HashCode>
       <FileName>Entities\MealPlans\Enums\MealType.cs</FileName>

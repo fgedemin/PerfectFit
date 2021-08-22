@@ -12,10 +12,10 @@ namespace PerfectFit.Domain.Entities.MealPlans
     {
         private readonly List<MealPlanRating> ratings;
 
+        public string ImageLink { get; private set; }
         public string Name { get; private set; }
         public string? Description { get; private set; }
         public IReadOnlyCollection<Meal> Meals { get; private set; }
-        public IReadOnlyCollection<Coach> PreferredByCoaches { get; private set; }
         public IReadOnlyCollection<MealPlanRating> Ratings => ratings.AsReadOnly();
 
         private MealPlan() // EF Core
@@ -34,7 +34,7 @@ namespace PerfectFit.Domain.Entities.MealPlans
         }
 
         public double TotalRatings
-            => ratings.Average(e => e.Value);
+            => ratings.DefaultIfEmpty(MealPlanRating.Empty).Average(e => e.Value);
 
     }
 }

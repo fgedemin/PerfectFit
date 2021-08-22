@@ -112,13 +112,11 @@ namespace PerfectFit.Persistence.Configurations
                 .WithMany()
                 .OnDelete(DeleteBehavior.SetNull);
 
-            builder.HasMany(e => e.CalorieTrackers)
+            builder.HasMany(e => e.Activities)
                 .WithOne()
                 .HasForeignKey("AccountID")
                 .OnDelete(DeleteBehavior.Cascade)
                 .IsRequired();
-
-            builder.Ignore(e => e.MealCalorieTrackers);
         }
     }
 }

@@ -13,6 +13,8 @@ namespace PerfectFit.Domain.Entities.MealPlans
         public MealType MealType { get; private set; }
         public DayOfWeek DayOfWeek { get; private set; }
         public IReadOnlyCollection<Serving> Servings { get; private set; }
+        public double TotalCalories
+            => Servings.DefaultIfEmpty(Serving.Empty).Average(e => e.Food.Nutrient.Calories * e.Factor);
 
         private Meal() { } // EF Core
     }

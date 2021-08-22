@@ -1,5 +1,4 @@
 ﻿using Ardalis.GuardClauses;
-using PerfectFit.Domain.Entities.CalorieTrackers;
 using PerfectFit.Domain.Entities.MealPlans;
 using PerfectFit.Domain.Entities.MealPlans.Enums;
 using System;

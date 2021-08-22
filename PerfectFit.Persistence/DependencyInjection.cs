@@ -1,17 +1,16 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PerfectFit.Persistence
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddPersistenceLayer(this IServiceCollection services, string connectionString)
+        public static IServiceCollection AddPersistenceLayer(this IServiceCollection services, IConfiguration configuration)
         {
+            var connectionString = configuration["ConnectionStrings:pf"];
+            //var connectionString = configuration["ConnectionStrings:PerfectFit"];
+
             services.AddDbContextFactory<PerfectFitContext>(
                 optionsAction: o => o.UseSqlServer(connectionString),
                 lifetime: ServiceLifetime.Singleton);

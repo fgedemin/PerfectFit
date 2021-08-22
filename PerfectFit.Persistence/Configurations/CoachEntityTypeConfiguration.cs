@@ -64,12 +64,23 @@ namespace PerfectFit.Persistence.Configurations
                 .IsRequired();
 
             builder.HasMany(e => e.PreferredMealPlans)
-                .WithMany(e => e.PreferredByCoaches);
+                .WithOne()
+                .HasForeignKey(e => e.CoachID)
+                .OnDelete(DeleteBehavior.Cascade)
+                .IsRequired();
+
+            builder.HasMany(e => e.PreferredWorkoutPlans)
+                .WithOne()
+                .HasForeignKey(e => e.CoachID)
+                .OnDelete(DeleteBehavior.Cascade)
+                .IsRequired();
 
             builder.HasMany(e => e.Ratings)
-                .WithOne(e => e.Coach)
+                .WithOne()
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Ignore(e => e.TotalRatings);
         }
     }
 }

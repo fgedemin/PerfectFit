@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using PerfectFit.Domain.Entities.Coaches;
 using PerfectFit.Domain.Entities.MealPlans;
 using System;
 using System.Collections.Generic;
@@ -28,13 +29,14 @@ namespace PerfectFit.Persistence.Configurations
                 .HasColumnName("Description")
                 .IsRequired(false);
 
+            builder.Property(e => e.ImageLink)
+                .HasColumnName("ImageLink")
+                .IsRequired();
+
             builder.HasMany(e => e.Meals)
                 .WithOne()
                 .OnDelete(DeleteBehavior.Cascade)
                 .IsRequired();
-
-            builder.HasMany(e => e.PreferredByCoaches)
-                .WithMany(e => e.PreferredMealPlans);
 
             builder.HasMany(e => e.Ratings)
                 .WithOne()

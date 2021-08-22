@@ -1,6 +1,6 @@
 ﻿using Ardalis.GuardClauses;
 using PerfectFit.Domain.Common;
-using PerfectFit.Domain.Entities.CalorieTrackers;
+using PerfectFit.Domain.Entities.Activities;
 using PerfectFit.Domain.Entities.Coaches;
 using PerfectFit.Domain.Entities.MealPlans;
 using PerfectFit.Domain.Entities.MealPlans.Enums;
@@ -20,7 +20,7 @@ namespace PerfectFit.Domain.Entities.Accounts
         private MealPlan? selectedMealPlan;
         private readonly List<Anthropometry> anthropometries;
         private readonly List<RefreshToken> refreshTokens;
-        private readonly List<CalorieTracker> calorieTrackers;
+        private readonly List<Activity> activities;
 
         public string EmailAddress
         {
@@ -56,8 +56,8 @@ namespace PerfectFit.Domain.Entities.Accounts
 
         public IReadOnlyCollection<Anthropometry> Anthropometries => anthropometries.AsReadOnly();
         public IReadOnlyCollection<RefreshToken> RefreshTokens => refreshTokens.AsReadOnly();
-        public IReadOnlyCollection<CalorieTracker> CalorieTrackers => calorieTrackers
-            .Select(e => e is MealCalorieTracker mct ? mct : null)
+        public IReadOnlyCollection<Activity> Activities => activities
+            .Select(e => e is MealActivity mct ? mct : null)
             .ToList()
             .AsReadOnly();
 
@@ -65,7 +65,7 @@ namespace PerfectFit.Domain.Entities.Accounts
         {
             anthropometries = new();
             refreshTokens = new();
-            calorieTrackers = new();
+            activities = new();
         }
 
         internal Account(string emailAddress, string password, PersonalInformation personalInformation)
@@ -107,7 +107,6 @@ namespace PerfectFit.Domain.Entities.Accounts
                 refreshTokens.Clear();
         }
 
-        // HACK: Method use case not yet tested
         public void AddMealTakenToday(Meal meal)
         {
             if (HasMealAlreadyTaken(meal))
@@ -115,10 +114,9 @@ namespace PerfectFit.Domain.Entities.Accounts
                     paramName: nameof(meal),
                     message: $"Meal Type already exist!");
 
-            calorieTrackers.Add(meal);
+            activities.Add(meal);
         }
 
-        // HACK: Method use case not yet tested
         public void RemoveMealTakenToday(Meal meal)
         {
             if (!HasMealAlreadyTaken(meal))
@@ -126,8 +124,8 @@ namespace PerfectFit.Domain.Entities.Accounts
                     paramName: nameof(meal),
                     message: "Meal not yet taken!");
 
-            calorieTrackers.RemoveAll(
-                e => e is MealCalorieTracker mct 
+            activities.RemoveAll(
+                e => e is MealActivity mct 
                 && mct.DateRecorded.Date == DateTime.Today
                 && mct.Meal == meal);
         }
@@ -135,16 +133,20 @@ namespace PerfectFit.Domain.Entities.Accounts
         public bool HasMealPlanSelected()
             => SelectedMealPlan != null;
 
+        public bool HasCoachSelected()
+            => SelectedCoach != null;
+
         public bool HasMealAlreadyTaken(Meal meal)
-            => calorieTrackers.Any(
-                e => e is MealCalorieTracker mct 
+            => activities.Any(
+                e => e is MealActivity mct 
                 && mct.DateRecorded.Date == DateTime.Today
                 && mct.Meal == meal);
 
-        public IEnumerable<MealCalorieTracker> MealCalorieTrackers
-            => CalorieTrackers.OfType<MealCalorieTracker>();
+        public IEnumerable<MealActivity> GetMealActivityHistories()
+            => Activities.OfType<MealActivity>();
 
-        // TODO: Add WorkoutCalorieTrackers Property
+        public IEnumerable<WorkoutSessionActivity> GetWorkoutSessionActivityHistories()
+            => Activities.OfType<WorkoutSessionActivity>();
 
         public static implicit operator Account((string emailAddress, string password, PersonalInformation personalInformation) value)
             => new(value.emailAddress, value.password, value.personalInformation);

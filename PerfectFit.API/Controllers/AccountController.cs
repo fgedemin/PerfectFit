@@ -5,12 +5,12 @@ using Microsoft.EntityFrameworkCore;
 using PerfectFit.API.Contracts;
 using PerfectFit.API.Extensions;
 using PerfectFit.API.Models;
-using PerfectFit.API.Models.Criterias;
 using PerfectFit.API.Models.Requests.Account;
 using PerfectFit.API.Services;
 using PerfectFit.Domain.Entities.Accounts;
-using PerfectFit.Domain.Entities.CalorieTrackers;
+using PerfectFit.Domain.Entities.Activities;
 using PerfectFit.Domain.Entities.MealPlans.Enums;
+using PerfectFit.Domain.Entities.Workouts;
 using PerfectFit.Domain.Extensions;
 using PerfectFit.Persistence;
 using System;
@@ -27,36 +27,35 @@ namespace PerfectFit.API.Controllers
     [Authorize]
     [Route("[controller]")]
     [ApiController]
-    public class AccountController : ControllerBase
+    public class AccountController : DataAccessController
     {
-        private readonly ITokenValidator tokenValidator;
         private readonly ITokenGenerator tokenGenerator;
-        private readonly IDbContextFactory<PerfectFitContext> contextFactory;
+        private readonly ITokenValidator tokenValidator;
 
         public AccountController(
-            ITokenValidator tokenValidator,
+            IDbContextFactory<PerfectFitContext> contextFactory,
             ITokenGenerator tokenGenerator,
-            IDbContextFactory<PerfectFitContext> contextFactory)
+            ITokenValidator tokenValidator)
+            : base(contextFactory)
         {
-            this.tokenValidator = tokenValidator;
             this.tokenGenerator = tokenGenerator;
-            this.contextFactory = contextFactory;
+            this.tokenValidator = tokenValidator;
         }
 
         #region Authentication Routes
-        [HttpPost("auth")]
+        [HttpPost("register")]
         [AllowAnonymous]
-        public async Task<IActionResult> RegisterAsync([FromBody]RegisterAccountRequest request, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> RegisterAsync([FromBody]RegisterAccountModel model, CancellationToken cancellationToken = default)
         {
             using var context = contextFactory.CreateDbContext();
 
-            var emailAddressAlreadyTaken = await context.Accounts
-                .ContainsExistingEmailAddressAsync(request.EmailAddress, cancellationToken);
+            var isEmailAddressRegistered = await context.Accounts
+                .IsEmailAddressRegisteredAsync(model.EmailAddress, cancellationToken);
 
-            if (emailAddressAlreadyTaken)
-                return BadRequest(new ErrorResponse("E-Mail Address is already taken!"));
+            if (isEmailAddressRegistered)
+                return BadRequest(new ErrorResponse("E-Mail Address is already Registered!"));
 
-            var account = (request.EmailAddress, request.Password, (request.FullName, request.Gender, request.BirthDate));
+            var account = (model.EmailAddress, model.Password, (model.FullName, model.Gender, model.BirthDate));
 
             context.Accounts.Add(account);
 
@@ -65,51 +64,20 @@ namespace PerfectFit.API.Controllers
             return Ok();
         }
 
-        [HttpGet("auth")]
+        [HttpPost("login")]
         [AllowAnonymous]
-        public async Task<IActionResult> LoginAsync([FromBody]LoginAccountRequest request, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> LoginAsync([FromBody]LoginAccountModel model, CancellationToken cancellationToken = default)
         {
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .GetByEmailAddressAsync(request.EmailAddress, cancellationToken);
+                .GetByLoginCredentialsAsync(model.EmailAddress, model.Password, cancellationToken);
 
             if (account == null)
-                return BadRequest(new ErrorResponse("E-Mail Address is not yet taken. Would you like to Signup?"));
+                return BadRequest(new ErrorResponse("Invalid Login Credentials!"));
 
-            if (!account.IsPasswordMatch(request.Password))
-                return BadRequest(new ErrorResponse("Invalid Password!"));
-
-            string accessToken = tokenGenerator.GenerateAccessToken(account.ID);
-            string refreshToken = tokenGenerator.GenerateRefreshToken();
-
-            account.AddRefreshToken(new(refreshToken));
-
-            await context.SaveChangesAsync(cancellationToken);
-
-            return Ok(new { accessToken, refreshToken });
-        }
-
-        [HttpPut("auth")]
-        [AllowAnonymous]
-        public async Task<IActionResult> RefreshTokenAsync(string token, CancellationToken cancellationToken = default)
-        {
-            if (!tokenValidator.IsRefreshTokenValid(token))
-                return BadRequest(new ErrorResponse("Refresh Token is invalid!"));
-
-            using var context = contextFactory.CreateDbContext();
-
-            var account = await context.Accounts
-                .IncludeRefreshTokens()
-                .GetByRefreshTokenAsync(token, cancellationToken);
-
-            if (account == null)
-                return BadRequest(new ErrorResponse("Refresh Token is invalid!"));
-
-            account.RemoveRefreshToken(token);
-
-            string accessToken = tokenGenerator.GenerateAccessToken(account.ID);
-            string refreshToken = tokenGenerator.GenerateRefreshToken();
+            var accessToken = tokenGenerator.GenerateAccessToken(account.ID);
+            var refreshToken = tokenGenerator.GenerateRefreshToken();
 
             account.AddRefreshToken(refreshToken);
 
@@ -118,16 +86,42 @@ namespace PerfectFit.API.Controllers
             return Ok(new { accessToken, refreshToken });
         }
 
-        [HttpDelete("auth")]
+        [HttpPut("refresh")]
+        [AllowAnonymous]
+        public async Task<IActionResult> RefreshTokenAsync(string token, CancellationToken cancellationToken = default)
+        {
+            using var context = contextFactory.CreateDbContext();
+
+            if (!tokenValidator.IsRefreshTokenValid(token))
+                return BadRequest("Invalid Refresh Token!");
+
+            var account = await context.Accounts
+                .Include(e => e.RefreshTokens)
+                .GetByRefreshTokenAsync(token, cancellationToken);
+
+            if (account == null)
+                return BadRequest(new ErrorResponse("Invalid Refresh Token!"));
+
+            account.RemoveRefreshToken(token);
+
+            var accessToken = tokenGenerator.GenerateAccessToken(account.ID);
+            var refreshToken = tokenGenerator.GenerateRefreshToken();
+
+            account.AddRefreshToken(refreshToken);
+
+            await context.SaveChangesAsync(cancellationToken);
+
+            return Ok(new { accessToken, refreshToken });
+        }
+
+        [HttpDelete("logout")]
         public async Task<IActionResult> LogoutAsync(CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
-
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .IncludeRefreshTokens()
-                .GetAsync(accountID, cancellationToken);
+                .Include(e => e.RefreshTokens)
+                .GetAsync(AccountID, cancellationToken);
 
             account.ClearRefreshTokens();
 
@@ -137,92 +131,103 @@ namespace PerfectFit.API.Controllers
         }
         #endregion
 
-        #region Accounts
+        #region Account Info Routes
         [HttpGet]
         public async Task<IActionResult> GetAccountAsync(CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
-
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .IncludeAnthropometries()
-                .IncludeSelectedMealPlan(MealPlanCriteria.IncludeRatings | MealPlanCriteria.IncludeMeals | MealPlanCriteria.IncludeMealContent)
-                .IncludeSelectedCoach()
-                .GetAsync(accountID, cancellationToken);
+                .Include(e => e.Anthropometries)
+                .Include(e => e.SelectedMealPlan)
+                .ThenInclude(e => e.Ratings)
+                .Include(e => e.SelectedMealPlan)
+                .ThenInclude(e => e.Meals)
+                .ThenInclude(e => e.Servings)
+                .ThenInclude(e => e.Food)
+                .Include(e => e.SelectedCoach)
+                .ThenInclude(e => e.PreferredWorkoutPlans)
+                .ThenInclude(e => e.WorkoutPlan)
+                .ThenInclude(e => e.WorkoutRoutines)
+                .ThenInclude(e => e.WorkoutRoutine)
+                .ThenInclude(e => (e as ActivityWorkoutRoutine).Workout)
+                .Include(e => e.SelectedCoach)
+                .ThenInclude(e => e.Ratings)
+                .Include(e => e.SelectedCoach)
+                .ThenInclude(e => e.PreferredMealPlans)
+                .ThenInclude(e => e.MealPlan)
+                .ThenInclude(e => e.Ratings)
+                .Include(e => e.SelectedCoach)
+                .ThenInclude(e => e.PreferredMealPlans)
+                .ThenInclude(e => e.MealPlan)
+                .ThenInclude(e => e.Meals)
+                .ThenInclude(e => e.Servings)
+                .ThenInclude(e => e.Food)
+                .GetAsync(AccountID, cancellationToken);
 
             return Ok(account);
         }
 
         [HttpPut]
-        public async Task<IActionResult> UpdatePasswordAsync([FromBody] UpdatePasswordRequest request, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> UpdatePasswordAsync([FromBody] UpdatePasswordModel model, CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
-
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .GetAsync(accountID, cancellationToken);
+                .GetAsync(AccountID, cancellationToken);
 
-            if (!account.IsPasswordMatch(request.OldPassword))
+            if (!account.IsPasswordMatch(model.OldPassword))
                 return BadRequest(new ErrorResponse("Current Password does not match with the Password entered!"));
 
-            account.Password = request.NewPassword;
+            account.Password = model.NewPassword;
 
             await context.SaveChangesAsync(cancellationToken);
 
             return Ok();
         }
-        #endregion
 
-        #region Personal Information
         [HttpPut("personalinfo")]
-        public async Task<IActionResult> UpdatePersonalInformationAsync([FromBody]UpdatePersonalInformationRequest request, CancellationToken cancellationToken = default)
-        {
-            var accountID = GetAccountIDFromToken();
-
+        public async Task<IActionResult> UpdatePersonalInformationAsync([FromBody]UpdatePersonalInformationModel model, CancellationToken cancellationToken = default)
+        { 
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .GetAsync(accountID, cancellationToken);
+                .GetAsync(AccountID, cancellationToken);
 
-            account.PersonalInformation = (request.FullName, request.Gender, request.BirthDate);
+            account.PersonalInformation = (model.FullName, model.Gender, model.BirthDate);
 
             await context.SaveChangesAsync(cancellationToken);
 
             return Ok();
         }
-        #endregion
 
-        #region Anthropometry
+        // NOTE: Use GetAccountAsync
         [HttpGet("anthropometry")]
-        [Obsolete("Use GetAccountAsync Route instead.")]
         public async Task<IActionResult> GetAllAnthropometriesAsync(CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
-
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .IncludeAnthropometries()
-                .GetAsync(accountID, cancellationToken);
+                .Include(e => e.Anthropometries)
+                .GetAsync(AccountID, cancellationToken);
 
             var anthropometries = account.Anthropometries;
+
+            if (!anthropometries.Any())
+                return NoContent();
 
             return Ok(anthropometries);
         }
 
         [HttpPost("anthropometry")]
-        public async Task<IActionResult> AddAnthropometryRecordAsync([FromBody]AddAnthropometryRequest request, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> AddAnthropometryRecordAsync([FromBody]AddAnthropometryModel model, CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
-
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .GetAsync(accountID, cancellationToken);
+                .GetAsync(AccountID, cancellationToken);
 
-            account.AddAnthropometry(request.Height, request.Weight);
+            account.AddAnthropometry(model.Height, model.Weight);
 
             await context.SaveChangesAsync(cancellationToken);
 
@@ -232,13 +237,11 @@ namespace PerfectFit.API.Controllers
         [HttpDelete("anthropometry")]
         public async Task<IActionResult> ClearAllAnthropometriesAsync(CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
-
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .IncludeAnthropometries()
-                .GetAsync(accountID, cancellationToken);
+                .Include(e => e.Anthropometries)
+                .GetAsync(AccountID, cancellationToken);
 
             account.ClearAnthropometries();
 
@@ -246,31 +249,32 @@ namespace PerfectFit.API.Controllers
 
             return Ok();
         }
-        #endregion
 
-        #region Calorie Trackers
-        [HttpGet("calories")]
-        [Obsolete("Use GetAccountAsync route instead.")]
-        public async Task<IActionResult> GetCalorieTrackers(CancellationToken cancellationToken = default)
+        // NOTE: Use GetAccountAsync
+        [HttpGet("activities")]
+        public async Task<IActionResult> GetActivities(CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
-
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .IncludeCalorieTrackers()
-                .IncludeSelectedMealPlan(MealPlanCriteria.IncludeMealContent | MealPlanCriteria.IncludeMeals)
-                .GetAsync(accountID, cancellationToken);
+                .Include(e => e.Activities)
+                .ThenInclude(e => (e as MealActivity).Meal)
+                .ThenInclude(e => e.Servings)
+                .ThenInclude(e => e.Food)
+                .Include(e => e.Activities)
+                .ThenInclude(e => (e as WorkoutSessionActivity).WorkoutSession)
+                .ThenInclude(e => e.Details)
+                .ThenInclude(e => e.WorkoutRoutine)
+                .ThenInclude(e => (e as ActivityWorkoutRoutine).Workout)
+                .GetAsync(AccountID, cancellationToken);
 
-            var calorieTrackers = account.CalorieTrackers;
+            var activities = account.Activities;
 
-            return Ok(calorieTrackers);
+            if (!activities.Any())
+                return NoContent();
+
+            return Ok(activities);
         }
         #endregion
-
-        private Guid GetAccountIDFromToken()
-        {
-            return new Guid(HttpContext.User.FindFirstValue("AccountID"));
-        }
     }
 }

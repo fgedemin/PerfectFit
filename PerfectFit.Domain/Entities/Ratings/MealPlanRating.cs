@@ -15,5 +15,8 @@ namespace PerfectFit.Domain.Entities.Ratings
 
         public static implicit operator MealPlanRating((Guid accountID, int value) mealPlanRating)
             => new(mealPlanRating.accountID, mealPlanRating.value);
+
+        public static MealPlanRating Empty
+            => new(Guid.Empty, 0);
     }
 }

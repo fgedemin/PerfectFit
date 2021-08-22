@@ -47,10 +47,12 @@ namespace PerfectFit.Persistence.Configurations
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.SetNull);
 
-                s.Property(e => e.Amount)
-                .HasColumnName("Amount")
+                s.Property(e => e.Factor)
+                .HasColumnName("Factor")
                 .IsRequired();
             });
+
+            builder.Ignore(e => e.TotalCalories);
         }
     }
 }

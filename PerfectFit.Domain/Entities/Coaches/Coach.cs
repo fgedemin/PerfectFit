@@ -11,12 +11,12 @@ namespace PerfectFit.Domain.Entities.Coaches
 {
     public class Coach : Entity
     {
-        // TODO: Workout Preferences
         private readonly List<CoachRating> ratings;
 
         public PersonalInformation PersonalInformation { get; private set; }
         public Anthropometry Anthropometry { get; private set; }
-        public IReadOnlyCollection<MealPlan> PreferredMealPlans { get; private set; }
+        public IReadOnlyCollection<PreferredMealPlan> PreferredMealPlans { get; private set; }
+        public IReadOnlyCollection<PreferredWorkoutPlan> PreferredWorkoutPlans { get; private set; }
         public IReadOnlyCollection<CoachRating> Ratings => ratings.AsReadOnly();
 
         private Coach() // EF Core
@@ -24,14 +24,17 @@ namespace PerfectFit.Domain.Entities.Coaches
             ratings = new();
         }
 
-        public void AddRating(Guid accountID, int value)
+        public void SetRating(Guid accountID, int value)
         {
-            if (ratings.Any(e => e.AccountID == accountID))
-                throw new ArgumentException(
-                    message: "Account already rated this Coach!",
-                    paramName: nameof(accountID));
+            var index = ratings.FindIndex(e => e.AccountID == accountID);
 
-            ratings.Add(new(accountID, value));
+            if (index != -1)
+                ratings[index].Value = value;
+            else
+                ratings.Add(new(accountID, value));
         }
+
+        public double TotalRatings
+            => ratings.DefaultIfEmpty(CoachRating.Empty).Average(e => e.Value);
     }
 }

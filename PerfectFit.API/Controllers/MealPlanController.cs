@@ -2,11 +2,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PerfectFit.API.Extensions;
+using PerfectFit.API.Helpers;
 using PerfectFit.API.Models;
-using PerfectFit.API.Models.Criterias;
-using PerfectFit.API.Models.Requests.Account;
-using PerfectFit.API.Models.Requests.MealPlan;
-using PerfectFit.Domain.Entities.CalorieTrackers;
+using PerfectFit.API.Models.MealPlan;
+using PerfectFit.API.Models.Shared;
 using PerfectFit.Domain.Entities.MealPlans.Enums;
 using PerfectFit.Persistence;
 using System;
@@ -21,43 +20,91 @@ namespace PerfectFit.API.Controllers
     [Authorize]
     [ApiController]
     [Route("[controller]")]
-    public class MealPlanController : ControllerBase
+    public class MealPlanController : DataAccessController
     {
-        private readonly IDbContextFactory<PerfectFitContext> contextFactory;
-
         public MealPlanController(IDbContextFactory<PerfectFitContext> contextFactory)
-        {
-            this.contextFactory = contextFactory;
-        }
+            : base(contextFactory) { }
 
         #region Meal Plans
-        // 
-        [HttpGet]
-        public async Task<IActionResult> GetSelectedMealPlanAsync(CancellationToken cancellationToken = default)
+        [HttpGet(Name = "GetAllMealPlans")]
+        public async Task<IActionResult> GetAllMealPlansAsync(CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
+            using var context = contextFactory.CreateDbContext();
 
+            var mealPlans = await context.MealPlans
+                .Include(e => e.Ratings)
+                .Include(e => e.Meals)
+                .ThenInclude(e => e.Servings)
+                .ThenInclude(e => e.Food)
+                .ToListAsync(cancellationToken);
+
+            if (!mealPlans.Any())
+                return NoContent();
+
+            return Ok(mealPlans);
+        }
+
+        [HttpGet("coach/preferred")]
+        public async Task<IActionResult> FilterMealPlansBySelectedCoachAsync(CancellationToken cancellationToken = default)
+        {
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .IncludeSelectedMealPlan(MealPlanCriteria.IncludeMeals | MealPlanCriteria.IncludeMealContent)
-                .GetAsync(accountID, cancellationToken);
+                .Include(e => e.SelectedCoach)
+                .ThenInclude(e => e.PreferredMealPlans)
+                .ThenInclude(e => e.MealPlan)
+                .ThenInclude(e => e.Ratings)
+                .Include(e => e.SelectedCoach)
+                .ThenInclude(e => e.PreferredMealPlans)
+                .ThenInclude(e => e.MealPlan)
+                .ThenInclude(e => e.Meals)
+                .ThenInclude(e => e.Servings)
+                .ThenInclude(e => e.Food)
+                .GetAsync(AccountID, cancellationToken);
+
+            if (!account.HasCoachSelected())
+                return NoContent();
+
+            var mealPlans = account.SelectedCoach.PreferredMealPlans;
+
+            if (!mealPlans.Any())
+                return NoContent();
+
+            return Ok(mealPlans);
+        }
+
+        // NOTE: Use GetAccountAsync
+        [HttpGet("selected")]
+        public async Task<IActionResult> GetSelectedMealPlanAsync(CancellationToken cancellationToken = default)
+        {
+            using var context = contextFactory.CreateDbContext();
+
+            var account = await context.Accounts
+                .Include(e => e.SelectedMealPlan)
+                .ThenInclude(e => e.Ratings)
+                .Include(e => e.SelectedMealPlan)
+                .ThenInclude(e => e.Meals)
+                .ThenInclude(e => e.Servings)
+                .ThenInclude(e => e.Food)
+                .GetAsync(AccountID, cancellationToken);
+
+            if (!account.HasMealPlanSelected())
+                return NoContent();
 
             return Ok(account.SelectedMealPlan);
         }
-        [HttpPost]
-        public async Task<IActionResult> SetMealPlanAsync([FromBody] SetMealPlanRequest request, CancellationToken cancellationToken = default)
-        {
-            var accountID = GetAccountIDFromToken();
 
+        [HttpPost]
+        public async Task<IActionResult> SetMealPlanAsync(Guid id, CancellationToken cancellationToken = default)
+        {
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .IncludeSelectedMealPlan(MealPlanCriteria.None)
-                .GetAsync(accountID, cancellationToken);
+                .Include(e => e.SelectedMealPlan)
+                .GetAsync(AccountID, cancellationToken);
 
             var mealPlan = await context.MealPlans
-                .GetAsync(request.MealPlanID, cancellationToken);
+                .GetAsync(id, cancellationToken);
 
             if (mealPlan == null)
                 return BadRequest(new ErrorResponse("Meal Plan does not Exist!"));
@@ -72,13 +119,11 @@ namespace PerfectFit.API.Controllers
         [HttpDelete]
         public async Task<IActionResult> RemoveMealPlanAsync(CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
-
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .IncludeSelectedMealPlan(MealPlanCriteria.None)
-                .GetAsync(accountID, cancellationToken);
+                .Include(e => e.SelectedMealPlan)
+                .GetAsync(AccountID, cancellationToken);
 
             account.SelectedMealPlan = null;
 
@@ -90,26 +135,25 @@ namespace PerfectFit.API.Controllers
 
         #region Meals
         [HttpGet("mealstoday")]
-        [Obsolete("Use GetAccountAsync instead, and perform filter queries on Client layer")]
         public async Task<IActionResult> GetMealsTodayAsync(CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
-            var today = DateTime.Today;
-
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .IncludeCalorieTrackers(filterCalorieTrackerToday: true)
-                .IncludeSelectedMealPlan(MealPlanCriteria.IncludeMeals | MealPlanCriteria.FilterMealToday | MealPlanCriteria.IncludeMealContent)
-                .GetAsync(accountID, cancellationToken);
+                .Include(Predicates.ActivitiesToday())
+                .Include(e => e.SelectedMealPlan)
+                .ThenInclude(Predicates.MealToday())
+                .ThenInclude(e => e.Servings)
+                .ThenInclude(e => e.Food)
+                .GetAsync(AccountID, cancellationToken);
 
             if (!account.HasMealPlanSelected())
                 return NoContent();
 
-            var mealCalorieTrackers = account.MealCalorieTrackers;
+            var mealActivities = account.GetMealActivityHistories();
             var meals = account.SelectedMealPlan.Meals;
 
-            var result = meals.GroupJoin(mealCalorieTrackers,
+            var result = meals.GroupJoin(mealActivities,
                 left => left.ID,
                 right => right.Meal.ID,
                 (left, right) => new { left, right })
@@ -122,22 +166,21 @@ namespace PerfectFit.API.Controllers
 
         
         [HttpPost("meal")]
-        public async Task<IActionResult> RecordMealTodayAsync([FromBody]MealTodayRequest request, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> RecordMealTodayAsync([FromBody]MealTodayModel model, CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
-            var today = DateTime.Today;
-
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .IncludeCalorieTrackers(filterCalorieTrackerToday: true)
-                .IncludeSelectedMealPlan(MealPlanCriteria.IncludeMeals | MealPlanCriteria.FilterMealToday)
-                .GetAsync(accountID, cancellationToken);
+                .Include(Predicates.ActivitiesToday())
+                .Include(e => e.SelectedMealPlan)
+                .ThenInclude(Predicates.MealToday())
+                .GetAsync(AccountID, cancellationToken);
 
             if (!account.HasMealPlanSelected())
                 return BadRequest(new ErrorResponse("No Meal Plan is Selected!"));
 
-            var mealToday = account.SelectedMealPlan.Meals.FirstOrDefault(e => e.MealType == (MealType)request.MealType);
+            var mealToday = account.SelectedMealPlan.Meals
+                .GetByMealType(model.MealType);
 
             if (mealToday == null)
                 return BadRequest(new ErrorResponse("Meals of selected meal type does not exist!"));
@@ -153,22 +196,20 @@ namespace PerfectFit.API.Controllers
         }
 
         [HttpDelete("meal")]
-        public async Task<IActionResult> RemoveMealTodayAsync([FromBody]MealTodayRequest request, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> RemoveMealTodayAsync([FromBody]MealTodayModel model, CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
-            var today = DateTime.Today;
-
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .IncludeCalorieTrackers(filterCalorieTrackerToday: true)
-                .IncludeSelectedMealPlan(MealPlanCriteria.IncludeMeals | MealPlanCriteria.FilterMealToday)
-                .GetAsync(accountID, cancellationToken);
+                .Include(Predicates.ActivitiesToday())
+                .Include(e => e.SelectedMealPlan)
+                .ThenInclude(Predicates.MealToday())
+                .GetAsync(AccountID, cancellationToken);
 
             if (!account.HasMealPlanSelected())
                 return BadRequest(new ErrorResponse("No Meal Plan is Selected!"));
 
-            var mealToday = account.SelectedMealPlan.Meals.FirstOrDefault(e => e.MealType == (MealType)request.MealType);
+            var mealToday = account.SelectedMealPlan.Meals.FirstOrDefault(e => e.MealType == (MealType)model.MealType);
 
             if (mealToday == null)
                 return BadRequest(new ErrorResponse("Meals of selected meal type does not exist!"));
@@ -186,27 +227,24 @@ namespace PerfectFit.API.Controllers
 
         #region Ratings
         [HttpPut("rate")]
-        public async Task<IActionResult> RateMealPlanAsync([FromBody]RateMealPlanRequest request, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> RateMealPlanAsync([FromBody]AddRatingModel model, CancellationToken cancellationToken = default)
         {
-            var accountID = GetAccountIDFromToken();
-
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .IncludeSelectedMealPlan(MealPlanCriteria.IncludeRatings)
-                .GetAsync(accountID, cancellationToken);
+                .Include(e => e.SelectedMealPlan)
+                .ThenInclude(e => e.Ratings)
+                .GetAsync(AccountID, cancellationToken);
 
+            if (!account.HasMealPlanSelected())
+                return BadRequest(new ErrorResponse("No Meal Plan is Selected!"));
 
-            account.SelectedMealPlan.SetRating(account.ID, request.Value);
+            account.SelectedMealPlan.SetRating(account.ID, model.Value);
 
             await context.SaveChangesAsync(cancellationToken);
 
             return Ok();
         }
         #endregion
-        private Guid GetAccountIDFromToken()
-        {
-            return new Guid(HttpContext.User.FindFirstValue("AccountID"));
-        }
     }
 }

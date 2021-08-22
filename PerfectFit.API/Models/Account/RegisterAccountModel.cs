@@ -1,0 +1,37 @@
+﻿using PerfectFit.API.Models.Attributes;
+using System;
+using System.ComponentModel.DataAnnotations;
+
+using static PerfectFit.API.Constants.DataAnnotationConstants;
+
+namespace PerfectFit.API.Models.Requests.Account
+{
+    public class RegisterAccountModel
+    {
+        [Required(ErrorMessage = EMAIL_ADDRESS_REQUIRED_ERROR_MESSAGE)]
+        [EmailAddress(ErrorMessage = EMAIL_ADDRESS_FORMAT_ERROR_MESSAGE)]
+        [MaxLength(EMAIL_ADDRESS_MAX_LENGTH, ErrorMessage = EMAIL_ADDRESS_MAX_LENGTH_ERROR_MESSAGE)]
+        public string EmailAddress { get; set; }
+
+        [Required(ErrorMessage = PASSWORD_REQUIRED_ERROR_MESSAGE)]
+        [MaxLength(PASSWORD_MAX_LENGTH, ErrorMessage = PASSWORD_MAX_LENGTH_ERROR_MESSAGE)]
+        [MinLength(PASSWORD_MIN_LENGTH, ErrorMessage = PASSWORD_MIN_LENGTH_ERROR_MESSAGE)]
+        [Password]
+        public string Password { get; set; }
+
+        [Required]
+        [Compare(nameof(Password), ErrorMessage = PASSWORDS_DO_NOT_MATCH_ERROR_MESSAGE)]
+        public string ConfirmPassword { get; set; }
+
+        [Required(ErrorMessage = NAME_REQUIRED_ERROR_MESSAGE)]
+        public string FullName { get; set; }
+
+        [Required(ErrorMessage = GENDER_REQUIRED_ERROR_MESSAGE)]
+        [Gender(ErrorMessage = GENDER_INVALID_ERROR_MESSAGE)]
+        public char Gender { get; set; }
+
+        [Required(ErrorMessage = BIRTH_DATE_REQUIRED_ERROR_MESSAGE)]
+        [BirthDate(ErrorMessage = BIRTH_DATE_INVALID_ERROR_MESSAGE)]
+        public DateTime BirthDate { get; set; }
+    }
+}

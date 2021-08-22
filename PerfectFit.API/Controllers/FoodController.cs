@@ -1,9 +1,10 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using PerfectFit.API.Extensions;
+using PerfectFit.API.Helpers;
+using PerfectFit.API.Models;
 using PerfectFit.Persistence;
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -13,33 +14,31 @@ namespace PerfectFit.API.Controllers
     [Route("[controller]")]
     [ApiController]
     [Authorize]
-    public class FoodController : ControllerBase
+    public class FoodController : DataAccessController
     {
-        private readonly IDbContextFactory<PerfectFitContext> contextFactory;
-
         public FoodController(IDbContextFactory<PerfectFitContext> contextFactory)
-        {
-            this.contextFactory = contextFactory;
-        }
+            : base(contextFactory) { }
 
         [HttpGet]
-        public async Task<IActionResult> GetAllFoodsAsync(CancellationToken cancellationToken = default)
+        public async Task<IActionResult> GetAllFoodsAsync(string search, CancellationToken cancellationToken = default)
         {
+            search = search?.Trim();
+
             using var context = contextFactory.CreateDbContext();
 
-            var list = await context.Foods.ToListAsync(cancellationToken: cancellationToken);
+            var query = context.Foods.AsQueryable();
+            
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(Predicates.SearchFood(search));
+            }
+
+            var list = await query.ToListAsync(cancellationToken);
+
+            if (!list.Any())
+                return NoContent();
 
             return Ok(list);
-        }
-
-        [HttpGet("{foodID}")]
-        public async Task<IActionResult> GetFoodByIDAsync(Guid foodID, CancellationToken cancellationToken = default)
-        {
-            using var context = contextFactory.CreateDbContext();
-
-            var food = await context.Foods.FirstOrDefaultAsync(e => e.ID == foodID, cancellationToken);
-
-            return food != null ? Ok(food) : BadRequest();
         }
     }
 }

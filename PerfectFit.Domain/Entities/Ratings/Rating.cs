@@ -17,7 +17,7 @@ namespace PerfectFit.Domain.Entities.Ratings
         public int Value
         {
             get => _value;
-            set => _value = Guard.Against.OutOfRange(value, nameof(Value), 1, 5, "Invalid Rating Value!");
+            set => _value = Guard.Against.OutOfRange(value, nameof(Value), 0, 5, "Invalid Rating Value!");
         }
 
         protected Rating() { }
