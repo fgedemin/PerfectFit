@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.UI.Views.LoginPage"
+             Shell.FlyoutBehavior="Disabled"
+             Shell.NavBarIsVisible="False">
+    <ContentPage.Content>
+        <StackLayout 
+            VerticalOptions="CenterAndExpand"
+            Padding="40">
+            <Label
+                Text="PerfectFit"
+                Margin="40"
+                HorizontalOptions="FillAndExpand"
+                HorizontalTextAlignment="Center"
+                FontSize="40"/>
+            <Entry
+                Placeholder="E-Mail Address"
+                Text="{Binding EmailAddress}"
+                VerticalOptions="CenterAndExpand"
+                HorizontalOptions="FillAndExpand"/>
+            <Entry
+                Placeholder="Password"
+                IsPassword="True"
+                VerticalOptions="CenterAndExpand"
+                HorizontalOptions="FillAndExpand"
+                Text="{Binding Password}"/>
+            <Button 
+                Text="Login"
+                Command="{Binding LoginCommand}"
+                VerticalOptions="CenterAndExpand"
+                HorizontalOptions="Fill"/>
+            <Label
+                Text="Register"
+                HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding RegisterCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>
