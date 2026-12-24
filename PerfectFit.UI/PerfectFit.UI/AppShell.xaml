@@ -34,10 +34,10 @@
     </TabBar>
 
     <TabBar>
-        <ShellContent Title="Dashboard" Route="DashboardPage" ContentTemplate="{DataTemplate view:DashboardPage}"/>
-        <ShellContent Title="Meal Plans" ContentTemplate="{DataTemplate view:MealPlanPage}"/>
-        <ShellContent Title="Workout Plans" ContentTemplate="{DataTemplate view:WorkoutPlanPage}"/>
-        <ShellContent Title="Coaches" ContentTemplate="{DataTemplate view:CoachPage}"/>
-        <ShellContent Title="Account" ContentTemplate="{DataTemplate view:AccountPage}"/>
+        <ShellContent Title="Dashboard"     Icon="Profile_ICON_Light.png" Route="DashboardPage" ContentTemplate="{DataTemplate view:DashboardPage}"/>
+        <ShellContent Title="Meal Plans"    Icon="Meals_ICON_Light.png" ContentTemplate="{DataTemplate view:MealPlanPage}"/>
+        <ShellContent Title="Workout Plans" Icon="Workout_ICON_Light.png" ContentTemplate="{DataTemplate view:WorkoutPlanPage}"/>
+        <ShellContent Title="Coaches"       Icon="Coaches_ICON_Light.png" ContentTemplate="{DataTemplate view:CoachPage}"/>
+        <ShellContent Title="Account"       Icon="Settings_ICON_Light.png" ContentTemplate="{DataTemplate view:AccountPage}"/>
     </TabBar>
 </Shell>

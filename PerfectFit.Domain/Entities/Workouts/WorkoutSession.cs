@@ -15,15 +15,22 @@ namespace PerfectFit.Domain.Entities.Workouts
             => details.AsReadOnly();
 
         public double CaloriesBurned
-            => details.Where(e => e.WorkoutRoutine is MainWorkoutRoutine mwr && e.Duration >= mwr.Duration)
+            => details.Where(e => e.WorkoutRoutine is MainWorkoutRoutine mwr)
             .DefaultIfEmpty(WorkoutSessionDetails.Empty)
             .Sum(e => (e.WorkoutRoutine as MainWorkoutRoutine).CaloriesBurned);
 
+        public int TotalDuration
+            => details.Sum(e => e.Duration);
         private WorkoutSession() { }
 
         public WorkoutSession(List<WorkoutSessionDetails> details = null)
         {
             this.details = details != null && details.Any() ? details : new();
+        }
+
+        public void AddWorkoutRoutine(WorkoutRoutine workoutRoutine, int duration)
+        {
+            details.Add(new WorkoutSessionDetails(workoutRoutine, duration));
         }
     }
 }

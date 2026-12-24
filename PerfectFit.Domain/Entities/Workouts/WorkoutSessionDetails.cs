@@ -1,5 +1,6 @@
 ﻿using Ardalis.GuardClauses;
 using PerfectFit.Domain.Common;
+using System;
 using System.Collections.Generic;
 
 namespace PerfectFit.Domain.Entities.Workouts

@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.UI.Views.WorkoutPlanV.WorkoutPlanDetailsControlView">
+    <ContentView.Content>
+        <StackLayout
+            Padding="0,0,0,5">
+            <BoxView
+                Color="{StaticResource Primary}"
+                HeightRequest="150"/>
+            <Label
+                Text="{Binding WorkoutPlan.Name}"
+                Margin="20, 10"
+                FontSize="Large"
+                TextColor="Black"
+                FontAttributes="Bold"/>
+            <ListView
+                SelectionMode="None"
+                ItemsSource="{Binding WorkoutPlan.WorkoutRoutines}"
+                HasUnevenRows="True"
+                SeparatorColor="Transparent">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Frame
+                                CornerRadius="10"
+                                Margin="10, 10, 10, 5">
+                                <Frame.Triggers>
+                                    <DataTrigger
+                                        TargetType="Frame"
+                                        Binding="{Binding RoutineType}"
+                                        Value="0">
+                                        <Setter
+                                            Property="BackgroundColor"
+                                            Value="LightGreen"/>
+                                    </DataTrigger>
+                                    <DataTrigger
+                                        TargetType="Frame"
+                                        Binding="{Binding RoutineType}"
+                                        Value="1">
+                                        <Setter
+                                            Property="BackgroundColor"
+                                            Value="Lavender"/>
+                                    </DataTrigger>
+                                    <DataTrigger
+                                        TargetType="Frame"
+                                        Binding="{Binding RoutineType}"
+                                        Value="2">
+                                        <Setter
+                                            Property="BackgroundColor"
+                                            Value="LightPink"/>
+                                    </DataTrigger>
+                                </Frame.Triggers>
+                                <StackLayout
+                                    Orientation="Horizontal">
+                                    <StackLayout
+                                        HorizontalOptions="FillAndExpand">
+                                        <StackLayout.Triggers>
+                                            <DataTrigger
+                                                TargetType="StackLayout"
+                                                Binding="{Binding RoutineType}"
+                                                Value="0">
+                                                <Setter
+                                                    Property="IsVisible"
+                                                    Value="False"/>
+                                            </DataTrigger>
+                                        </StackLayout.Triggers>
+                                        <Label
+                                            Text="{Binding Workout.Name, FallbackValue=''}"
+                                            TextColor="Black"
+                                            FontSize="Medium"/>
+                                        <StackLayout
+                                            Orientation="Horizontal">
+                                            <StackLayout.Triggers>
+                                                <DataTrigger
+                                                    TargetType="StackLayout"
+                                                    Binding="{Binding RoutineType}"
+                                                    Value="1">
+                                                    <Setter
+                                                        Property="IsVisible"
+                                                        Value="False"/>
+                                                </DataTrigger>
+                                            </StackLayout.Triggers>
+                                            <Label
+                                                Text="{Binding Sets, StringFormat='{0} sets,', FallbackValue=''}"/>
+                                            <Label
+                                                Text="{Binding CaloriesBurned,StringFormat='{0} cals', FallbackValue=''}"/>
+                                        </StackLayout>
+                                        
+                                    </StackLayout>
+                                    <Label
+                                        FontSize="Medium"
+                                        Text="Rest"
+                                        TextColor="Black"
+                                        HorizontalOptions="FillAndExpand">
+                                        <Label.Triggers>
+                                            <DataTrigger
+                                                TargetType="Label"
+                                                Binding="{Binding RoutineType}"
+                                                Value="1">
+                                                <Setter
+                                                    Property="IsVisible"
+                                                    Value="False"/>
+                                            </DataTrigger>
+                                            <DataTrigger
+                                                TargetType="Label"
+                                                Binding="{Binding RoutineType}"
+                                                Value="2">
+                                                <Setter
+                                                    Property="IsVisible"
+                                                    Value="False"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <Label
+                                        TextColor="Black"
+                                        FontSize="Large"
+                                        FontAttributes="Bold"
+                                        Text="{Binding Duration, StringFormat='{0}s'}"
+                                        VerticalOptions="Center"/>
+                                    
+                                </StackLayout>
+                            </Frame>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackLayout>
+    </ContentView.Content>
+</ContentView>

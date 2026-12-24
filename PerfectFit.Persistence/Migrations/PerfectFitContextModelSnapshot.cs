@@ -64,9 +64,8 @@ namespace PerfectFit.Persistence.Migrations
                     b.Property<Guid>("AccountID")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("ActivityType")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("ActivityType")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("DateRecorded")
                         .HasColumnType("datetime")
@@ -78,7 +77,7 @@ namespace PerfectFit.Persistence.Migrations
 
                     b.ToTable("Activities");
 
-                    b.HasDiscriminator<string>("ActivityType").HasValue("Activity");
+                    b.HasDiscriminator<int>("ActivityType");
                 });
 
             modelBuilder.Entity("PerfectFit.Domain.Entities.Coaches.Coach", b =>
@@ -87,6 +86,11 @@ namespace PerfectFit.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CoachID");
+
+                    b.Property<string>("ImageURL")
+                        .HasMaxLength(2048)
+                        .HasColumnType("nvarchar(2048)")
+                        .HasColumnName("ImageURL");
 
                     b.HasKey("ID");
 
@@ -181,10 +185,10 @@ namespace PerfectFit.Persistence.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("Description");
 
-                    b.Property<string>("ImageLink")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("ImageLink");
+                    b.Property<string>("ImageURL")
+                        .HasMaxLength(2048)
+                        .HasColumnType("nvarchar(2048)")
+                        .HasColumnName("ImageURL");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -231,11 +235,10 @@ namespace PerfectFit.Persistence.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("WorkoutID");
 
-                    b.Property<string>("GIF")
-                        .IsRequired()
+                    b.Property<string>("GifURL")
                         .HasMaxLength(2048)
                         .HasColumnType("nvarchar(2048)")
-                        .HasColumnName("GIF");
+                        .HasColumnName("GifURL");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -244,6 +247,9 @@ namespace PerfectFit.Persistence.Migrations
                         .HasColumnName("Name");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Workouts");
                 });
@@ -254,6 +260,16 @@ namespace PerfectFit.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("WorkoutPlanID");
+
+                    b.Property<string>("ImageURL")
+                        .HasMaxLength(2048)
+                        .HasColumnType("nvarchar(2048)")
+                        .HasColumnName("ImageURL");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("Name");
 
                     b.HasKey("ID");
 
@@ -271,29 +287,32 @@ namespace PerfectFit.Persistence.Migrations
                         .HasColumnType("int")
                         .HasColumnName("Duration");
 
-                    b.Property<string>("activity_type")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("workout_routine_type")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("RoutineType")
+                        .HasColumnType("int");
 
                     b.HasKey("ID");
 
                     b.ToTable("WorkoutRoutines");
 
-                    b.HasDiscriminator<string>("workout_routine_type").HasValue("WorkoutRoutine");
+                    b.HasDiscriminator<int>("RoutineType");
                 });
 
             modelBuilder.Entity("PerfectFit.Domain.Entities.Workouts.WorkoutRoutineOnPlan", b =>
                 {
+                    b.Property<int>("WorkoutRoutineOnPlanID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
                     b.Property<Guid>("WorkoutPlanID")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("WorkoutRoutineID")
                         .HasColumnType("uniqueidentifier");
 
-                    b.HasKey("WorkoutPlanID", "WorkoutRoutineID");
+                    b.HasKey("WorkoutRoutineOnPlanID");
+
+                    b.HasIndex("WorkoutPlanID");
 
                     b.HasIndex("WorkoutRoutineID");
 
@@ -321,7 +340,7 @@ namespace PerfectFit.Persistence.Migrations
 
                     b.HasIndex("MealID");
 
-                    b.HasDiscriminator().HasValue("meal");
+                    b.HasDiscriminator().HasValue(0);
                 });
 
             modelBuilder.Entity("PerfectFit.Domain.Entities.Activities.WorkoutSessionActivity", b =>
@@ -333,7 +352,7 @@ namespace PerfectFit.Persistence.Migrations
 
                     b.HasIndex("WorkoutSessionID");
 
-                    b.HasDiscriminator().HasValue("workoutsession");
+                    b.HasDiscriminator().HasValue(1);
                 });
 
             modelBuilder.Entity("PerfectFit.Domain.Entities.Ratings.CoachRating", b =>
@@ -368,15 +387,13 @@ namespace PerfectFit.Persistence.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasIndex("WorkoutID");
-
-                    b.HasDiscriminator().HasValue("activity");
                 });
 
             modelBuilder.Entity("PerfectFit.Domain.Entities.Workouts.RestWorkoutRoutine", b =>
                 {
                     b.HasBaseType("PerfectFit.Domain.Entities.Workouts.WorkoutRoutine");
 
-                    b.HasDiscriminator().HasValue("rest");
+                    b.HasDiscriminator().HasValue(0);
                 });
 
             modelBuilder.Entity("PerfectFit.Domain.Entities.Workouts.MainWorkoutRoutine", b =>
@@ -391,7 +408,14 @@ namespace PerfectFit.Persistence.Migrations
                         .HasColumnType("int")
                         .HasColumnName("Sets");
 
-                    b.HasDiscriminator().HasValue("MainWorkoutRoutine");
+                    b.HasDiscriminator().HasValue(2);
+                });
+
+            modelBuilder.Entity("PerfectFit.Domain.Entities.Workouts.WarmupWorkoutRoutine", b =>
+                {
+                    b.HasBaseType("PerfectFit.Domain.Entities.Workouts.ActivityWorkoutRoutine");
+
+                    b.HasDiscriminator().HasValue(1);
                 });
 
             modelBuilder.Entity("PerfectFit.Domain.Entities.Accounts.Account", b =>

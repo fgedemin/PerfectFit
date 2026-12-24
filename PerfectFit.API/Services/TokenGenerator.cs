@@ -20,10 +20,11 @@ namespace PerfectFit.API.Services
 
         public string GenerateAccessToken(Guid accountID)
         {
-            List<Claim> claims = new();
-
-            claims.Add(new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()));
-            claims.Add(new("AccountID", accountID.ToString()));
+            List<Claim> claims = new()
+            {
+                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+                new("AccountID", accountID.ToString())
+            };
 
             return BuildToken(settings.AccessToken, settings.Issuer, settings.Audience, settings.AccessTokenExpirationInMinutes, claims);
         }

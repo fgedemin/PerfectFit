@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using PerfectFit.Domain.Entities.Workouts;
+using PerfectFit.Domain.Entities.Workouts.Enums;
 
 namespace PerfectFit.Persistence.Configurations
 {
@@ -18,9 +19,14 @@ namespace PerfectFit.Persistence.Configurations
                 .HasColumnName("Duration")
                 .IsRequired();
 
-            builder.HasDiscriminator<string>("workout_routine_type")
-                .HasValue<RestWorkoutRoutine>("rest")
-                .HasValue<ActivityWorkoutRoutine>("activity");
+            builder.Property(e => e.RoutineType)
+                .IsRequired()
+                .HasConversion<int>();
+
+            builder.HasDiscriminator(e => e.RoutineType)
+                .HasValue<RestWorkoutRoutine>(RoutineType.Rest)
+                .HasValue<WarmupWorkoutRoutine>(RoutineType.Warmup)
+                .HasValue<MainWorkoutRoutine>(RoutineType.Main);
         }
     }
 }

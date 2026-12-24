@@ -19,6 +19,11 @@ namespace PerfectFit.Persistence.Configurations
             builder.Property(e => e.ID)
                 .HasColumnName("CoachID");
 
+            builder.Property(e => e.ImageURL)
+                .HasColumnName("ImageURL")
+                .IsRequired(false)
+                .HasMaxLength(2048);
+
             builder.OwnsOne(e => e.PersonalInformation, pi =>
             {
                 pi.Property(e => e.FullName)

@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.UI.Views.MealPlanV.MealPlanDetailsControlView"
+             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
+             x:Name="mealPlanDetailsControlView">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <xct:ItemTappedEventArgsConverter x:Key="ItemTapped"/>
+        </ResourceDictionary>
+    </ContentView.Resources>
+    <ContentView.Content>
+        <ScrollView>
+            <StackLayout>
+                <BoxView
+                    Color="{StaticResource Primary}"
+                    HeightRequest="150"
+                    HorizontalOptions="FillAndExpand">
+                </BoxView>
+                <Frame
+                    CornerRadius="10"
+                    Margin="20, 20, 20, 10"
+                    Padding="10">
+                    <StackLayout
+                        Orientation="Vertical"
+                        HorizontalOptions="Center">
+                        <Label
+                        Text="{Binding MealPlan.Name}"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        FontSize="Large"
+                        HorizontalTextAlignment="Center"/>
+                        <Label
+                        Text="{Binding MealPlan.AverageRatings, StringFormat='⭐   {0:G3} Ratings'}"
+                        TextColor="Black"
+                            HorizontalTextAlignment="Center"
+                            FontSize="Micro"/>
+                    </StackLayout>
+
+                </Frame>
+                <Frame 
+                    CornerRadius="10"
+                    Margin="20, 10"
+                    Padding="0">
+                    <StackLayout>
+                        <Label 
+                            Text="Description"
+                            TextColor="{StaticResource Primary}"
+                            FontSize="Medium"
+                            Margin="10, 5, 10, 0"/>
+                        <BoxView
+                            Color="LightGray"
+                            HeightRequest="1"/>
+                        <ScrollView
+                            HeightRequest="125">
+                            <Label
+                                Padding="10, 5"
+                                Text="{Binding MealPlan.Description, TargetNullValue='(none)'}"
+                                TextColor="Black"/>
+                        </ScrollView>
+                    </StackLayout>
+                </Frame>
+                <Frame 
+                    CornerRadius="10"
+                    Margin="20, 10"
+                    Padding="0">
+                    <StackLayout>
+                        <Label 
+                            Text="Meals"
+                            TextColor="{StaticResource Primary}"
+                            FontSize="Medium"
+                            Margin="10, 5, 10, 0"/>
+                        <BoxView
+                            Color="LightGray"
+                            HeightRequest="1"/>
+                        <CarouselView
+                            ItemsSource="{Binding GroupedMeals}"
+                            IndicatorView="mealIndicatorView"
+                            HeightRequest="225"
+                            EmptyView="(no meals)">
+                            <CarouselView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <Label
+                                            Grid.Row="0"
+                                            Margin="20, 10"
+                                            FontAttributes="Bold"
+                                            Text="{Binding DayOfWeek, StringFormat='{0} Meals'}"
+                                            HorizontalTextAlignment="Center"
+                                            TextColor="Black"/>
+                                        <ListView
+                                            SelectionMode="None"
+                                            Margin="10, 0"
+                                            Grid.Row ="1"
+                                            ItemsSource="{Binding Meals}"
+                                            VerticalScrollBarVisibility="Always"
+                                            HasUnevenRows="True">
+                                            <ListView.Behaviors>
+                                                <xct:EventToCommandBehavior
+                                                    EventName="ItemTapped"
+                                                    Command="{Binding BindingContext.ViewMealsCommand, Source={x:Reference mealPlanDetailsControlView}}"
+                                                    EventArgsConverter="{StaticResource ItemTapped}"/>
+                                            </ListView.Behaviors>
+                                            <ListView.ItemTemplate>
+                                                <DataTemplate>
+                                                    <ViewCell>
+                                                        <StackLayout
+                                                            Orientation="Horizontal">
+                                                            <Label 
+                                                                Text="{Binding MealType}"
+                                                                TextColor="Black"
+                                                                FontSize="Default"
+                                                                Margin="10, 10, 5, 10"
+                                                                VerticalTextAlignment="Center"/>
+                                                            <Label
+                                                                HorizontalOptions="EndAndExpand"
+                                                                Text="{Binding TotalCalories, StringFormat='({0:N2} Calories)'}"
+                                                                Margin="5, 10, 10, 10"
+                                                                VerticalTextAlignment="Center"/>
+                                                        </StackLayout>
+                                                    </ViewCell>
+                                                </DataTemplate>
+                                            </ListView.ItemTemplate>
+                                        </ListView>
+                                    </Grid>
+                                </DataTemplate>
+                            </CarouselView.ItemTemplate>
+                        </CarouselView>
+                        <IndicatorView
+                            x:Name="mealIndicatorView"
+                            IndicatorColor="LightGray"
+                            SelectedIndicatorColor="DarkGray"
+                            Margin="10"/>
+                    </StackLayout>
+                </Frame>
+            </StackLayout>
+        </ScrollView>
+    </ContentView.Content>
+</ContentView>

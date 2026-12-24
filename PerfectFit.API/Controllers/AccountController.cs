@@ -43,6 +43,12 @@ namespace PerfectFit.API.Controllers
         }
 
         #region Authentication Routes
+        [HttpGet("verify")]
+        public IActionResult VerifyAsync()
+        {
+            return Ok();
+        }
+
         [HttpPost("register")]
         [AllowAnonymous]
         public async Task<IActionResult> RegisterAsync([FromBody]RegisterAccountModel model, CancellationToken cancellationToken = default)
@@ -139,30 +145,6 @@ namespace PerfectFit.API.Controllers
 
             var account = await context.Accounts
                 .Include(e => e.Anthropometries)
-                .Include(e => e.SelectedMealPlan)
-                .ThenInclude(e => e.Ratings)
-                .Include(e => e.SelectedMealPlan)
-                .ThenInclude(e => e.Meals)
-                .ThenInclude(e => e.Servings)
-                .ThenInclude(e => e.Food)
-                .Include(e => e.SelectedCoach)
-                .ThenInclude(e => e.PreferredWorkoutPlans)
-                .ThenInclude(e => e.WorkoutPlan)
-                .ThenInclude(e => e.WorkoutRoutines)
-                .ThenInclude(e => e.WorkoutRoutine)
-                .ThenInclude(e => (e as ActivityWorkoutRoutine).Workout)
-                .Include(e => e.SelectedCoach)
-                .ThenInclude(e => e.Ratings)
-                .Include(e => e.SelectedCoach)
-                .ThenInclude(e => e.PreferredMealPlans)
-                .ThenInclude(e => e.MealPlan)
-                .ThenInclude(e => e.Ratings)
-                .Include(e => e.SelectedCoach)
-                .ThenInclude(e => e.PreferredMealPlans)
-                .ThenInclude(e => e.MealPlan)
-                .ThenInclude(e => e.Meals)
-                .ThenInclude(e => e.Servings)
-                .ThenInclude(e => e.Food)
                 .GetAsync(AccountID, cancellationToken);
 
             return Ok(account);
@@ -252,16 +234,16 @@ namespace PerfectFit.API.Controllers
 
         // NOTE: Use GetAccountAsync
         [HttpGet("activities")]
-        public async Task<IActionResult> GetActivities(CancellationToken cancellationToken = default)
+        public async Task<IActionResult> GetActivities(DateTime? date, CancellationToken cancellationToken = default)
         {
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .Include(e => e.Activities)
+                .Include(e => e.Activities.Where(e => date == null || e.DateRecorded.Date == date.Value.Date).AsQueryable())
                 .ThenInclude(e => (e as MealActivity).Meal)
                 .ThenInclude(e => e.Servings)
                 .ThenInclude(e => e.Food)
-                .Include(e => e.Activities)
+                .Include(e => e.Activities.Where(e => date == null || e.DateRecorded.Date == date.Value.Date).AsQueryable())
                 .ThenInclude(e => (e as WorkoutSessionActivity).WorkoutSession)
                 .ThenInclude(e => e.Details)
                 .ThenInclude(e => e.WorkoutRoutine)

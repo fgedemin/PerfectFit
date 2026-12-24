@@ -63,7 +63,7 @@ namespace PerfectFit.API.Controllers
                 .GetAsync(AccountID, cancellationToken);
 
             if (!account.HasCoachSelected())
-                return NoContent();
+                return RedirectToAction("GetAllMealPlans");
 
             var mealPlans = account.SelectedCoach.PreferredMealPlans;
 
@@ -113,7 +113,7 @@ namespace PerfectFit.API.Controllers
 
             await context.SaveChangesAsync(cancellationToken);
 
-            return Ok();
+            return Ok(account.SelectedMealPlan.ID);
         }
 
         [HttpDelete]
@@ -153,15 +153,16 @@ namespace PerfectFit.API.Controllers
             var mealActivities = account.GetMealActivityHistories();
             var meals = account.SelectedMealPlan.Meals;
 
-            var result = meals.GroupJoin(mealActivities,
+            var mealsToday = meals.GroupJoin(mealActivities,
                 left => left.ID,
                 right => right.Meal.ID,
                 (left, right) => new { left, right })
                 .SelectMany(
                     x => x.right.DefaultIfEmpty(),
-                    (x, y) => new { Meal = x.left, IsChecked = x.right.Any() });
+                    (x, y) => new { Meal = x.left, IsChecked = x.right.Any() })
+                .OrderBy(e => e.Meal.MealType);
 
-            return Ok(result);
+            return Ok(new { account.SelectedMealPlan.ID, mealsToday });
         }
 
         

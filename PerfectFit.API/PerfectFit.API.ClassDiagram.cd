@@ -1,0 +1,223 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="FullSignature">
+  <Class Name="PerfectFit.API.Models.Requests.Account.AddAnthropometryModel">
+    <Position X="13" Y="3.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Account\AddAnthropometryModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.Requests.Account.LoginAccountModel">
+    <Position X="12.25" Y="8.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAgAAAAA=</HashCode>
+      <FileName>Models\Account\LoginAccountModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.Requests.Account.RegisterAccountModel">
+    <Position X="9.25" Y="7.75" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAICAAAAAAAQAAAAAAAACAAAAAgAAIAA=</HashCode>
+      <FileName>Models\Account\RegisterAccountModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.Requests.Account.UpdatePasswordModel">
+    <Position X="6.25" Y="3.75" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAABAAAAAAAEAAAAAAAAAAAAAAIAA=</HashCode>
+      <FileName>Models\Account\UpdatePasswordModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.Requests.Account.UpdatePersonalInformationModel">
+    <Position X="6.5" Y="7.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAICAAAAAAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Account\UpdatePersonalInformationModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.Attributes.BirthDateAttribute">
+    <Position X="16.25" Y="8" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Attributes\BirthDateAttribute.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.Attributes.GenderAttribute">
+    <Position X="16.25" Y="6.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Attributes\GenderAttribute.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.Attributes.MealTypeAttribute">
+    <Position X="17" Y="3.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Attributes\MealTypeAttribute.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.Attributes.NaturalNumberAttribute">
+    <Position X="18.75" Y="6.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Attributes\NaturalNumberAttribute.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.Attributes.PasswordAttribute">
+    <Position X="16.25" Y="5" Width="5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Attributes\PasswordAttribute.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.Attributes.RatingAttribute">
+    <Position X="18.75" Y="8" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Attributes\RatingAttribute.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.MealPlan.MealTodayModel">
+    <Position X="13.25" Y="6.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\MealPlan\MealTodayModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.Shared.AddRatingModel">
+    <Position X="13.25" Y="5.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAA=</HashCode>
+      <FileName>Models\Shared\AddRatingModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.WorkoutSession.WorkoutSessionDetailModel">
+    <Position X="6.25" Y="9" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAACAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\WorkoutSession\WorkoutSessionDetailModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.WorkoutSession.WorkoutSessionModel">
+    <Position X="9.25" Y="6.25" Width="3.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\WorkoutSession\WorkoutSessionModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.ErrorResponse">
+    <Position X="6.25" Y="5.5" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\ErrorResponse.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Models.JwtSettings">
+    <Position X="9.25" Y="3.75" Width="3.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAAAQAAEAAAAAEAAAAAAUAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\JwtSettings.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Controllers.AccountController">
+    <Position X="3" Y="19.25" Width="9" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAAAAAgDAAAKAQAAAAAAAAgAAASAIAGAAA=</HashCode>
+      <FileName>Controllers\AccountController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Controllers.CoachController" HideInheritanceLine="true">
+    <Position X="14.75" Y="19.25" Width="7" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAAAAAAAAAACAAAAAAAIAAAAAAAAAAAAAEAAQA=</HashCode>
+      <FileName>Controllers\CoachController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Controllers.DataAccessController">
+    <Position X="3.75" Y="13.5" Width="5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAgAgAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Controllers\DataAccessController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Controllers.FoodController" HideInheritanceLine="true">
+    <Position X="15.25" Y="23.75" Width="6.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Controllers\FoodController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Controllers.MealPlanController">
+    <Position X="4.25" Y="16" Width="7.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAEAAAAAgAAAAAAAAAAAAQAAABAgABEAAAAQAAA=</HashCode>
+      <FileName>Controllers\MealPlanController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Controllers.WorkoutController" HideInheritanceLine="true">
+    <Position X="14" Y="21.75" Width="7.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAABQAA=</HashCode>
+      <FileName>Controllers\WorkoutController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Services.TokenGenerator" BaseTypeListCollapsed="true">
+    <Position X="27" Y="17.25" Width="7.5" />
+    <TypeIdentifier>
+      <HashCode>IAAAAAAAAAAAAABAAAAAAAAAAACAAAAAAAAAAACAAAA=</HashCode>
+      <FileName>Services\TokenGenerator.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PerfectFit.API.Services.TokenValidator" BaseTypeListCollapsed="true">
+    <Position X="29.25" Y="21.5" Width="3.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAACAAAAAAAAAAAACEACAAAAAAAAAAAAA=</HashCode>
+      <FileName>Services\TokenValidator.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PerfectFit.API.Extensions.QueryExtensions">
+    <Position X="23.5" Y="14.75" Width="10" />
+    <TypeIdentifier>
+      <HashCode>AAAACAAAAAAAAAAAAAAAAAAAAAIAAAACAAAAJAAAAAA=</HashCode>
+      <FileName>Extensions\QueryExtensions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Constants.DataAnnotationConstants">
+    <Position X="23.5" Y="10.25" Width="4" />
+    <TypeIdentifier>
+      <HashCode>EAgAAABAAEAIAEAAAAAAAKCAAAEAgIABQQAEAAgAAAA=</HashCode>
+      <FileName>Constants\DataAnnotationsConstants.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Helpers.Predicates">
+    <Position X="28" Y="10.25" Width="4.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAQAAAAAAAAACAAAAAAAAAAAAABAAAAAAIAAA=</HashCode>
+      <FileName>Helpers\Predicates.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PerfectFit.API.Startup">
+    <Position X="28" Y="12.25" Width="4.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAABBAAAAAAAAAAAAgAAACAAAAAA=</HashCode>
+      <FileName>Startup.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="PerfectFit.API.Contracts.ITokenGenerator">
+    <Position X="31.5" Y="19.75" Width="3.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAACAAAA=</HashCode>
+      <FileName>Contracts\ITokenGenerator.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="PerfectFit.API.Contracts.ITokenValidator">
+    <Position X="27" Y="19.75" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAACAAAAAAAAAAAAAEAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Contracts\ITokenValidator.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

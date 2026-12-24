@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.UI.Views.CoachV.CoachPreferredWorkoutPlanPage"
+             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
+             Shell.TabBarIsVisible="False"
+             Title="Coach Preferred Workout Plans">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <xct:ItemTappedEventArgsConverter x:Key="ItemTapped"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <ListView
+            Margin="0, 0, 0, 10"
+            SelectionMode="None"
+            VerticalOptions="FillAndExpand"
+            HasUnevenRows="True"
+            ItemsSource="{Binding WorkoutPlans}">
+            <ListView.Behaviors>
+                <xct:EventToCommandBehavior 
+                     EventName="ItemTapped" 
+                     Command="{Binding ViewWorkoutPlanDetails}"
+                     EventArgsConverter="{StaticResource ItemTapped}"/>
+            </ListView.Behaviors>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <StackLayout
+                            Orientation="Horizontal">
+                            <BoxView
+                                HeightRequest="80"
+                                WidthRequest="80"
+                                Color="{StaticResource Primary}"/>
+                            <Label
+                                TextColor="Black"
+                                FontAttributes="Bold"
+                                Text="{Binding Name}"
+                                VerticalTextAlignment="Center"
+                                Margin="10, 0"/>
+                        </StackLayout>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </ContentPage.Content>
+</ContentPage>

@@ -19,6 +19,8 @@ namespace PerfectFit.Domain.Entities.Coaches
         public IReadOnlyCollection<PreferredWorkoutPlan> PreferredWorkoutPlans { get; private set; }
         public IReadOnlyCollection<CoachRating> Ratings => ratings.AsReadOnly();
 
+        public string? ImageURL { get; private set; }
+
         private Coach() // EF Core
         {
             ratings = new();

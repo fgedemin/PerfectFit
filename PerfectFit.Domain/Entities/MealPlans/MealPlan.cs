@@ -12,7 +12,7 @@ namespace PerfectFit.Domain.Entities.MealPlans
     {
         private readonly List<MealPlanRating> ratings;
 
-        public string ImageLink { get; private set; }
+        public string? ImageURL { get; private set; }
         public string Name { get; private set; }
         public string? Description { get; private set; }
         public IReadOnlyCollection<Meal> Meals { get; private set; }

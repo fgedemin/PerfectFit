@@ -29,9 +29,10 @@ namespace PerfectFit.Persistence.Configurations
                 .HasColumnName("Description")
                 .IsRequired(false);
 
-            builder.Property(e => e.ImageLink)
-                .HasColumnName("ImageLink")
-                .IsRequired();
+            builder.Property(e => e.ImageURL)
+                .HasColumnName("ImageURL")
+                .IsRequired(false)
+                .HasMaxLength(2048);
 
             builder.HasMany(e => e.Meals)
                 .WithOne()

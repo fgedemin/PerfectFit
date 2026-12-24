@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:g="clr-namespace:System.Collections.Generic;assembly=System.Runtime"
+             x:Class="PerfectFit.UI.Views.RegisterPage"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             Title="Register an Account">
+    <ContentPage.Content>
+        <StackLayout
+                VerticalOptions="FillAndExpand">
+            <StackLayout Margin="20">
+                <Label
+                        Margin="20, 0"
+                        Text="Credentials"
+                        
+                        FontSize="20"
+                        TextColor="{StaticResource Primary}"/>
+                <Rectangle
+                        HeightRequest="3"
+                        Fill="SlateGray"
+                        StrokeThickness="1"
+                        Margin="0"/>
+                <Entry
+                        Text="{Binding EmailAddress}"
+                        Placeholder="E-Mail Address"
+                        Margin="0, 12, 0, 0"
+                        Keyboard="Email"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Entry
+                            Grid.Column="0"
+                            Text="{Binding Password}"
+                            Placeholder="Password"
+                            Margin="0, 12, 0, 0"
+                            IsPassword="True"/>
+                    <Entry
+                            Grid.Column="1"
+                            Text="{Binding ConfirmPassword}"
+                            Placeholder="Confirm Password"
+                            Margin="0, 12, 0, 0"
+                            IsPassword="True"/>
+                </Grid>
+            </StackLayout>
+
+            <StackLayout Margin="20">
+                <Label
+                        Margin="20, 0"
+                        Text="Personal Information"
+                        
+                        FontSize="20"
+                        TextColor="{StaticResource Primary}"/>
+                <Rectangle
+                        HeightRequest="3"
+                        Fill="SlateGray"
+                        StrokeThickness="1"
+                        Margin="0"/>
+                <Entry
+                        Text="{Binding FullName}"
+                        Placeholder="Full Name"
+                        Margin="0, 12, 0, 0"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackLayout
+                            Grid.Column="0"
+                            Margin="0">
+                        <Label
+                                Text="Gender"
+                                Margin="6, 0, 0, -15"/>
+                        <Picker
+                                Title="Gender"
+                                Grid.Column="0"
+                                Margin="0"
+                                ItemsSource="{Binding GenderList, Mode=OneTime}"
+                                ItemDisplayBinding="{Binding Name}"
+                                SelectedItem="{Binding SelectedGender}"/>
+                    </StackLayout>
+                    <StackLayout
+                            Grid.Column="1"
+                            Margin="0">
+                        <Label
+                                Text="Birth Date"
+                                Margin="6, 0, 0, -15"/>
+                        <DatePicker
+                                Date="{Binding BirthDate}"
+                                MaximumDate="{x:Static sys:DateTime.Now}"
+                                Grid.Column="1"/>
+                    </StackLayout>
+
+                </Grid>
+            </StackLayout>
+
+            <Button
+                    VerticalOptions="End"
+                    Text="Register"
+                    Margin="30, 0"
+                    BackgroundColor="{StaticResource Primary}"
+                    Command="{Binding RegisterCommand}"/>
+        </StackLayout>
+
+    </ContentPage.Content>
+</ContentPage>

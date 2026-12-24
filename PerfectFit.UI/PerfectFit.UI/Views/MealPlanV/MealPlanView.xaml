@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.UI.Views.MealPlanView"
+             xmlns:cvt="clr-namespace:PerfectFit.UI.Converters">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <cvt:InverseBoolConverter x:Key="InvertBool"/>
+        </ResourceDictionary>
+    </ContentView.Resources>
+    <ContentView.Content>
+        <StackLayout>
+            <StackLayout>
+                <StackLayout
+                    IsVisible="{Binding HasData}"
+                    Margin="10"
+                    Orientation="Horizontal">
+                    <Grid
+                        HorizontalOptions="FillAndExpand"
+                        Margin="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                        </Grid.RowDefinitions>
+                        <BoxView
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Grid.RowSpan="2"
+                            BackgroundColor="{StaticResource Primary}"/>
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            TextColor="Black"
+                            FontAttributes="Bold"
+                            Text="{Binding SelectedMealPlanName, StringFormat='{0} (Selected)'}"/>
+                        <Button
+                            CornerRadius="5"
+                            Padding="-5"
+                            Margin="0"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Text="Meals Today"
+                            FontAttributes="Bold"
+                            Command="{Binding ViewMealsTodayCommand}"
+                            FontSize="Micro"/>
+                        <Button 
+                            Padding="-5"
+                            Grid.Row="2"
+                            CornerRadius="5"
+                            Margin="0"
+                            Grid.Column="1"
+                            FontSize="Micro"
+                            FontAttributes="Bold"
+                            Command="{Binding ViewSelectedMealPlanCommand}"
+                            Text="View Details"/>
+                    </Grid>
+                </StackLayout>
+            </StackLayout>
+            <StackLayout
+                IsVisible="{Binding HasData, Converter={StaticResource InvertBool}}">
+                <Label
+                    Margin="20"
+                    HorizontalOptions="CenterAndExpand"
+                    VerticalOptions="CenterAndExpand"
+                    Text="You don't have a selected meal plan :("/>
+            </StackLayout>
+        </StackLayout>
+    </ContentView.Content>
+</ContentView>

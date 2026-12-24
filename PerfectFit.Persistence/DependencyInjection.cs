@@ -8,8 +8,8 @@ namespace PerfectFit.Persistence
     {
         public static IServiceCollection AddPersistenceLayer(this IServiceCollection services, IConfiguration configuration)
         {
-            var connectionString = configuration["ConnectionStrings:pf"];
-            //var connectionString = configuration["ConnectionStrings:PerfectFit"];
+            //var connectionString = configuration["ConnectionStrings:pf"];
+            var connectionString = configuration["ConnectionStrings:PerfectFit"];
 
             services.AddDbContextFactory<PerfectFitContext>(
                 optionsAction: o => o.UseSqlServer(connectionString),

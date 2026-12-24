@@ -16,6 +16,7 @@ namespace PerfectFit.Domain.Entities.Activities
         public WorkoutSessionActivity(WorkoutSession workoutSession)
         {
             WorkoutSession = Guard.Against.Null(workoutSession, nameof(WorkoutSession));
+            DateRecorded = DateTime.Now;
         }
     }
 }
