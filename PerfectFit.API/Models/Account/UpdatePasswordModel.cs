@@ -7,17 +7,17 @@ namespace PerfectFit.API.Models.Requests.Account
 {
     public class UpdatePasswordModel
     {
-        [Required(ErrorMessage = PASSWORD_REQUIRED_ERROR_MESSAGE)]
+        [Required(ErrorMessage = "Current Password is Required!")]
         public string OldPassword { get; set; }
 
-        [Required(ErrorMessage = PASSWORD_REQUIRED_ERROR_MESSAGE)]
+        [Required(ErrorMessage = "New Password is Required!")]
         [MaxLength(PASSWORD_MAX_LENGTH, ErrorMessage = PASSWORD_MAX_LENGTH_ERROR_MESSAGE)]
         [MinLength(PASSWORD_MIN_LENGTH, ErrorMessage = PASSWORD_MIN_LENGTH_ERROR_MESSAGE)]
         [Password]
         public string NewPassword { get; set; }
 
         [Required]
-        [Compare(nameof(NewPassword), ErrorMessage = PASSWORDS_DO_NOT_MATCH_ERROR_MESSAGE)]
+        [Compare(nameof(NewPassword), ErrorMessage = "New Password and Confirm Password do not Match!")]
         public string ConfirmPassword { get; set; }
     }
 }

@@ -24,10 +24,13 @@ namespace PerfectFit.Persistence.Configurations
                 .IsRequired()
                 .HasMaxLength(64);
 
-            builder.Property(e => e.GIF)
-                .HasColumnName("GIF")
-                .IsRequired()
+            builder.Property(e => e.GifURL)
+                .HasColumnName("GifURL")
+                .IsRequired(false)
                 .HasMaxLength(2048);
+
+            builder.HasIndex(e => e.Name)
+                .IsUnique();
         }
     }
 }

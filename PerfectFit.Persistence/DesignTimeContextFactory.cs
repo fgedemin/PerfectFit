@@ -21,8 +21,8 @@ namespace PerfectFit.Persistence
                 .AddJsonFile("appsettings.json")
                 .Build();
 
-            string connectionString = config.GetConnectionString("pf");
-            //string connectionString = config.GetConnectionString("PerfectFit");
+            //string connectionString = config.GetConnectionString("pf");
+            string connectionString = config.GetConnectionString("PerfectFit");
 
             if (string.IsNullOrWhiteSpace(connectionString))
                 throw new InvalidOperationException("connection string does not exist!");

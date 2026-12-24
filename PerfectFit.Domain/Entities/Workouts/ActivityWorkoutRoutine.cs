@@ -1,6 +1,8 @@
-﻿namespace PerfectFit.Domain.Entities.Workouts
+﻿using PerfectFit.Domain.Entities.Workouts.Enums;
+
+namespace PerfectFit.Domain.Entities.Workouts
 {
-    public class ActivityWorkoutRoutine : WorkoutRoutine
+    public abstract class ActivityWorkoutRoutine : WorkoutRoutine
     {
         public Workout Workout { get; private set; }
 

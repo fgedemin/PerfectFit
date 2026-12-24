@@ -36,6 +36,9 @@ namespace PerfectFit.API.Controllers
                 .ThenInclude(e => e.Meals)
                 .ThenInclude(e => e.Servings)
                 .ThenInclude(e => e.Food)
+                .Include(e => e.PreferredMealPlans)
+                .ThenInclude(e => e.MealPlan)
+                .ThenInclude(e => e.Ratings)
                 .Include(e => e.PreferredWorkoutPlans)
                 .ThenInclude(e => e.WorkoutPlan)
                 .ThenInclude(e => e.WorkoutRoutines)
@@ -63,6 +66,10 @@ namespace PerfectFit.API.Controllers
                 .ThenInclude(e => e.Meals)
                 .ThenInclude(e => e.Servings)
                 .ThenInclude(e => e.Food)
+                .Include(e => e.SelectedCoach)
+                .ThenInclude(e => e.PreferredMealPlans)
+                .ThenInclude(e => e.MealPlan)
+                .ThenInclude(e => e.Ratings)
                 .Include(e => e.SelectedCoach)
                 .ThenInclude(e => e.PreferredWorkoutPlans)
                 .ThenInclude(e => e.WorkoutPlan)
@@ -98,7 +105,7 @@ namespace PerfectFit.API.Controllers
 
             await context.SaveChangesAsync(cancellationToken);
 
-            return Ok();
+            return Ok(account.SelectedCoach.ID);
         }
 
         [HttpDelete]

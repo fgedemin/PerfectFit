@@ -9,6 +9,8 @@ namespace PerfectFit.Domain.Entities.Workouts
 {
     public class WorkoutPlan : Entity
     {
+        public string Name { get; private set; }
+        public string? ImageURL { get; private set; }
         public IReadOnlyCollection<WorkoutRoutineOnPlan> WorkoutRoutines { get; private set; }
 
         private WorkoutPlan() { }

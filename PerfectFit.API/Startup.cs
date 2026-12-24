@@ -18,7 +18,6 @@ using PerfectFit.API.Models;
 using PerfectFit.API.Contracts;
 using PerfectFit.API.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using System.Text.Json.Serialization;
 using Microsoft.OpenApi.Models;
 
 namespace PerfectFit.API
@@ -65,36 +64,8 @@ namespace PerfectFit.API
                 };
             });
 
-            services.AddControllers();
-            services.AddSwaggerGen(cfg =>
-            {
-                var jwtAuthScheme = new OpenApiSecurityScheme
-                {
-                    Scheme = "Bearer",
-                    BearerFormat = "JWT",
-                    Name = "Authorization",
-                    In = ParameterLocation.Header,
-                    Type = SecuritySchemeType.ApiKey,
-                    Description = "JWT Authorization Header using Bearer Token Scheme (Example: 'Bearer [ACCESS_TOKEN]'",
-
-                    Reference = new OpenApiReference
-                    {
-                        Id = JwtBearerDefaults.AuthenticationScheme,
-                        Type = ReferenceType.SecurityScheme
-                    }
-                };
-
-                cfg.SwaggerDoc("v1", new() { Title = "PerfectFit.API", Version = "v1" });
-                cfg.AddSecurityDefinition(jwtAuthScheme.Reference.Id, jwtAuthScheme);
-                cfg.AddSecurityRequirement(new() { { jwtAuthScheme, Array.Empty<string>() } });
-            });
-
-            services.AddCors(o => o.AddPolicy("MyPolicy", b => 
-            {
-                b.AllowAnyMethod();
-                b.AllowAnyHeader();
-                b.AllowAnyOrigin();
-            }));
+            services.AddControllers()
+                .AddNewtonsoftJson();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -102,16 +73,8 @@ namespace PerfectFit.API
         {
             if (env.IsDevelopment())
             {
-                app.UseSwagger();
-                app.UseSwaggerUI(c =>
-                {
-                    c.SwaggerEndpoint("/swagger/v1/swagger.json", "PerfectFit API v1");
-                });
-
                 app.UseDeveloperExceptionPage();
             }
-
-            app.UseCors("MyPolicy");
 
             app.UseHttpsRedirection();
 

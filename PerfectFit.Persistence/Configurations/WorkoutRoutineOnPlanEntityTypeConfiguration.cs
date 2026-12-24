@@ -16,10 +16,10 @@ namespace PerfectFit.Persistence.Configurations
         {
             builder.ToTable("WorkoutRoutineOnPlans");
 
-            builder.Property<Guid>("WorkoutPlanID");
+            builder.Property<int>("WorkoutRoutineOnPlanID");
             builder.Property<Guid>("WorkoutRoutineID");
 
-            builder.HasKey("WorkoutPlanID", "WorkoutRoutineID");
+            builder.HasKey("WorkoutRoutineOnPlanID");
 
             builder.HasOne(e => e.WorkoutRoutine)
                 .WithMany()

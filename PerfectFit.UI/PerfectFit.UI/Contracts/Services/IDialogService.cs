@@ -7,7 +7,7 @@ namespace PerfectFit.UI.Contracts.Services
 {
     public interface IDialogService
     {
-        Task DisplayMessage(string title, string message);
-        Task DisplayError(string title, string message, string accept, string cancel);
+        Task DisplayMessageAsync(string title, string message);
+        Task<bool> DisplayMessageAsync(string title, string message, string accept, string cancel);
     }
 }

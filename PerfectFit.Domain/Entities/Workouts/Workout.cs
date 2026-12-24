@@ -10,7 +10,7 @@ namespace PerfectFit.Domain.Entities.Workouts
     public class Workout : Entity
     {
         public string Name { get; private set; }
-        public string GIF { get; private set; }
+        public string? GifURL { get; private set; }
 
         private Workout() { }
     }

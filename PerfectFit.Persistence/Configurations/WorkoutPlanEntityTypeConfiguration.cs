@@ -15,6 +15,15 @@ namespace PerfectFit.Persistence.Configurations
             builder.Property(e => e.ID)
                 .HasColumnName("WorkoutPlanID");
 
+            builder.Property(e => e.Name)
+                .HasColumnName("Name")
+                .IsRequired();
+
+            builder.Property(e => e.ImageURL)
+                .HasColumnName("ImageURL")
+                .IsRequired(false)
+                .HasMaxLength(2048);
+
             builder.HasMany(e => e.WorkoutRoutines)
                 .WithOne()
                 .HasForeignKey("WorkoutPlanID")

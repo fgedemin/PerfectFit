@@ -5,6 +5,7 @@ using PerfectFit.Domain.Entities.Coaches;
 using PerfectFit.Domain.Entities.MealPlans;
 using PerfectFit.Domain.Entities.MealPlans.Enums;
 using PerfectFit.Domain.Entities.Shared;
+using PerfectFit.Domain.Entities.Workouts;
 using PerfectFit.Domain.Extensions;
 using System;
 using System.Collections.Generic;
@@ -56,10 +57,7 @@ namespace PerfectFit.Domain.Entities.Accounts
 
         public IReadOnlyCollection<Anthropometry> Anthropometries => anthropometries.AsReadOnly();
         public IReadOnlyCollection<RefreshToken> RefreshTokens => refreshTokens.AsReadOnly();
-        public IReadOnlyCollection<Activity> Activities => activities
-            .Select(e => e is MealActivity mct ? mct : null)
-            .ToList()
-            .AsReadOnly();
+        public IReadOnlyCollection<Activity> Activities => activities;
 
         private Account() // EF Core
         {
@@ -128,6 +126,11 @@ namespace PerfectFit.Domain.Entities.Accounts
                 e => e is MealActivity mct 
                 && mct.DateRecorded.Date == DateTime.Today
                 && mct.Meal == meal);
+        }
+
+        public void AddWorkoutSession(WorkoutSession workoutSession)
+        {
+            activities.Add(workoutSession);
         }
 
         public bool HasMealPlanSelected()

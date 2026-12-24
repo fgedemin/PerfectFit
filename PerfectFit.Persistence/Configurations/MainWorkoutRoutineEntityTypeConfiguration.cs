@@ -10,8 +10,6 @@ namespace PerfectFit.Persistence.Configurations
     {
         public void Configure(EntityTypeBuilder<MainWorkoutRoutine> builder)
         {
-            builder.Property<Guid>("WorkoutID");
-
             builder.Property(e => e.CaloriesBurned)
                 .HasColumnName("CaloriesBurned")
                 .HasColumnType("float")

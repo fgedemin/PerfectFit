@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.UI.Views.AnthropometryView"
+             xmlns:cv="clr-namespace:PerfectFit.UI.Converters">
+
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <cv:InverseBoolConverter x:Key="InvertBool"/>
+        </ResourceDictionary>
+    </ContentView.Resources>
+    <ContentView.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid 
+                Grid.Row="0"
+                IsVisible="{Binding HasData}"
+                Margin="10, 10, 10, 0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Label
+                    Grid.Row="0"
+                    TextColor="Black"
+                    Text="{Binding LatestRecord.Height, StringFormat='Height: &#x09;{0:N2} cm'}"/>
+                <Label
+                    Grid.Row="1"
+                    TextColor="Black"
+                    Text="{Binding LatestRecord.Weight, StringFormat='Weight: &#x09;{0:N2} kg'}"/>
+                <Label
+                    Grid.Row="2"
+                    FontSize="Micro"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding LatestRecord.DateRecorded, StringFormat='(Recorded at {0:MM/dd/yy})'}"/>
+                <StackLayout
+                    Grid.Row="0"
+                    Grid.RowSpan="3"
+                    Grid.Column="1"
+                    Orientation="Vertical"
+                    VerticalOptions="CenterAndExpand">
+                    <Label
+                        Text="BMI"
+                        FontSize="Micro"
+                        HorizontalTextAlignment="Center"/>
+                    <Label
+                        Text="{Binding LatestRecord.BMI, StringFormat='{0:N2}'}"
+                        TextColor="Black"
+                        FontSize="Medium"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"/>
+                    <Label
+                        Text="{Binding LatestRecord.Status}"
+                        FontSize="Caption"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"/>
+                </StackLayout>
+            </Grid>
+            <StackLayout
+                Grid.Row="1"
+                Orientation="Horizontal"
+                FlowDirection="RightToLeft"
+                Margin="10">
+                <Button
+                    IsVisible="{Binding HasData}"
+                    Margin="0"
+                    Text="View"
+                    CornerRadius="10"
+                    Command="{Binding ViewRecordsCommand}"/>
+                <Button
+                    Margin="0"
+                    Text="Record BMI"
+                    CornerRadius="10"
+                    Command="{Binding RecordBmiCommand}"/>
+                <Label
+                    HorizontalOptions="FillAndExpand"
+                    VerticalTextAlignment="Center"
+                    Margin="20,0"
+                    FontSize="Subtitle"
+                    Text="Want to track your BMI?"
+                    IsVisible="{Binding HasData, Converter={StaticResource InvertBool}}"/>
+            </StackLayout>
+        </Grid>
+    </ContentView.Content>
+</ContentView>

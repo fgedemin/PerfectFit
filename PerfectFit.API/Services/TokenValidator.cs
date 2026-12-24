@@ -34,8 +34,7 @@ namespace PerfectFit.API.Services
             var validationParameters = new TokenValidationParameters
             {
                 ValidateIssuerSigningKey = true,
-                IssuerSigningKey = new SymmetricSecurityKey(
-                    Encoding.UTF8.GetBytes(issuerToken)),
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(issuerToken)),
 
                 ValidateIssuer = true,
                 ValidIssuer = settings.Issuer,

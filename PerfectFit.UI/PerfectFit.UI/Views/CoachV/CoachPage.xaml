@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.UI.Views.CoachPage"
+             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
+             xmlns:vw="clr-namespace:PerfectFit.UI.Views.CoachV"
+             xmlns:cvt="clr-namespace:PerfectFit.UI.Converters"
+             Title="Coaches">
+    <ContentPage.Behaviors>
+        <xct:EventToCommandBehavior
+            EventName="Appearing"
+            Command="{Binding LoadCoachesCommand}"/>
+    </ContentPage.Behaviors>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <xct:ItemTappedEventArgsConverter x:Key="ItemTapped" />
+            <cvt:GenderConverter x:Key="Gender"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <Grid
+            xct:StateLayout.CurrentState="{Binding CurrentState}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <xct:StateLayout.StateViews>
+                <xct:StateView
+                    StateKey="Loading"
+                    VerticalOptions="CenterAndExpand"
+                    HorizontalOptions="CenterAndExpand">
+                    <StackLayout>
+                        <ActivityIndicator
+                            IsRunning="True"/>
+                        <Label
+                            Text="Loading Coaches, please wait..."/>
+                    </StackLayout>
+                </xct:StateView>
+                <xct:StateView
+                    StateKey="Error"
+                    VerticalOptions="CenterAndExpand"
+                    HorizontalOptions="CenterAndExpand">
+                    <StackLayout>
+                        <Label
+                            Text="ERROR!"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="Red"
+                            FontSize="Large"/>
+                        <Label
+                            Text="Failed to load Coaches."/>
+                    </StackLayout>
+                </xct:StateView>
+            </xct:StateLayout.StateViews>
+
+            <StackLayout>
+                <Frame 
+                    CornerRadius="10"
+                    Margin="20, 20, 20, 10"
+                    Padding="0">
+                    <vw:SelectedCoachMiniView/>
+                </Frame>
+                <Frame
+                    CornerRadius="10"
+                    Margin="20, 10, 20, 20"
+                    Padding="0">
+                    <StackLayout>
+                        <Label
+                            TextColor="Black"
+                            FontAttributes="Bold"
+                            Text="Available Coaches"
+                            VerticalTextAlignment="Center"
+                            HorizontalTextAlignment="Center"
+                            Padding="10"/>
+                        <BoxView
+                            Color="LightGray"
+                            HeightRequest="1"/>
+                        <ListView
+                            Margin="0, 0, 0, 10"
+                            SelectionMode="None"
+                            VerticalOptions="FillAndExpand"
+                            HasUnevenRows="True"
+                            ItemsSource="{Binding Coaches}">
+                            <ListView.Behaviors>
+                                <xct:EventToCommandBehavior
+                                    EventName="ItemTapped"
+                                    Command="{Binding ViewCoachDetailsCommand}"
+                                    EventArgsConverter="{StaticResource ItemTapped}"/>
+                            </ListView.Behaviors>
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <ViewCell>
+                                        <StackLayout
+                                            Orientation="Horizontal">
+                                            <BoxView
+                                                HeightRequest="80"
+                                                WidthRequest="80"
+                                                Color="{StaticResource Primary}"/>
+                                            <StackLayout
+                                                Orientation="Vertical"
+                                                Margin="10, 20">
+                                                <StackLayout
+                                                    Orientation="Horizontal">
+                                                    <Label
+                                                        TextColor="Black"
+                                                        FontAttributes="Bold"
+                                                        Text="{Binding PersonalInformation.FullName}"
+                                                        VerticalTextAlignment="End"/>
+                                                    <Label
+                                                        TextColor="Black"
+                                                        FontAttributes="Bold"
+                                                        Text="{Binding PersonalInformation.Gender, Converter={StaticResource Gender}}">
+                                                        <Label.Triggers>
+                                                            <Trigger
+                                                                TargetType="Label"
+                                                                Property="Text"
+                                                                Value="♂">
+                                                                <Setter Property="TextColor" Value="Blue"/>
+                                                                <Setter Property="FontSize" Value="Medium"/>
+                                                            </Trigger>
+                                                            <Trigger
+                                                                TargetType="Label"
+                                                                Property="Text"
+                                                                Value="♀">
+                                                                <Setter Property="TextColor" Value="DeepPink"/>
+                                                                <Setter Property="FontSize" Value="Small"/>
+                                                            </Trigger>
+                                                        </Label.Triggers>
+                                                    </Label>
+                                                </StackLayout>
+                                                <Label
+                                                    Text="{Binding AverageRatings, StringFormat='⭐ {0:N2}'}"
+                                                    TextColor="Black"/>
+                                            </StackLayout>
+                                        </StackLayout>
+                                    </ViewCell>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackLayout>
+                    
+                </Frame>
+            </StackLayout>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

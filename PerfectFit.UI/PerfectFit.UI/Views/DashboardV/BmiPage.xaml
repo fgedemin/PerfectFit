@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.UI.Views.BmiPage"
+             Shell.TabBarIsVisible="False"
+             Title="Your BMI Records">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Clear All" Command="{Binding ClearAllRecordsCommand}"/>
+    </ContentPage.ToolbarItems>
+    <ContentPage.Content>
+        <StackLayout>
+            <ListView
+                SelectionMode="None"
+                VerticalOptions="FillAndExpand"
+                HasUnevenRows="True"
+                ItemsSource="{Binding AnthropometryList}">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Grid 
+                                Grid.Row="0"
+                                Margin="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Label
+                                    Grid.Row="0"
+                                    TextColor="Black"
+                                    Text="{Binding Height, StringFormat='Height: {0:N2} cm'}"/>
+                                <Label
+                                    Grid.Row="1"
+                                    TextColor="Black"
+                                    Text="{Binding Weight, StringFormat='Weight: {0:N2} kg'}"/>
+                            <Label
+                                    Grid.Row="2"
+                                    FontSize="Micro"
+                                    VerticalTextAlignment="Center"
+                                    Text="{Binding DateRecorded, StringFormat='(Recorded at {0:MM/dd/yy})'}"/>
+                                <StackLayout
+                                    Grid.Row="0"
+                                    Grid.RowSpan="3"
+                                    Grid.Column="1"
+                                    Orientation="Vertical"
+                                    VerticalOptions="CenterAndExpand">
+                                    <Label
+                                        Text="BMI"
+                                        FontSize="Micro"
+                                        HorizontalTextAlignment="Center"/>
+                                    <Label
+                                        Text="{Binding BMI, StringFormat='{0:N4}'}"
+                                        TextColor="Black"
+                                        FontSize="Medium"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"/>
+                                <Label
+                                    Text="{Binding Status}"
+                                    FontSize="Caption"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+                                </StackLayout>
+                            </Grid>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

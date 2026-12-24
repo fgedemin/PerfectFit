@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.UI.Views.CoachV.SelectedCoachDetailsPage"
+             Shell.TabBarIsVisible="False"
+             xmlns:vw="clr-namespace:PerfectFit.UI.Views.CoachV"
+             Title="Viewing Selected Coach">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Rate" Order="Secondary" Command="{Binding RateCoachCommand}"/>
+        <ToolbarItem Text="Remove Coach" Order="Secondary" Command="{Binding RemoveCoachCommand}"/>
+    </ContentPage.ToolbarItems>
+    <ContentPage.Content>
+        <vw:CoachDetailsControlView/>
+    </ContentPage.Content>
+</ContentPage>

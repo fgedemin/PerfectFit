@@ -13,14 +13,14 @@ namespace PerfectFit.UI.Services
         {
 
         }
-        public async Task DisplayError(string title, string message, string accept, string cancel)
+        public async Task<bool> DisplayMessageAsync(string title, string message, string accept, string cancel)
         {
-            await Application.Current.MainPage.DisplayAlert(title, message, accept, cancel);
+            return await Application.Current.MainPage.DisplayAlert(title, message, accept, cancel);
         }
 
-        public async Task DisplayMessage(string title, string message)
+        public async Task DisplayMessageAsync(string title, string message)
         {
-            await Application.Current.MainPage.DisplayAlert(title, message, "close");
+            await Application.Current.MainPage.DisplayAlert(title, message, "OK");
         }
     }
 }
