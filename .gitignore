@@ -11,6 +11,9 @@
 *.sln.docstates
 *.json
 
+!PerfectFit.API/appsettings.json
+!PerfectFit.Persistence/appsettings.json
+
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
