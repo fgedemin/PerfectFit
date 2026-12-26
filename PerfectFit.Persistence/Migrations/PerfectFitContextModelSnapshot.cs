@@ -16,7 +16,7 @@ partial class PerfectFitContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226032459_UpgradeModelSnapshotToEF11";
+    public override string LastMigrationId => "20261226041523_WidenPasswordForHashingAndUniqueEmail";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -43,8 +43,8 @@ partial class PerfectFitContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Password")
                     .IsRequired()
-                    .HasMaxLength(32)
-                    .HasColumnType("nvarchar(32)")
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)")
                     .HasColumnName("Password");
 
                 b.Property<Guid?>("SelectedCoachID")
@@ -54,6 +54,9 @@ partial class PerfectFitContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier");
 
                 b.HasKey("ID");
+
+                b.HasIndex("EmailAddress")
+                    .IsUnique();
 
                 b.HasIndex("SelectedCoachID");
 

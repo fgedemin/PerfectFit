@@ -18,7 +18,7 @@ namespace PerfectFit.Domain.Entities.Accounts
         private string emailAddress;
         private string password;
         private PersonalInformation personalInformation;
-        private MealPlan? selectedMealPlan;
+        private MealPlan selectedMealPlan;
         private readonly List<Anthropometry> anthropometries;
         private readonly List<RefreshToken> refreshTokens;
         private readonly List<Activity> activities;
@@ -32,7 +32,7 @@ namespace PerfectFit.Domain.Entities.Accounts
         public string Password
         {
             get => password;
-            set => password = Guard.Against.InvalidPasswordRequirements(value.Trim(), nameof(Password));
+            set => password = Guard.Against.NullOrWhiteSpace(value.Trim(), nameof(Password));
         }
 
         public PersonalInformation PersonalInformation
@@ -41,7 +41,7 @@ namespace PerfectFit.Domain.Entities.Accounts
             set => personalInformation = Guard.Against.Null(value, nameof(PersonalInformation));
         }
 
-        public MealPlan? SelectedMealPlan
+        public MealPlan SelectedMealPlan
         {
             get => selectedMealPlan;
             set
@@ -53,7 +53,7 @@ namespace PerfectFit.Domain.Entities.Accounts
             }
         }
 
-        public Coach? SelectedCoach { get; set; }
+        public Coach SelectedCoach { get; set; }
 
         public IReadOnlyCollection<Anthropometry> Anthropometries => anthropometries.AsReadOnly();
         public IReadOnlyCollection<RefreshToken> RefreshTokens => refreshTokens.AsReadOnly();
@@ -66,7 +66,7 @@ namespace PerfectFit.Domain.Entities.Accounts
             activities = new();
         }
 
-        internal Account(string emailAddress, string password, PersonalInformation personalInformation)
+        internal Account(string emailAddress, string password, PersonalInformation personalInformation) : this()
         {
             EmailAddress = emailAddress;
             Password = password;
@@ -123,7 +123,7 @@ namespace PerfectFit.Domain.Entities.Accounts
                     message: "Meal not yet taken!");
 
             activities.RemoveAll(
-                e => e is MealActivity mct 
+                e => e is MealActivity mct
                 && mct.DateRecorded.Date == DateTime.Today
                 && mct.Meal == meal);
         }
@@ -141,7 +141,7 @@ namespace PerfectFit.Domain.Entities.Accounts
 
         public bool HasMealAlreadyTaken(Meal meal)
             => activities.Any(
-                e => e is MealActivity mct 
+                e => e is MealActivity mct
                 && mct.DateRecorded.Date == DateTime.Today
                 && mct.Meal == meal);
 

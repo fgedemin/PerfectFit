@@ -25,10 +25,13 @@ namespace PerfectFit.Persistence.Configurations
                 .HasMaxLength(256)
                 .HasField("emailAddress");
 
+            builder.HasIndex(e => e.EmailAddress)
+                .IsUnique();
+
             builder.Property(e => e.Password)
                 .HasColumnName("Password")
                 .IsRequired()
-                .HasMaxLength(32)
+                .HasMaxLength(256)
                 .HasField("password");
 
             builder.OwnsOne(e => e.PersonalInformation, pi =>
