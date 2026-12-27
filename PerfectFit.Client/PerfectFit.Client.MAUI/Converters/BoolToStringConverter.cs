@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace PerfectFit.UI.Converters
-{
-    public class BoolToStringConverter : BoolToValueConverter<string> { }
-}
+namespace PerfectFit.Client.MAUI.Converters;
+
+public class BoolToStringConverter : BoolToValueConverter<string>;

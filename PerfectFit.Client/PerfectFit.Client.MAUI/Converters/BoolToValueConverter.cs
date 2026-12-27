@@ -1,25 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Text;
-using Xamarin.Forms;
+﻿using System.Globalization;
 
-namespace PerfectFit.UI.Converters
+namespace PerfectFit.Client.MAUI.Converters;
+
+public class BoolToValueConverter<T> : IValueConverter
 {
-    public class BoolToValueConverter<T> : IValueConverter
+    public T? TrueValue { get; set; }
+    public T? FalseValue { get; set; }
+
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        public T TrueValue { get; set; }
-        public T FalseValue { get; set; }
+        return value is true ? TrueValue : FalseValue;
+    }
 
-
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            return value == null ? FalseValue : ((bool)value ? TrueValue : FalseValue);
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            return value != null && EqualityComparer<T>.Default.Equals((T)value, TrueValue);
-        }
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        return value is T t && EqualityComparer<T>.Default.Equals(t, TrueValue);
     }
 }
