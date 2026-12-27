@@ -1,23 +1,12 @@
-﻿using PerfectFit.UI.Helpers;
-using PerfectFit.UI.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using PerfectFit.Client.Core.ViewModels.Account;
 
-using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
+namespace PerfectFit.Client.MAUI.Views;
 
-namespace PerfectFit.UI.Views
+public partial class AccountPage : ContentPage
 {
-    [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class AccountPage : ContentPage
+    public AccountPage(AccountViewModel viewModel)
     {
-        public AccountPage()
-        {
-            InitializeComponent();
-            BindingContext = ServiceContainer.Instance.GetService<AccountViewModel>();
-        }
+        InitializeComponent();
+        BindingContext = viewModel;
     }
 }

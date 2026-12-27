@@ -15,7 +15,7 @@ namespace PerfectFit.Client.Core;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddPerfectFitClientApplication(this IServiceCollection services,IConfiguration configuration)
+    public static IServiceCollection AddPerfectFitClientCore(this IServiceCollection services,IConfiguration configuration)
     {
         services.Configure<ApiOptions>(configuration.GetSection(ApiOptions.SectionName));
         services.AddSingleton<ISessionCache, InMemorySessionCache>();

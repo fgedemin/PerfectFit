@@ -1,23 +1,23 @@
-﻿using PerfectFit.UI.Helpers;
-using PerfectFit.UI.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using PerfectFit.Client.Core.Abstractions;
+using PerfectFit.Client.Core.ViewModels.Auth;
 
-using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
+namespace PerfectFit.Client.MAUI.Views;
 
-namespace PerfectFit.UI.Views
+public partial class LoginPage : ContentPage
 {
-    [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class LoginPage : ContentPage
+    public LoginPage(LoginViewModel viewModel)
     {
-        public LoginPage()
+        InitializeComponent();
+        BindingContext = viewModel;
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is INavigationAware aware)
         {
-            InitializeComponent();
-            BindingContext = ServiceContainer.Instance.GetService<LoginViewModel>();
+            await aware.OnNavigatedToAsync();
         }
     }
 }

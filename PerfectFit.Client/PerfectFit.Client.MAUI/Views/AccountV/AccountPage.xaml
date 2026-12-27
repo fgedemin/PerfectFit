@@ -1,18 +1,22 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.AccountPage"
+             x:Class="PerfectFit.Client.MAUI.Views.AccountPage"
              Title="Account">
-    <ContentPage.Content>
-        <StackLayout>
-            <Button
-                Margin="20, 20, 20, 10"
-                Command="{Binding ChangePasswordCommand}"
-                Text="Change Password"/>
-            <Button
-                Margin="20, 10, 20, 20"
-                Command="{Binding LogoutCommand}"
-                Text="Logout"/>
-        </StackLayout>
-    </ContentPage.Content>
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="16">
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Security &amp; Session" Style="{StaticResource SectionTitleStyle}" />
+                    <BoxView Style="{StaticResource DividerStyle}" />
+                    <Button Text="Change Password"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding ChangePasswordCommand}" />
+                    <Button Text="Log Out"
+                            Style="{StaticResource DangerButtonStyle}"
+                            Command="{Binding LogoutCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

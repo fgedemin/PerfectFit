@@ -1,24 +1,81 @@
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using PerfectFit.Client.Core;
+using PerfectFit.Client.Core.Abstractions;
+using PerfectFit.Client.Core.ViewModels.Account;
+using PerfectFit.Client.Core.ViewModels.Auth;
+using PerfectFit.Client.MAUI.Services;
+using PerfectFit.Client.MAUI.Views;
 
 namespace PerfectFit.Client.MAUI;
 
 public static class MauiProgram
 {
-	public static MauiApp CreateMauiApp()
-	{
-		var builder = MauiApp.CreateBuilder();
-		builder
-			.UseMauiApp<App>()
-			.ConfigureFonts(fonts =>
-			{
-				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-			});
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp<App>()
+            .ConfigureFonts(fonts =>
+            {
+                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+            });
+
+        var configuration = LoadConfiguration();
+        builder.Services.Configure<TokenStorageOptions>(configuration.GetSection(TokenStorageOptions.SectionName));
+        builder.Services.AddPerfectFitClientCore(configuration);
+
+        builder.Services.AddSingleton<IThemePaletteProvider, PlatformThemePaletteProvider>();
+        builder.Services.AddSingleton<IToastManager, ToastManager>();
+        builder.Services.AddSingleton<INotifier, MauiNotifier>();
+        builder.Services.AddSingleton<OverlayLoadingService>();
+        builder.Services.AddSingleton<ILoadingService>(sp => sp.GetRequiredService<OverlayLoadingService>());
+        builder.Services.AddSingleton<ITokenStore, PlatformTokenStore>();
+
+        var registry = new PageRegistry()
+            .Register<LoginViewModel, LoginPage>()
+            .Register<RegisterViewModel, RegisterPage>()
+            .Register<AccountViewModel, AccountPage>()
+            .Register<ChangePasswordViewModel, ChangePasswordPage>();
+
+        builder.Services.AddSingleton(registry);
+        builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
+        builder.Services.AddSingleton<AppShell>();
+        builder.Services.AddSingleton<App>();
+
+        // ViewModels & Pages (Auth + Account slice)
+        builder.Services.AddTransient<LoginViewModel>();
+        builder.Services.AddTransient<RegisterViewModel>();
+        builder.Services.AddTransient<AccountViewModel>();
+        builder.Services.AddTransient<ChangePasswordViewModel>();
+
+        builder.Services.AddTransient<LoginPage>();
+        builder.Services.AddTransient<RegisterPage>();
+        builder.Services.AddTransient<AccountPage>();
+        builder.Services.AddTransient<ChangePasswordPage>();
 
 #if DEBUG
-		builder.Logging.AddDebug();
+        builder.Logging.AddDebug();
 #endif
 
-		return builder.Build();
-	}
+#if WINDOWS
+        Microsoft.Maui.Handlers.DatePickerHandler.Mapper.AppendToMapping("StretchWidth", (handler, _) =>
+        {
+            handler.PlatformView.HorizontalAlignment = Microsoft.UI.Xaml.HorizontalAlignment.Stretch;
+        });
+#endif
+
+        return builder.Build();
+    }
+
+    private static IConfiguration LoadConfiguration()
+    {
+        using var stream = FileSystem.OpenAppPackageFileAsync("appsettings.json").GetAwaiter().GetResult();
+        using var memory = new MemoryStream();
+        stream.CopyTo(memory);
+        memory.Position = 0;
+
+        return new ConfigurationBuilder().AddJsonStream(memory).Build();
+    }
 }
