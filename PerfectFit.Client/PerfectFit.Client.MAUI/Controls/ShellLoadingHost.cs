@@ -158,7 +158,16 @@ public sealed class ShellLoadingHost : ContentView
         timer.Interval = TimeSpan.FromMilliseconds(33);
         timer.Tick += (_, _) =>
         {
-            drawable.Phase = (drawable.Phase + 0.018f) % 1.25f;
+            const float phaseStart = -0.50f;
+            const float phaseEnd = 1.92f;
+
+            drawable.Phase += 0.022f;
+
+            if (drawable.Phase > phaseEnd)
+            {
+                drawable.Phase = phaseStart;
+            }
+
             graphicsView.Invalidate();
         };
 
