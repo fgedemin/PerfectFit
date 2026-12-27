@@ -44,9 +44,13 @@ public static class DependencyInjection
             .AddHttpClient<TInterface, TImplementation>((sp, client) =>
             {
                 var options = sp.GetRequiredService<IOptions<ApiOptions>>().Value;
-                var baseUrl = string.IsNullOrWhiteSpace(options.BaseUrl)
-                    ? "http://localhost:5000/"
-                    : options.BaseUrl.TrimEnd('/') + "/";
+
+                if (string.IsNullOrWhiteSpace(options.BaseUrl))
+                {
+                    throw new InvalidOperationException("ApiOptions:BaseUrl is not configured in appsettings.json.");
+                }
+
+                var baseUrl = options.BaseUrl.TrimEnd('/') + "/";
 
                 client.BaseAddress = new Uri(baseUrl, UriKind.Absolute);
                 client.DefaultRequestHeaders.Accept.Clear();

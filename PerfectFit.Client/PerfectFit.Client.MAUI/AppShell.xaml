@@ -1,0 +1,11 @@
+<Shell
+    x:Class="PerfectFit.Client.MAUI.AppShell"
+    xmlns:local="clr-namespace:PerfectFit.Client.MAUI"
+    Title="PerfectFit.Client.MAUI">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>
