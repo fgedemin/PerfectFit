@@ -49,9 +49,12 @@ namespace PerfectFit.API.Controllers
 
         #region Authentication Routes
         [HttpGet("verify")]
-        public IActionResult VerifyAsync()
+        public async Task<IActionResult> VerifyAsync(CancellationToken cancellationToken = default)
         {
-            return Ok();
+            using var context = contextFactory.CreateDbContext();
+            var exists = await context.Accounts.AnyAsync(e => e.ID == AccountID, cancellationToken);
+
+            return exists ? Ok() : Unauthorized();
         }
 
         [HttpPost("register")]
