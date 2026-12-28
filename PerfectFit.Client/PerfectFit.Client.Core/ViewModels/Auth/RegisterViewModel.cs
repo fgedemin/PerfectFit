@@ -66,6 +66,7 @@ public sealed partial class RegisterViewModel : ViewModelBase
         if (ok)
         {
             await Notifier.ShowAsync("Account registered! You can now sign in.", NotifierKind.Success);
+            await Navigation.PopAsync();
         }
     }
 
