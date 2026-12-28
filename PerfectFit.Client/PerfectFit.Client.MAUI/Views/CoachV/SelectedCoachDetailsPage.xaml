@@ -1,15 +1,28 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.CoachV.SelectedCoachDetailsPage"
+             x:Class="PerfectFit.Client.MAUI.Views.SelectedCoachDetailsPage"
              Shell.TabBarIsVisible="False"
-             xmlns:vw="clr-namespace:PerfectFit.UI.Views.CoachV"
-             Title="Viewing Selected Coach">
+             xmlns:vw="clr-namespace:PerfectFit.Client.MAUI.Views"
+             Title="Selected Coach">
     <ContentPage.ToolbarItems>
-        <ToolbarItem Text="Rate" Order="Secondary" Command="{Binding RateCoachCommand}"/>
-        <ToolbarItem Text="Remove Coach" Order="Secondary" Command="{Binding RemoveCoachCommand}"/>
+        <ToolbarItem Text="Rate" Order="Secondary" Command="{Binding RateCoachCommand}" />
+        <ToolbarItem Text="Remove Coach" Order="Secondary" Command="{Binding RemoveCoachCommand}" />
     </ContentPage.ToolbarItems>
-    <ContentPage.Content>
-        <vw:CoachDetailsControlView/>
-    </ContentPage.Content>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="14" Padding="16">
+            <vw:CoachDetailsControlView BindingContext="{Binding Details}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        Text="Rate Coach"
+                        Command="{Binding RateCoachCommand}" />
+                <Button Grid.Column="1"
+                        Text="Remove Coach"
+                        Style="{StaticResource DangerButtonStyle}"
+                        Command="{Binding RemoveCoachCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

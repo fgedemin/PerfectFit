@@ -4,6 +4,7 @@ using PerfectFit.Client.Core;
 using PerfectFit.Client.Core.Abstractions;
 using PerfectFit.Client.Core.ViewModels.Account;
 using PerfectFit.Client.Core.ViewModels.Auth;
+using PerfectFit.Client.Core.ViewModels.Coaches;
 using PerfectFit.Client.Core.ViewModels.Dashboard;
 using PerfectFit.Client.Core.ViewModels.MealPlans;
 using PerfectFit.Client.Core.ViewModels.Workouts;
@@ -57,7 +58,16 @@ public static class MauiProgram
             .Register<RateMealPlanViewModel, RateMealPlanPage>()
             .Register<WorkoutPlanViewModel, WorkoutPlanPage>()
             .Register<WorkoutPlanDetailsViewModel, WorkoutPlanDetailsPage>()
-            .Register<WorkoutSessionViewModel, WorkoutSessionPage>();
+            .Register<WorkoutSessionViewModel, WorkoutSessionPage>()
+            .Register<WorkoutSessionViewModel, WorkoutSessionPage>()
+            .Register<CoachViewModel, CoachPage>()
+            .Register<CoachDetailsViewModel, CoachDetailsPage>()
+            .Register<SelectedCoachDetailsViewModel, SelectedCoachDetailsPage>()
+            .Register<RateCoachViewModel, RateCoachPage>()
+            .Register<CoachPreferredMealPlanViewModel, CoachPreferredMealPlanPage>()
+            .Register<CoachPreferredMealPlanDetailsViewModel, CoachPreferredMealPlanDetailsPage>()
+            .Register<CoachPreferredWorkoutPlanViewModel, CoachPreferredWorkoutPlanPage>()
+            .Register<CoachPreferredWorkoutPlanDetailsViewModel, CoachPreferredWorkoutPlanDetailsPage>();
 
         builder.Services.AddSingleton(registry);
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
@@ -88,6 +98,16 @@ public static class MauiProgram
         builder.Services.AddTransient<WorkoutPlanDetailsViewModel>();
         builder.Services.AddTransient<WorkoutPlanDetailsControlViewModel>();
         builder.Services.AddTransient<WorkoutSessionViewModel>();
+        builder.Services.AddTransient<CoachViewModel>();
+        builder.Services.AddTransient<SelectedCoachMiniViewModel>();
+        builder.Services.AddTransient<CoachDetailsViewModel>();
+        builder.Services.AddTransient<CoachDetailsControlViewModel>();
+        builder.Services.AddTransient<SelectedCoachDetailsViewModel>();
+        builder.Services.AddTransient<RateCoachViewModel>();
+        builder.Services.AddTransient<CoachPreferredMealPlanViewModel>();
+        builder.Services.AddTransient<CoachPreferredMealPlanDetailsViewModel>();
+        builder.Services.AddTransient<CoachPreferredWorkoutPlanViewModel>();
+        builder.Services.AddTransient<CoachPreferredWorkoutPlanDetailsViewModel>();
 
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<RegisterPage>();
@@ -107,6 +127,14 @@ public static class MauiProgram
         builder.Services.AddTransient<WorkoutPlanPage>();
         builder.Services.AddTransient<WorkoutPlanDetailsPage>();
         builder.Services.AddTransient<WorkoutSessionPage>();
+        builder.Services.AddTransient<CoachPage>();
+        builder.Services.AddTransient<CoachDetailsPage>();
+        builder.Services.AddTransient<SelectedCoachDetailsPage>();
+        builder.Services.AddTransient<RateCoachPage>();
+        builder.Services.AddTransient<CoachPreferredMealPlanPage>();
+        builder.Services.AddTransient<CoachPreferredMealPlanDetailsPage>();
+        builder.Services.AddTransient<CoachPreferredWorkoutPlanPage>();
+        builder.Services.AddTransient<CoachPreferredWorkoutPlanDetailsPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

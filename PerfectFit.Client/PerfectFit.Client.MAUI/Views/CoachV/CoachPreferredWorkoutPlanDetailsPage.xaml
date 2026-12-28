@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.CoachV.CoachPreferredWorkoutPlanDetailsPage"
-             xmlns:vw="clr-namespace:PerfectFit.UI.Views.WorkoutPlanV"
-             Title="Workout Plan Details"
+             x:Class="PerfectFit.Client.MAUI.Views.CoachPreferredWorkoutPlanDetailsPage"
+             xmlns:vw="clr-namespace:PerfectFit.Client.MAUI.Views"
+             Title="{Binding WorkoutPlan.Name}"
              Shell.TabBarIsVisible="False">
-    <ContentPage.Content>
-        <vw:WorkoutPlanDetailsControlView/>
-    </ContentPage.Content>
+    <ScrollView>
+        <vw:WorkoutPlanDetailsControlView BindingContext="{Binding Details}" Padding="16" />
+    </ScrollView>
 </ContentPage>

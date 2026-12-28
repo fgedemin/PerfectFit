@@ -1,23 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.CoachV.CoachDetailsPage"
-             xmlns:vw="clr-namespace:PerfectFit.UI.Views.CoachV"
+             x:Class="PerfectFit.Client.MAUI.Views.CoachDetailsPage"
+             xmlns:vw="clr-namespace:PerfectFit.Client.MAUI.Views"
              Shell.TabBarIsVisible="False"
              Title="{Binding Coach.PersonalInformation.FullName}">
-    <ContentPage.Content>
-        <StackLayout>
-            <vw:CoachDetailsControlView/>
-            <BoxView
-                Color="LightGray"
-                HeightRequest="1"
-                VerticalOptions="EndAndExpand"/>
-            <Button
-                CornerRadius="10"
+    <Grid RowDefinitions="*,Auto" Padding="16" RowSpacing="14">
+        <ScrollView Grid.Row="0">
+            <vw:CoachDetailsControlView BindingContext="{Binding Details}" />
+        </ScrollView>
+
+        <Button Grid.Row="1"
                 Text="Select Coach"
-                Margin="20, 10, 20, 20"
-                Command="{Binding SelectCoachCommand}"
-                VerticalOptions="End"/>
-        </StackLayout>
-    </ContentPage.Content>
+                Command="{Binding SelectCoachCommand}" />
+    </Grid>
 </ContentPage>

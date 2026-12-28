@@ -1,24 +1,12 @@
-﻿using PerfectFit.UI.Helpers;
-using PerfectFit.UI.ViewModels.CoachVM;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using PerfectFit.Client.Core.ViewModels.Coaches;
 
-using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
+namespace PerfectFit.Client.MAUI.Views;
 
-namespace PerfectFit.UI.Views.CoachV
+public partial class CoachDetailsPage : ContentPage
 {
-    [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class CoachDetailsPage : ContentPage
+    public CoachDetailsPage(CoachDetailsViewModel viewModel)
     {
-        public CoachDetailsPage()
-        {
-            InitializeComponent();
-
-            BindingContext = ServiceContainer.Instance.GetService<CoachDetailsViewModel>();
-        }
+        InitializeComponent();
+        BindingContext = viewModel;
     }
 }

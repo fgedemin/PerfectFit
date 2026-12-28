@@ -58,9 +58,4 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\PerfectFit.Client.Core\PerfectFit.Client.Core.csproj" />
 	</ItemGroup>
-
-	<ItemGroup>
-		<Compile Remove="Views\CoachV\**\*.cs" />
-		<MauiXaml Remove="Views\CoachV\**\*.xaml" />
-	</ItemGroup>
 </Project>

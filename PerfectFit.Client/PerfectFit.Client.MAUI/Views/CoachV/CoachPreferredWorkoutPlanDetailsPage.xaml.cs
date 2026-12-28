@@ -1,20 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using PerfectFit.Client.Core.ViewModels.Coaches;
 
-using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
+namespace PerfectFit.Client.MAUI.Views;
 
-namespace PerfectFit.UI.Views.CoachV
+public partial class CoachPreferredWorkoutPlanDetailsPage : ContentPage
 {
-    [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class CoachPreferredWorkoutPlanDetailsPage : ContentPage
+    public CoachPreferredWorkoutPlanDetailsPage(CoachPreferredWorkoutPlanDetailsViewModel viewModel)
     {
-        public CoachPreferredWorkoutPlanDetailsPage()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+        BindingContext = viewModel;
     }
 }

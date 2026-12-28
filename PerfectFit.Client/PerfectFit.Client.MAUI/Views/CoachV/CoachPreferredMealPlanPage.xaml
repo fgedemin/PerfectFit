@@ -1,52 +1,49 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.CoachV.CoachPreferredMealPlanPage"
-             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
-             Title="Coach Preferred Meal Plans"
-             Shell.TabBarIsVisible="False">
-    <ContentPage.Resources>
-        <ResourceDictionary>
-            <xct:ItemTappedEventArgsConverter x:Key="ItemTapped"/>
-        </ResourceDictionary>
-    </ContentPage.Resources>
-    <ContentPage.Content>
-        <ListView
-            Margin="0, 0, 0, 10"
-            SelectionMode="None"
-            VerticalOptions="FillAndExpand"
-            HasUnevenRows="True"
-            ItemsSource="{Binding MealPlans}">
-            <ListView.Behaviors>
-                <xct:EventToCommandBehavior
-                     EventName="ItemTapped" 
-                     Command="{Binding ViewMealPlanDetails}"
-                     EventArgsConverter="{StaticResource ItemTapped}"/>
-            </ListView.Behaviors>
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <ViewCell>
-                        <StackLayout
-                            Orientation="Horizontal">
-                            <BoxView
-                                HeightRequest="80"
-                                WidthRequest="80"
-                                Color="{StaticResource Primary}"/>
-                            <StackLayout
-                                Orientation="Vertical"
-                                Margin="10,20">
-                                <Label
-                                    TextColor="Black"
-                                    FontAttributes="Bold"
-                                    Text="{Binding Name}"/>
-                                <Label
-                                     TextColor="Black"
-                                     Text="{Binding AverageRatings, StringFormat='⭐ {0:N2}'}"/>
-                            </StackLayout>
-                        </StackLayout>
-                    </ViewCell>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
-    </ContentPage.Content>
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             x:Class="PerfectFit.Client.MAUI.Views.CoachPreferredMealPlanPage"
+             x:Name="PreferredMealsRoot"
+             Shell.TabBarIsVisible="False"
+             Title="Preferred Meal Plans">
+    <CollectionView ItemsSource="{Binding MealPlans}"
+                    SelectionMode="None"
+                    Margin="16">
+        <CollectionView.EmptyView>
+            <Border Style="{StaticResource CardBorderStyle}" VerticalOptions="Start">
+                <Label Text="This coach has no preferred meal plans."
+                       Style="{StaticResource MutedLabelStyle}"
+                       HorizontalTextAlignment="Center" />
+            </Border>
+        </CollectionView.EmptyView>
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+        </CollectionView.ItemsLayout>
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Grid MinimumHeightRequest="80">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{Binding Source={x:Reference PreferredMealsRoot}, Path=BindingContext.ViewMealPlanDetailsCommand}"
+                            CommandParameter="{Binding .}" />
+                    </Grid.GestureRecognizers>
+                    <ctrl:CelCardAccentView />
+                    <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding Name}"
+                                   Style="{StaticResource CardTitleStyle}"
+                                   LineBreakMode="TailTruncation" />
+                            <Label Text="{Binding Description}"
+                                   Style="{StaticResource MutedLabelStyle}"
+                                   LineBreakMode="WordWrap"
+                                   MaxLines="2" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1"
+                               Text="{Binding AverageRatings, StringFormat='★ {0:F1}'}"
+                               Style="{StaticResource CelWedgeLabelStyle}" />
+                    </Grid>
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
 </ContentPage>

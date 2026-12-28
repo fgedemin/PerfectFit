@@ -1,54 +1,43 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.CoachV.SelectedCoachMiniView"
-             xmlns:cvt="clr-namespace:PerfectFit.UI.Converters">
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             xmlns:cvt="clr-namespace:PerfectFit.Client.MAUI.Converters"
+             x:Class="PerfectFit.Client.MAUI.Views.SelectedCoachMiniView">
     <ContentView.Resources>
         <ResourceDictionary>
-            <cvt:InverseBoolConverter x:Key="InvertBool"/>
+            <cvt:InverseBoolConverter x:Key="InvertBool" />
         </ResourceDictionary>
     </ContentView.Resources>
-    <ContentView.Content>
-        <StackLayout>
-            <StackLayout
-                    IsVisible="{Binding HasData}"
-                    Margin="0"
-                    Orientation="Horizontal">
-                <StackLayout
-                    Orientation="Horizontal"
-                    HorizontalOptions="FillAndExpand">
-                    <StackLayout
-                        Orientation="Horizontal"
-                        HorizontalOptions="FillAndExpand"
-                        Margin="10">
-                        <BoxView
-                            HeightRequest="50"
-                            WidthRequest="50"
-                            BackgroundColor="{StaticResource Primary}"/>
-                        <Label
-                            TextColor="Black"
-                            FontAttributes="Bold"
-                            Text="{Binding SelectedCoach.PersonalInformation.FullName, StringFormat='{0} (Selected)'}"/>
-                    </StackLayout>
-                    <Button 
-                        Padding="-5"
-                        Grid.Row="2"
-                        Margin="0"
-                        Grid.Column="1"
-                        FontSize="Micro"
-                        FontAttributes="Bold"
-                        Command="{Binding ViewSelectedCoachCommand}"
-                        Text="View Details"/>
-                </StackLayout>
-            </StackLayout>
-            <StackLayout
-                IsVisible="{Binding HasData, Converter={StaticResource InvertBool}}">
-                <Label
-                    Margin="20"
-                    HorizontalOptions="CenterAndExpand"
-                    VerticalOptions="CenterAndExpand"
-                    Text="You don't have a selected coach :("/>
-            </StackLayout>
-        </StackLayout>
-    </ContentView.Content>
+
+    <Border Style="{StaticResource CardBorderStyle}">
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Active Coach" Style="{StaticResource SectionTitleStyle}" />
+
+            <Grid MinimumHeightRequest="76" IsVisible="{Binding HasData}">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ViewSelectedCoachCommand}" />
+                </Grid.GestureRecognizers>
+                <ctrl:CelCardAccentView />
+                <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                        <Label Text="{Binding SelectedCoach.PersonalInformation.FullName}"
+                               Style="{StaticResource CardTitleStyle}"
+                               LineBreakMode="TailTruncation" />
+                        <Label Text="Tap to manage, rate, or view plans"
+                               Style="{StaticResource MutedLabelStyle}"
+                               LineBreakMode="WordWrap"
+                               MaxLines="2" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1"
+                           Text="{Binding SelectedCoach.AverageRatings, StringFormat='★ {0:F1}'}"
+                           Style="{StaticResource CelWedgeLabelStyle}" />
+                </Grid>
+            </Grid>
+
+            <Label Text="No coach selected yet. Pick a coach below to unlock preferred workout plans."
+                   Style="{StaticResource MutedLabelStyle}"
+                   IsVisible="{Binding HasData, Converter={StaticResource InvertBool}}" />
+        </VerticalStackLayout>
+    </Border>
 </ContentView>

@@ -1,42 +1,32 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.CoachV.RateCoachPage">
-    <ContentPage.Content>
-        <StackLayout>
-            <Label
-                Text="Provide a rating on your Selected Coach, with &quot;one&quot; the lowest and &quot;five&quot; the highest."
-                FontSize="Body"
-                TextColor="Black"
-                Margin="20, 10"/>
-            <Frame
-                CornerRadius="10"
-                Margin="10">
-                <StackLayout
-                    Orientation="Horizontal">
-                    <Label
-                        Text="1"/>
-                    <Slider
-                        x:Name="ratingSlider"
-                        Maximum="5"
-                        Minimum="1"
-                        Value="{Binding Rating.Value}"
-                        MaximumTrackColor="Gray"
-                        MinimumTrackColor="DarkSlateGray"
-                        ThumbColor="{StaticResource Primary}"
-                        ValueChanged="Slider_ValueChanged"
-                        HorizontalOptions="FillAndExpand"/>
-                    <Label
-                        Text="5"/>
-                </StackLayout>
-            </Frame>
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             x:Class="PerfectFit.Client.MAUI.Views.RateCoachPage"
+             Shell.TabBarIsVisible="False"
+             Title="Rate Coach">
+    <ScrollView VerticalOptions="Center">
+        <VerticalStackLayout Spacing="16" Padding="16">
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Rate Your Coach"
+                           Style="{StaticResource SectionTitleStyle}"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="Tap a star below to select your rating"
+                           Style="{StaticResource MutedLabelStyle}"
+                           HorizontalTextAlignment="Center" />
 
-            <Button
-                Text="Rate Coach"
-                CornerRadius="10"
-                Margin="20, 40"
-                Command="{Binding RateCommand}"/>
+                    <ctrl:StarRatingControl Rating="{Binding RatingValue, Mode=TwoWay}" />
 
-        </StackLayout>
-    </ContentPage.Content>
+                    <Label Text="{Binding RatingValue, StringFormat='{0} / 5 Stars'}"
+                           Style="{StaticResource CardTitleStyle}"
+                           HorizontalTextAlignment="Center" />
+
+                    <Button Text="Submit Rating"
+                            Command="{Binding RateCommand}"
+                            Margin="0,6,0,0" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
