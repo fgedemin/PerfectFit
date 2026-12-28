@@ -1,37 +1,37 @@
-﻿using PerfectFit.UI.Helpers;
-using PerfectFit.UI.ViewModels.WorkoutPlanVM;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using PerfectFit.Client.Core.ViewModels.Workouts;
 
-using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
+namespace PerfectFit.Client.MAUI.Views;
 
-namespace PerfectFit.UI.Views.WorkoutPlanV
+public partial class WorkoutSessionPage : ContentPage
 {
-    [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class WorkoutSessionPage : ContentPage
+    public WorkoutSessionPage(WorkoutSessionViewModel viewModel)
     {
-        public WorkoutSessionPage()
-        {
-            InitializeComponent();
+        InitializeComponent();
+        BindingContext = viewModel;
+    }
 
-            BindingContext = ServiceContainer.Instance.GetService<WorkoutSessionViewModel>();
+    protected override async void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        if (BindingContext is WorkoutSessionViewModel vm)
+        {
+            await vm.QuitCommand.ExecuteAsync(null);
         }
+    }
 
-        protected override bool OnBackButtonPressed()
+    protected override bool OnBackButtonPressed()
+    {
+        MainThread.BeginInvokeOnMainThread(async () =>
         {
-            Device.BeginInvokeOnMainThread(async () =>
+            if (BindingContext is WorkoutSessionViewModel vm)
             {
-                if (await DisplayAlert("Warning", "Are you sure you want to quit this workout session?", "Yes", "No"))
-                {
-                    await Navigation.PopAsync();
-                }
-            });
+                await vm.QuitCommand.ExecuteAsync(null);
+            }
 
-            return true;
-        }
+            await Navigation.PopAsync();
+        });
+
+        return true;
     }
 }

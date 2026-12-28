@@ -6,6 +6,7 @@ using PerfectFit.Client.Core.ViewModels.Account;
 using PerfectFit.Client.Core.ViewModels.Auth;
 using PerfectFit.Client.Core.ViewModels.Dashboard;
 using PerfectFit.Client.Core.ViewModels.MealPlans;
+using PerfectFit.Client.Core.ViewModels.Workouts;
 using PerfectFit.Client.MAUI.Services;
 using PerfectFit.Client.MAUI.Views;
 using PerfectFit.Client.MAUI.Views.DashboardV;
@@ -52,7 +53,11 @@ public static class MauiProgram
             .Register<SelectedMealPlanDetailsViewModel, SelectedMealPlanDetailsPage>()
             .Register<MealsTodayViewModel, MealsTodayPage>()
             .Register<MealDetailsViewModel, MealDetailsPage>()
-            .Register<RateMealPlanViewModel, RateMealPlanPage>();
+            .Register<RateMealPlanViewModel, RateMealPlanPage>()
+            .Register<RateMealPlanViewModel, RateMealPlanPage>()
+            .Register<WorkoutPlanViewModel, WorkoutPlanPage>()
+            .Register<WorkoutPlanDetailsViewModel, WorkoutPlanDetailsPage>()
+            .Register<WorkoutSessionViewModel, WorkoutSessionPage>();
 
         builder.Services.AddSingleton(registry);
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
@@ -79,6 +84,10 @@ public static class MauiProgram
         builder.Services.AddTransient<MealsTodayViewModel>();
         builder.Services.AddTransient<MealDetailsViewModel>();
         builder.Services.AddTransient<RateMealPlanViewModel>();
+        builder.Services.AddTransient<WorkoutPlanViewModel>();
+        builder.Services.AddTransient<WorkoutPlanDetailsViewModel>();
+        builder.Services.AddTransient<WorkoutPlanDetailsControlViewModel>();
+        builder.Services.AddTransient<WorkoutSessionViewModel>();
 
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<RegisterPage>();
@@ -95,6 +104,9 @@ public static class MauiProgram
         builder.Services.AddTransient<MealsTodayPage>();
         builder.Services.AddTransient<MealDetailsPage>();
         builder.Services.AddTransient<RateMealPlanPage>();
+        builder.Services.AddTransient<WorkoutPlanPage>();
+        builder.Services.AddTransient<WorkoutPlanDetailsPage>();
+        builder.Services.AddTransient<WorkoutSessionPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

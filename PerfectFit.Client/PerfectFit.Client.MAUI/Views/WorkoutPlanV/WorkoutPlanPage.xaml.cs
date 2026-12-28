@@ -1,23 +1,23 @@
-﻿using PerfectFit.UI.Helpers;
-using PerfectFit.UI.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using PerfectFit.Client.Core.Abstractions;
+using PerfectFit.Client.Core.ViewModels.Workouts;
 
-using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
+namespace PerfectFit.Client.MAUI.Views;
 
-namespace PerfectFit.UI.Views
+public partial class WorkoutPlanPage : ContentPage
 {
-    [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class WorkoutPlanPage : ContentPage
+    public WorkoutPlanPage(WorkoutPlanViewModel viewModel)
     {
-        public WorkoutPlanPage()
+        InitializeComponent();
+        BindingContext = viewModel;
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is INavigationAware aware)
         {
-            InitializeComponent();
-            BindingContext = ServiceContainer.Instance.GetService<WorkoutPlanViewModel>();
+            await aware.OnNavigatedToAsync();
         }
     }
 }

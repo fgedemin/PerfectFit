@@ -17,6 +17,10 @@
                       Icon="meals_icon_light.png"
                       Route="MealPlanPage"
                       ContentTemplate="{DataTemplate views:MealPlanPage}" />
+        <ShellContent Title="Workouts"
+                      Icon="workout_icon_light.png"
+                      Route="WorkoutPlanPage"
+                      ContentTemplate="{DataTemplate views:WorkoutPlanPage}" />
         <ShellContent Title="Account"
                       Icon="settings_icon_light.png"
                       Route="AccountPage"

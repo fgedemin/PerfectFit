@@ -60,7 +60,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Compile Remove="Views\WorkoutPlanV\**\*.cs;Views\CoachV\**\*.cs" />
-		<MauiXaml Remove="Views\WorkoutPlanV\**\*.xaml;Views\CoachV\**\*.xaml" />
+		<Compile Remove="Views\CoachV\**\*.cs" />
+		<MauiXaml Remove="Views\CoachV\**\*.xaml" />
 	</ItemGroup>
 </Project>

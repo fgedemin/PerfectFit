@@ -1,129 +1,73 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.WorkoutPlanPage"
-             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
-             xmlns:cvt="clr-namespace:PerfectFit.UI.Converters"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             xmlns:cvt="clr-namespace:PerfectFit.Client.MAUI.Converters"
+             x:Class="PerfectFit.Client.MAUI.Views.WorkoutPlanPage"
              Title="Workout Plans">
-    <ContentPage.Behaviors>
-        <xct:EventToCommandBehavior
-            EventName="Appearing"
-            Command="{Binding LoadWorkoutPlansCommand}"/>
-    </ContentPage.Behaviors>
     <ContentPage.Resources>
         <ResourceDictionary>
-            <xct:ItemTappedEventArgsConverter x:Key="ItemTapped"/>
-            <cvt:InverseBoolConverter x:Key="InvertBool"/>
+            <cvt:InverseBoolConverter x:Key="InvertBool" />
         </ResourceDictionary>
     </ContentPage.Resources>
-    <ContentPage.Content>
-        <Grid
-            xct:StateLayout.CurrentState="{Binding CurrentState}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
 
-            <xct:StateLayout.StateViews>
-                <xct:StateView
-                    StateKey="Loading"
-                    VerticalOptions="CenterAndExpand"
-                    HorizontalOptions="CenterAndExpand">
-                    <StackLayout>
-                        <ActivityIndicator
-                            IsRunning="True"/>
-                        <Label
-                            Text="Loading Workout plans, please wait..."/>
-                    </StackLayout>
-                </xct:StateView>
-                <xct:StateView
-                    StateKey="Error"
-                    VerticalOptions="CenterAndExpand"
-                    HorizontalOptions="CenterAndExpand">
-                    <StackLayout>
-                        <Label
-                            Text="ERROR!"
-                            FontAttributes="Bold"
-                            HorizontalTextAlignment="Center"
-                            TextColor="Red"
-                            FontSize="Large"/>
-                        <Label
-                            Text="{Binding ErrorMessage}"/>
-                    </StackLayout>
-                </xct:StateView>
-            </xct:StateLayout.StateViews>
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="14">
+        <Border Grid.Row="0"
+                Style="{StaticResource CardBorderStyle}"
+                IsVisible="{Binding HasSelectedCoach, Converter={StaticResource InvertBool}}">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Coach Required" Style="{StaticResource SectionTitleStyle}" />
+                <Label Text="{Binding ErrorMessage}" Style="{StaticResource MutedLabelStyle}" />
+            </VerticalStackLayout>
+        </Border>
 
-            <StackLayout
-                IsVisible="{Binding HasData}">
-                <ListView
-                    SelectionMode="Single"
-                    ItemsSource="{Binding WorkoutPlans}"
-                    HasUnevenRows="True">
-                    <ListView.Behaviors>
-                        <xct:EventToCommandBehavior
-                            EventName="ItemTapped"
-                            Command="{Binding WorkoutPlanSelectedCommand}"
-                            EventArgsConverter="{StaticResource ItemTapped}"/>
-                    </ListView.Behaviors>
-                    <ListView.ItemTemplate>
-                        <DataTemplate>
-                            <ViewCell>
-                                <StackLayout
-                                    Padding="20"
-                                    Orientation="Horizontal">
-                                    <BoxView
-                                        Color="{StaticResource Primary}"
-                                        HeightRequest="80"
-                                        WidthRequest="80"/>
-                                    <Label
-                                        Text="{Binding Path=Name}"
-                                        TextColor="Black"
-                                        FontAttributes="Bold"
-                                        FontSize="Medium"
-                                        VerticalTextAlignment="Center"
-                                        Margin="10, 0"/>
-                                </StackLayout>
-                            </ViewCell>
-                        </DataTemplate>
-                    </ListView.ItemTemplate>
-                </ListView>
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding WorkoutPlans}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedWorkoutPlan, Mode=TwoWay}"
+                        IsVisible="{Binding HasSelectedCoach}">
+            <CollectionView.EmptyView>
+                <Border Style="{StaticResource CardBorderStyle}" VerticalOptions="Start">
+                    <Label Text="No workout plans available from your coach."
+                           Style="{StaticResource MutedLabelStyle}"
+                           HorizontalTextAlignment="Center" />
+                </Border>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid MinimumHeightRequest="74">
+                        <ctrl:CelCardAccentView />
+                        <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding Name}"
+                                       Style="{StaticResource CardTitleStyle}"
+                                       LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding WorkoutRoutines.Count, StringFormat='{0} routines'}"
+                                       Style="{StaticResource MutedLabelStyle}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="Select"
+                                   Style="{StaticResource CelWedgeLabelStyle}" />
+                        </Grid>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
-                <BoxView
-                    Margin="0, 5, 0, 0"
-                    Color="LightGray"
-                    HeightRequest="1"/>
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto"/>
-                    </Grid.RowDefinitions>
-
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="3*"/>
-                        <ColumnDefinition Width="1*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <Button
-                        Command="{Binding StartWorkoutSessionCommand}"
-                        Grid.Column="0"
-                        Text="Start Workout"
-                        Margin="10,10,5,10"
-                        CornerRadius="5"/>
-
-                    <Button
-                        Command="{Binding ViewWorkoutPlanDetailsCommand}"
-                        Grid.Column="1"
-                        Text="Details"
-                        Margin="0,10,10,10"
-                        CornerRadius="5"/>
-                </Grid>
-                
-            </StackLayout>
-            
-            
-            <Label
-                Text="(Select a coach if you don't have one.)"
-                IsVisible="{Binding HasData, Converter={StaticResource InvertBool}}"
-                VerticalOptions="CenterAndExpand"
-                HorizontalOptions="CenterAndExpand"/>
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="10"
+              IsVisible="{Binding HasData}">
+            <Button Grid.Column="0"
+                    Text="View Details"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Command="{Binding ViewWorkoutPlanDetailsCommand}" />
+            <Button Grid.Column="1"
+                    Text="Start Session"
+                    Command="{Binding StartWorkoutSessionCommand}" />
         </Grid>
-    </ContentPage.Content>
+    </Grid>
 </ContentPage>
