@@ -7,7 +7,7 @@ namespace PerfectFit.Client.Core.ViewModels.Dashboard;
 
 public sealed partial class AnthropometryViewModel(INavigationService navigation) : ObservableObject
 {
-    private readonly List<Anthropometry> records = [];
+    private List<Anthropometry> records = [];
 
     [ObservableProperty]
     public partial bool HasData { get; set; }
@@ -17,8 +17,8 @@ public sealed partial class AnthropometryViewModel(INavigationService navigation
 
     public void SetAnthropometries(List<Anthropometry>? records)
     {
-        records ??= [];
-        var latest = records.OrderByDescending(e => e.DateRecorded).FirstOrDefault();
+        this.records = records ??[];
+        var latest = this.records.OrderByDescending(e => e.DateRecorded).FirstOrDefault();
         HasData = latest is not null;
         LatestRecord = latest ?? new Anthropometry();
     }

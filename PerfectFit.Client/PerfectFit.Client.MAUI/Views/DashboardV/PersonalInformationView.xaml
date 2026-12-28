@@ -1,42 +1,19 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.PersonalInformationView">
-    <ContentView.Content>
-        <AbsoluteLayout>
-            <StackLayout
-                AbsoluteLayout.LayoutFlags="All"
-                AbsoluteLayout.LayoutBounds="0,0,1,1"
-                Padding="20">
-                <Label
-                    Text="{Binding FullName}"
-                    TextColor="Black"
-                    FontSize="Medium"/>
-                <BoxView
-                    HeightRequest="1"
-                    BackgroundColor="LightGray"/>
-                <Label
-                    Text="{Binding Gender}"
-                    FontSize="Body"
-                    TextColor="Black"
-                    HorizontalOptions="FillAndExpand"/>
-
-                <Label 
-                    Text="{Binding BirthDate}"
-                    FontSize="Body"
-                    TextColor="Black"
-                    HorizontalOptions="FillAndExpand"/>
-            </StackLayout>
-            <Button
-                Margin="10"
-                AbsoluteLayout.LayoutBounds="1,1,0.5,0.5"
-                AbsoluteLayout.LayoutFlags="All"
-                HorizontalOptions="End"
-                VerticalOptions="End"
-                Text="Edit"
-                CornerRadius="10"
-                Command="{Binding EditPersonalInformationCommand}"/>
-        </AbsoluteLayout>
-        
-    </ContentView.Content>
+             x:Class="PerfectFit.Client.MAUI.Views.PersonalInformationView">
+    <Border Style="{StaticResource CardBorderStyle}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+            <VerticalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center">
+                <Label Text="{Binding FullName}" Style="{StaticResource PageTitleStyle}" FontSize="22" />
+                <Label Text="{Binding BirthDate, StringFormat='Born {0}'}"
+                       Style="{StaticResource MutedLabelStyle}" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1"
+                    Text="Edit"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    VerticalOptions="Center"
+                    Command="{Binding EditPersonalInformationCommand}" />
+        </Grid>
+    </Border>
 </ContentView>

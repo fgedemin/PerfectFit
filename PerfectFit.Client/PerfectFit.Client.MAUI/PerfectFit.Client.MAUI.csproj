@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFrameworks>net11.0-android;net11.0-windows10.0.19041.0</TargetFrameworks>
@@ -60,7 +60,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Compile Remove="Views\DashboardV\**\*.cs;Views\MealPlanV\**\*.cs;Views\WorkoutPlanV\**\*.cs;Views\CoachV\**\*.cs" />
-		<MauiXaml Remove="Views\DashboardV\**\*.xaml;Views\MealPlanV\**\*.xaml;Views\WorkoutPlanV\**\*.xaml;Views\CoachV\**\*.xaml" />
+		<Compile Remove="Views\MealPlanV\**\*.cs;Views\WorkoutPlanV\**\*.cs;Views\CoachV\**\*.cs" />
+		<MauiXaml Remove="Views\MealPlanV\**\*.xaml;Views\WorkoutPlanV\**\*.xaml;Views\CoachV\**\*.xaml" />
 	</ItemGroup>
 </Project>

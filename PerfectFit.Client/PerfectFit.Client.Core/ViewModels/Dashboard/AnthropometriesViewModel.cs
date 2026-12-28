@@ -20,7 +20,7 @@ public sealed partial class AnthropometriesViewModel(ISender sender, INavigation
     {
         var ordered = (parameter ?? []).OrderByDescending(e => e.DateRecorded).ToList();
 
-        AnthropometryList = [];
+        AnthropometryList = [.. ordered];
         HasData = AnthropometryList is { Count: > 0 };
 
         return Task.CompletedTask;

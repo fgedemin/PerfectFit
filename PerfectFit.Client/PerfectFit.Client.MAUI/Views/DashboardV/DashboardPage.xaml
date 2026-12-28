@@ -1,97 +1,43 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.DashboardPage"
-             Title="Dashboard"
-             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
-             xmlns:cvt="clr-namespace:PerfectFit.UI.Converters"
-             xmlns:vw="clr-namespace:PerfectFit.UI.Views">
-    <ContentPage.Behaviors>
-        <xct:EventToCommandBehavior EventName="Appearing" Command="{Binding LoadAccountCommand}"/>
-    </ContentPage.Behaviors>
+             x:Class="PerfectFit.Client.MAUI.Views.DashboardPage"
+             xmlns:cvt="clr-namespace:PerfectFit.Client.MAUI.Converters"
+             xmlns:vw="clr-namespace:PerfectFit.Client.MAUI.Views"
+             Title="Dashboard">
     <ContentPage.Resources>
         <ResourceDictionary>
-            <cvt:InverseBoolConverter x:Key="InvertBool"/>
+            <cvt:InverseBoolConverter x:Key="InvertBool" />
         </ResourceDictionary>
     </ContentPage.Resources>
-    <ContentPage.Content>
-        <Grid
-            xct:StateLayout.CurrentState="{Binding CurrentState}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
 
-            <xct:StateLayout.StateViews>
-                <xct:StateView
-                    StateKey="Loading"
-                    VerticalOptions="CenterAndExpand"
-                    HorizontalOptions="CenterAndExpand">
-                    <StackLayout>
-                        <ActivityIndicator
-                            IsRunning="True"/>
-                        <Label
-                            Text="Loading Account, please wait..."/>
-                    </StackLayout>
-                </xct:StateView>
-                <xct:StateView
-                    StateKey="Error"
-                    VerticalOptions="CenterAndExpand"
-                    HorizontalOptions="CenterAndExpand">
-                    <StackLayout>
-                        <Label
-                            Text="ERROR!"
-                            FontAttributes="Bold"
-                            HorizontalTextAlignment="Center"
-                            TextColor="Red"
-                            FontSize="Large"/>
-                        <Label
-                            Text="An unknown error occured."/>
-                    </StackLayout>
-                </xct:StateView>
-            </xct:StateLayout.StateViews>
-            <StackLayout>
-                <Frame 
-                    CornerRadius="10"
-                    Margin="20, 20, 20, 10"
-                    Padding="0">
-                    <vw:PersonalInformationView/>
-                </Frame>
-                <Frame 
-                    CornerRadius="10"
-                    Margin="20, 10"
-                    Padding="0">
-                    <vw:AnthropometryView/>
-                </Frame>
-                <Frame
-                    CornerRadius="10"
-                    Margin="20, 10"
-                    Padding="0">
-                    <StackLayout>
-                        <Button
-                            Text="View Meals for Today"
+    <ScrollView>
+        <VerticalStackLayout Spacing="14" Padding="16">
+            <vw:PersonalInformationView BindingContext="{Binding PersonalInfo}" />
+            <vw:AnthropometryView BindingContext="{Binding Anthropometry}" />
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Today's Meals" Style="{StaticResource SectionTitleStyle}" />
+                    <Label Text="Select a Meal Plan to start tracking meals taken today."
+                           Style="{StaticResource MutedLabelStyle}"
+                           IsVisible="{Binding HasMealPlanSelected, Converter={StaticResource InvertBool}}" />
+                    <Button Text="View Meals for Today"
                             IsVisible="{Binding HasMealPlanSelected}"
-                            Command="{Binding ViewMealsTodayCommand}"/>
-                        <Label
-                            IsVisible="{Binding HasMealPlanSelected, Converter={StaticResource InvertBool}}"
-                            Text="Select a Meal Plan to start recording meals taken!"
-                            VerticalTextAlignment="Center"
-                            HorizontalTextAlignment="Center"
-                            Margin="10"
-                            HorizontalOptions="FillAndExpand"/>
-                    </StackLayout>
-                </Frame>
-                <Frame
-                    CornerRadius="10"
-                    Margin="20, 10"
-                    Padding="0">
-                    <StackLayout>
-                        <Button
-                            Text="View Recent Activities"
-                            Command="{Binding ViewActivitiesCommand}"/>
-                    </StackLayout>
+                            Command="{Binding ViewMealsTodayCommand}" />
+                </VerticalStackLayout>
+            </Border>
 
-                </Frame>
-            </StackLayout>
-        </Grid>
-    </ContentPage.Content>
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Activity Log" Style="{StaticResource SectionTitleStyle}" />
+                    <Label Text="Review meals and workout sessions logged by date."
+                           Style="{StaticResource MutedLabelStyle}" />
+                    <Button Text="View Recent Activities"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding ViewActivitiesCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

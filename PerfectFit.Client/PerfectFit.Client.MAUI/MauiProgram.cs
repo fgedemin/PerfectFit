@@ -4,8 +4,10 @@ using PerfectFit.Client.Core;
 using PerfectFit.Client.Core.Abstractions;
 using PerfectFit.Client.Core.ViewModels.Account;
 using PerfectFit.Client.Core.ViewModels.Auth;
+using PerfectFit.Client.Core.ViewModels.Dashboard;
 using PerfectFit.Client.MAUI.Services;
 using PerfectFit.Client.MAUI.Views;
+using PerfectFit.Client.MAUI.Views.DashboardV;
 
 namespace PerfectFit.Client.MAUI;
 
@@ -37,7 +39,12 @@ public static class MauiProgram
             .Register<LoginViewModel, LoginPage>()
             .Register<RegisterViewModel, RegisterPage>()
             .Register<AccountViewModel, AccountPage>()
-            .Register<ChangePasswordViewModel, ChangePasswordPage>();
+            .Register<ChangePasswordViewModel, ChangePasswordPage>()
+            .Register<DashboardViewModel, DashboardPage>()
+            .Register<EditPersonalInformationViewModel, EditPersonalInformationPage>()
+            .Register<RecordBmiViewModel, RecordBmiPage>()
+            .Register<AnthropometriesViewModel, BmiPage>()
+            .Register<ActivityViewModel, ActivityPage>();
 
         builder.Services.AddSingleton(registry);
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
@@ -49,11 +56,23 @@ public static class MauiProgram
         builder.Services.AddTransient<RegisterViewModel>();
         builder.Services.AddTransient<AccountViewModel>();
         builder.Services.AddTransient<ChangePasswordViewModel>();
+        builder.Services.AddTransient<EditPersonalInformationViewModel>();
+        builder.Services.AddTransient<PersonalInformationViewModel>();
+        builder.Services.AddTransient<RecordBmiViewModel>();
+        builder.Services.AddTransient<AnthropometriesViewModel>();
+        builder.Services.AddTransient<AnthropometryViewModel>();
+        builder.Services.AddTransient<ActivityViewModel>();
+        builder.Services.AddTransient<DashboardViewModel>();
 
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<RegisterPage>();
         builder.Services.AddTransient<AccountPage>();
         builder.Services.AddTransient<ChangePasswordPage>();
+        builder.Services.AddTransient<DashboardPage>();
+        builder.Services.AddTransient<EditPersonalInformationPage>();
+        builder.Services.AddTransient<RecordBmiPage>();
+        builder.Services.AddTransient<BmiPage>();
+        builder.Services.AddTransient<ActivityPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

@@ -1,24 +1,12 @@
-﻿using PerfectFit.UI.Helpers;
-using PerfectFit.UI.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using PerfectFit.Client.Core.ViewModels.Dashboard;
 
-using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
+namespace PerfectFit.Client.MAUI.Views;
 
-namespace PerfectFit.UI.Views
+public partial class EditPersonalInformationPage : ContentPage
 {
-    [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class EditPersonalInformationPage : ContentPage
+    public EditPersonalInformationPage(EditPersonalInformationViewModel viewModel)
     {
-        public EditPersonalInformationPage()
-        {
-            InitializeComponent();
-
-            BindingContext = ServiceContainer.Instance.GetService<EditPersonalInformationViewModel>();
-        }
+        InitializeComponent();
+        BindingContext = viewModel;
     }
 }

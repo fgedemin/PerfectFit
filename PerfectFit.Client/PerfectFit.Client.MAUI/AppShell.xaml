@@ -9,6 +9,10 @@
                   ContentTemplate="{DataTemplate views:LoginPage}" />
 
     <TabBar Route="MainTabs">
+        <ShellContent Title="Dashboard"
+                      Icon="profile_icon_light.png"
+                      Route="DashboardPage"
+                      ContentTemplate="{DataTemplate views:DashboardPage}" />
         <ShellContent Title="Account"
                       Icon="settings_icon_light.png"
                       Route="AccountPage"

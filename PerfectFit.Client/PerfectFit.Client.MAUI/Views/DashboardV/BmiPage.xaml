@@ -1,74 +1,54 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.BmiPage"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             x:Class="PerfectFit.Client.MAUI.Views.BmiPage"
              Shell.TabBarIsVisible="False"
-             Title="Your BMI Records">
+             Title="BMI History">
     <ContentPage.ToolbarItems>
-        <ToolbarItem Text="Clear All" Command="{Binding ClearAllRecordsCommand}"/>
+        <ToolbarItem Text="Clear All" Order="Secondary" Command="{Binding ClearAllRecordsCommand}" />
     </ContentPage.ToolbarItems>
-    <ContentPage.Content>
-        <StackLayout>
-            <ListView
-                SelectionMode="None"
-                VerticalOptions="FillAndExpand"
-                HasUnevenRows="True"
-                ItemsSource="{Binding AnthropometryList}">
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <ViewCell>
-                            <Grid 
-                                Grid.Row="0"
-                                Margin="10">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="*"/>
-                                    <RowDefinition Height="*"/>
-                                    <RowDefinition Height="*"/>
-                                </Grid.RowDefinitions>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Label
-                                    Grid.Row="0"
-                                    TextColor="Black"
-                                    Text="{Binding Height, StringFormat='Height: {0:N2} cm'}"/>
-                                <Label
-                                    Grid.Row="1"
-                                    TextColor="Black"
-                                    Text="{Binding Weight, StringFormat='Weight: {0:N2} kg'}"/>
-                            <Label
-                                    Grid.Row="2"
-                                    FontSize="Micro"
-                                    VerticalTextAlignment="Center"
-                                    Text="{Binding DateRecorded, StringFormat='(Recorded at {0:MM/dd/yy})'}"/>
-                                <StackLayout
-                                    Grid.Row="0"
-                                    Grid.RowSpan="3"
-                                    Grid.Column="1"
-                                    Orientation="Vertical"
-                                    VerticalOptions="CenterAndExpand">
-                                    <Label
-                                        Text="BMI"
-                                        FontSize="Micro"
-                                        HorizontalTextAlignment="Center"/>
-                                    <Label
-                                        Text="{Binding BMI, StringFormat='{0:N4}'}"
-                                        TextColor="Black"
-                                        FontSize="Medium"
-                                        HorizontalTextAlignment="Center"
-                                        VerticalTextAlignment="Center"/>
-                                <Label
-                                    Text="{Binding Status}"
-                                    FontSize="Caption"
-                                    HorizontalTextAlignment="Center"
-                                    VerticalTextAlignment="Center"/>
-                                </StackLayout>
-                            </Grid>
-                        </ViewCell>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-        </StackLayout>
-    </ContentPage.Content>
+
+    <CollectionView ItemsSource="{Binding AnthropometryList}"
+                    SelectionMode="None"
+                    Margin="16">
+        <CollectionView.EmptyView>
+            <Border Style="{StaticResource CardBorderStyle}" VerticalOptions="Start">
+                <Label Text="No BMI records recorded yet."
+                       Style="{StaticResource MutedLabelStyle}"
+                       HorizontalTextAlignment="Center" />
+            </Border>
+        </CollectionView.EmptyView>
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+        </CollectionView.ItemsLayout>
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Grid MinimumHeightRequest="74">
+                    <ctrl:CelCardAccentView />
+                    <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding DateRecorded, StringFormat='{0:MMM d, yyyy}'}"
+                                   Style="{StaticResource CardTitleStyle}" />
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="{Binding Height, StringFormat='{0:F1} cm'}"
+                                       Style="{StaticResource MutedLabelStyle}" />
+                                <Label Text="{Binding Weight, StringFormat='{0:F1} kg'}"
+                                       Style="{StaticResource MutedLabelStyle}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center" HorizontalOptions="End">
+                            <Label Text="{Binding BMI, StringFormat='{0:F2}'}"
+                                   Style="{StaticResource CelWedgeLabelStyle}"
+                                   FontSize="16" />
+                            <Label Text="{Binding StatusLabel}"
+                                   Style="{StaticResource CelWedgeLabelStyle}"
+                                   FontSize="12" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
 </ContentPage>
