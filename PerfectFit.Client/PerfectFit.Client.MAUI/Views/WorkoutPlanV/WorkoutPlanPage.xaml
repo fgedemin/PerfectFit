@@ -21,41 +21,40 @@
             </VerticalStackLayout>
         </Border>
 
-        <CollectionView Grid.Row="1"
-                        ItemsSource="{Binding WorkoutPlans}"
-                        SelectionMode="Single"
-                        SelectedItem="{Binding SelectedWorkoutPlan, Mode=TwoWay}"
-                        IsVisible="{Binding HasSelectedCoach}">
-            <CollectionView.EmptyView>
-                <Border Style="{StaticResource CardBorderStyle}" VerticalOptions="Start">
-                    <Label Text="No workout plans available from your coach."
-                           Style="{StaticResource MutedLabelStyle}"
-                           HorizontalTextAlignment="Center" />
-                </Border>
-            </CollectionView.EmptyView>
-            <CollectionView.ItemsLayout>
-                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
-            </CollectionView.ItemsLayout>
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Grid MinimumHeightRequest="74">
-                        <ctrl:CelCardAccentView />
-                        <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
-                            <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
-                                <Label Text="{Binding Name}"
-                                       Style="{StaticResource CardTitleStyle}"
-                                       LineBreakMode="TailTruncation" />
-                                <Label Text="{Binding WorkoutRoutines.Count, StringFormat='{0} routines'}"
-                                       Style="{StaticResource MutedLabelStyle}" />
-                            </VerticalStackLayout>
-                            <Label Grid.Column="1"
-                                   Text="Select"
-                                   Style="{StaticResource CelWedgeLabelStyle}" />
+        <ctrl:StateViewHost Grid.Row="1"
+                            IsVisible="{Binding HasSelectedCoach}"
+                            State="{Binding CurrentState}"
+                            LoadingText="Loading workout plans..."
+                            EmptyText="No workout plans available from your coach."
+                            ErrorMessage="{Binding ErrorMessage}"
+                            RetryCommand="{Binding LoadWorkoutPlansCommand}">
+            <CollectionView ItemsSource="{Binding WorkoutPlans}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedWorkoutPlan, Mode=TwoWay}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid MinimumHeightRequest="74">
+                            <ctrl:CelCardAccentView />
+                            <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           Style="{StaticResource CardTitleStyle}"
+                                           LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding WorkoutRoutines.Count, StringFormat='{0} routines'}"
+                                           Style="{StaticResource MutedLabelStyle}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="Select"
+                                       Style="{StaticResource CelWedgeLabelStyle}" />
+                            </Grid>
                         </Grid>
-                    </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ctrl:StateViewHost>
 
         <Grid Grid.Row="2"
               ColumnDefinitions="*,*"

@@ -58,7 +58,7 @@ public sealed partial class WorkoutPlanViewModel(ISender sender, INavigationServ
 
         if (ok)
         {
-            CurrentState = HasSelectedCoach ? ViewLoadState.None : ViewLoadState.Empty;
+            CurrentState = HasSelectedCoach && HasData ? ViewLoadState.Success : ViewLoadState.Empty;
         }
     }
 

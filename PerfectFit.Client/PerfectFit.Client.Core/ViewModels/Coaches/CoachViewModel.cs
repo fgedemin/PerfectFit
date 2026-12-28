@@ -45,7 +45,7 @@ public sealed partial class CoachViewModel(ISender sender, INavigationService na
 
         if (ok)
         {
-            CurrentState = ViewLoadState.None;
+            CurrentState = Coaches is { Count: > 0 } ? ViewLoadState.Success: ViewLoadState.Empty;
         }
     }
 

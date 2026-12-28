@@ -43,7 +43,7 @@ public sealed partial class MealPlanViewModel(ISender sender, INavigationService
 
         if (ok)
         {
-            CurrentState = ViewLoadState.None;
+            CurrentState = MealPlanList is { Count: > 0 } ? ViewLoadState.Success : ViewLoadState.Empty;
         }
     }
 

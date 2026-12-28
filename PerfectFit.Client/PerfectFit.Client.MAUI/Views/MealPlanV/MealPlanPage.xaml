@@ -14,45 +14,44 @@
                Style="{StaticResource SectionTitleStyle}"
                Margin="4,4,4,0" />
 
-        <CollectionView Grid.Row="2"
-                        ItemsSource="{Binding MealPlanList}"
-                        SelectionMode="None">
-            <CollectionView.EmptyView>
-                <Border Style="{StaticResource CardBorderStyle}" VerticalOptions="Start">
-                    <Label Text="No meal plans available right now."
-                           Style="{StaticResource MutedLabelStyle}"
-                           HorizontalTextAlignment="Center" />
-                </Border>
-            </CollectionView.EmptyView>
-            <CollectionView.ItemsLayout>
-                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
-            </CollectionView.ItemsLayout>
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Grid MinimumHeightRequest="80">
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer
-                                Command="{Binding Source={x:Reference MealPlanPageRoot}, Path=BindingContext.ViewMealPlanDetailsCommand}"
-                                CommandParameter="{Binding .}" />
-                        </Grid.GestureRecognizers>
-                        <ctrl:CelCardAccentView />
-                        <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
-                            <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
-                                <Label Text="{Binding Name}"
-                                       Style="{StaticResource CardTitleStyle}"
-                                       LineBreakMode="TailTruncation" />
-                                <Label Text="{Binding Description}"
-                                       Style="{StaticResource MutedLabelStyle}"
-                                       LineBreakMode="WordWrap"
-                                       MaxLines="2" />
-                            </VerticalStackLayout>
-                            <Label Grid.Column="1"
-                                   Text="{Binding AverageRatings, StringFormat='★ {0:F1}'}"
-                                   Style="{StaticResource CelWedgeLabelStyle}" />
+        <ctrl:StateViewHost Grid.Row="2"
+                            State="{Binding CurrentState}"
+                            LoadingText="Loading meal plans..."
+                            EmptyText="No meal plans available right now."
+                            ErrorMessage="{Binding ErrorMessage}"
+                            RetryCommand="{Binding LoadMealPlanCommand}">
+            <CollectionView ItemsSource="{Binding MealPlanList}"
+                            SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid MinimumHeightRequest="80">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={x:Reference MealPlanPageRoot}, Path=BindingContext.ViewMealPlanDetailsCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                            <ctrl:CelCardAccentView />
+                            <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           Style="{StaticResource CardTitleStyle}"
+                                           LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Description}"
+                                           Style="{StaticResource MutedLabelStyle}"
+                                           LineBreakMode="WordWrap"
+                                           MaxLines="2" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{Binding AverageRatings, StringFormat='★ {0:F1}'}"
+                                       Style="{StaticResource CelWedgeLabelStyle}" />
+                            </Grid>
                         </Grid>
-                    </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ctrl:StateViewHost>
     </Grid>
 </ContentPage>
