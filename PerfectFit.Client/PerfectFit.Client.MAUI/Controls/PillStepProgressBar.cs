@@ -70,11 +70,15 @@ public sealed class PillStepProgressBar : Grid
             return;
         }
 
-        var total = Math.Clamp(TotalSteps, 1, 20);
-        var done = Math.Clamp(CompletedSteps, 0, total);
+        var rawTotal = int.Max(1, TotalSteps);
+        var rawDone = int.Clamp(CompletedSteps, 0, rawTotal);
+        var pills = int.Min(rawTotal, 50);
+        var done = rawDone == rawTotal ? pills : (int)((long)rawDone * pills / rawTotal);
+        ColumnSpacing = pills > 20 ? 3 : 6;
+
         var ramp = palette.AccentRamp;
 
-        for (var i = 0; i < total; i++)
+        for (var i = 0; i < pills; i++)
         {
             ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
 
@@ -82,7 +86,7 @@ public sealed class PillStepProgressBar : Grid
 
             if (i < done)
             {
-                var frac = total == 1 ? 1f : (float)i / (total - 1);
+                var frac = pills == 1 ? 1f : (float)i / (pills - 1);
                 fill = frac < 0.34f ? ramp[0] : (frac < 0.67f ? ramp[1] : (palette.IsDark ? ramp[3] : ramp[2]));
             }
             else
