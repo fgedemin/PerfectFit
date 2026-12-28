@@ -64,42 +64,44 @@ public sealed class ShellLoadingHost : ContentView
 
         Content = root;
 
-        HandlerChanged += OnHandlerChanged;
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
     }
 
-    private void OnHandlerChanged(object? sender, EventArgs e)
+    private void OnLoaded(object? sender, EventArgs e)
     {
-        if (Handler is not null)
+        var services = Handler?.MauiContext?.Services;
+
+        if (services is null || loadingService is not null)
         {
-            var services = Handler.MauiContext?.Services;
-            if (services is not null && loadingService is null)
-            {
-                loadingService = services.GetService<OverlayLoadingService>();
-                palette = services.GetService<IThemePaletteProvider>();
-
-                if (palette is not null)
-                {
-                    palette.PaletteChanged += OnPaletteChanged;
-                    SyncPalette();
-                }
-
-                if (loadingService is not null)
-                {
-                    loadingService.PropertyChanged += OnLoadingPropertyChanged;
-                    SyncLoadingState();
-                }
-            }
+            return;
         }
-        else
+
+        loadingService = services.GetService<OverlayLoadingService>();
+        palette = services.GetService<IThemePaletteProvider>();
+
+        if (palette is not null)
         {
-            StopAnimation();
-
-            loadingService?.PropertyChanged -= OnLoadingPropertyChanged;
-            loadingService = null;
-
-            palette?.PaletteChanged -= OnPaletteChanged;
-            palette = null;
+            palette.PaletteChanged += OnPaletteChanged;
+            SyncPalette();
         }
+
+        if (loadingService is not null)
+        {
+            loadingService.PropertyChanged += OnLoadingPropertyChanged;
+            SyncLoadingState();
+        }
+    }
+
+    private void OnUnloaded(object? sender, EventArgs e)
+    {
+        StopAnimation();
+
+        loadingService?.PropertyChanged -= OnLoadingPropertyChanged;
+        loadingService = null;
+
+        palette?.PaletteChanged -= OnPaletteChanged;
+        palette = null;
     }
 
     private void OnPaletteChanged(object? sender, EventArgs e)
