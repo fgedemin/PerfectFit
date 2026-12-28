@@ -1,214 +1,104 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
-             x:Name="mealsTodayPage"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.MealsTodayPage"
-             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
-             xmlns:cvt="clr-namespace:PerfectFit.UI.Converters"
-             xmlns:vw="clr-namespace:PerfectFit.UI.Views.MealPlanV"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             xmlns:cvt="clr-namespace:PerfectFit.Client.MAUI.Converters"
+             x:Class="PerfectFit.Client.MAUI.Views.MealsTodayPage"
+             x:Name="MealsTodayRoot"
              Shell.TabBarIsVisible="False"
-             Title="Meals for Today">
+             Title="Meals Today">
     <ContentPage.Resources>
         <ResourceDictionary>
-            <cvt:InverseBoolConverter x:Key="InvertBool"/>
-            <cvt:BoolToStringConverter x:Key="BoolToString" FalseValue="No" TrueValue="Yes"/>
+            <cvt:InverseBoolConverter x:Key="InvertBool" />
+            <cvt:BoolToStringConverter x:Key="MealStatusText" TrueValue="✓ Taken" FalseValue="Tap to Log" />
         </ResourceDictionary>
     </ContentPage.Resources>
-    <ContentPage.Content>
-        <Grid
-            xct:StateLayout.CurrentState="{Binding CurrentState}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-            <xct:StateLayout.StateViews>
-                <xct:StateView
-                    StateKey="Loading"
-                    VerticalOptions="CenterAndExpand"
-                    HorizontalOptions="CenterAndExpand">
-                    <StackLayout>
-                        <ActivityIndicator
-                            IsRunning="True"/>
-                        <Label
-                            Text="Loading Meals for today, please wait..."/>
-                    </StackLayout>
-                </xct:StateView>
-                <xct:StateView
-                    StateKey="Error"
-                    VerticalOptions="CenterAndExpand"
-                    HorizontalOptions="CenterAndExpand">
-                    <StackLayout>
-                        <Label
-                            Text="ERROR!"
-                            FontAttributes="Bold"
-                            HorizontalTextAlignment="Center"
-                            TextColor="Red"
-                            FontSize="Large"/>
-                        <Label
-                            Text="Failed to load meals for today."/>
-                    </StackLayout>
-                </xct:StateView>
-            </xct:StateLayout.StateViews>
 
-            <StackLayout>
-                <Frame
-                    Margin="20"
-                    CornerRadius="10">
-                    <StackLayout>
-                        <CarouselView
-                            CurrentItem="{Binding SelectedMarkedMeal}"
-                            IndicatorView="indicatorView"
-                            EmptyView="(no meals)"
-                            ItemsSource="{Binding MarkedMeals}">
-                            <CarouselView.ItemTemplate>
-                                <DataTemplate>
-                                    <StackLayout>
-                                        <Label
-                                            Text="{Binding Meal.MealType}"
-                                            TextColor="{StaticResource Primary}"
-                                            FontSize="Medium"
-                                            FontAttributes="Bold"
-                                            HorizontalTextAlignment="Center"
-                                            VerticalTextAlignment="Center"/>
-                                        <BoxView
-                                            Color="LightGray"
-                                            HeightRequest="1"/>
-
-                                        <Frame
-                                            CornerRadius="10"
-                                            Margin="5">
-                                            <StackLayout
-                                                Orientation="Horizontal"
-                                                Padding="-7">
-                                                <Label
-                                                    Margin="20, 0"
-                                                    Text="Is Meal Taken Today?"
-                                                    TextColor="Black"/>
-                                                <Label
-                                                    Text="{Binding IsChecked, Converter={StaticResource BoolToString}}"
-                                                    HorizontalOptions="FillAndExpand"
-                                                    HorizontalTextAlignment="Center"
-                                                    FontAttributes="Bold"
-                                                    TextColor="Black"/>
-                                            </StackLayout>
-                                        </Frame>
-
-                                        <Frame
-                                            CornerRadius="10"
-                                            Margin="5"
-                                            Padding="0">
-                                            <ListView
-                                                ItemsSource="{Binding Meal.Servings}"
-                                                Header="{Binding}"
-                                                Footer="{Binding}"
-                                                SelectionMode="None">
-                                                <ListView.HeaderTemplate>
-                                                    <DataTemplate>
-                                                        <Label
-                                                            VerticalTextAlignment="Center"
-                                                            HorizontalTextAlignment="Center"
-                                                            FontAttributes="Bold"
-                                                            TextColor="Black"
-                                                            Text="List of Meals"
-                                                            Margin="10"/>
-                                                    </DataTemplate>
-                                                </ListView.HeaderTemplate>
-                                                <ListView.FooterTemplate>
-                                                    <DataTemplate>
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="2*"/>
-                                                                <ColumnDefinition Width="0.75*"/>
-                                                                <ColumnDefinition Width="1.5*"/>
-                                                            </Grid.ColumnDefinitions>
-                                                            <Label
-                                                                Grid.Column="0"
-                                                                FontSize="Micro"
-                                                                FontAttributes="Bold"
-                                                                VerticalTextAlignment="Center"
-                                                                HorizontalTextAlignment="Center"
-                                                                Margin="10,0"
-                                                                Text="Food"/>
-                                                            <Label
-                                                                Grid.Column="1"
-                                                                FontSize="Micro"
-                                                                HorizontalTextAlignment="Center"
-                                                                VerticalTextAlignment="Center"
-                                                                FontAttributes="Bold"
-                                                                Text="Servings"/>
-                                                            <Label
-                                                                FontSize="Micro"
-                                                                HorizontalTextAlignment="Center"
-                                                                VerticalTextAlignment="Center"
-                                                                FontAttributes="Bold"
-                                                                Grid.Column="2"
-                                                                Text="Calories"/>
-                                                        </Grid>
-                                                    </DataTemplate>
-                                                </ListView.FooterTemplate>
-                                                <ListView.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <ViewCell>
-                                                            <Grid>
-                                                                <Grid.ColumnDefinitions>
-                                                                    <ColumnDefinition Width="2*"/>
-                                                                    <ColumnDefinition Width="0.75*"/>
-                                                                    <ColumnDefinition Width="1.5*"/>
-                                                                </Grid.ColumnDefinitions>
-                                                                <Label
-                                                                    Grid.Column="0"
-                                                                    Text="{Binding Food.Name}"
-                                                                    VerticalTextAlignment="Center"
-                                                                    Margin="10,0"
-                                                                    TextColor="Black"/>
-                                                                <Label
-                                                                    Grid.Column="1"
-                                                                    VerticalTextAlignment="Center"
-                                                                    HorizontalTextAlignment="Center"
-                                                                    TextColor="Black"
-                                                                    Text="{Binding Factor, StringFormat='{0}'}"/>
-                                                                <Label
-                                                                    Grid.Column="2"
-                                                                    VerticalTextAlignment="Center"
-                                                                    HorizontalTextAlignment="Center"
-                                                                    TextColor="Black"
-                                                                    Text="{Binding TotalCalories, StringFormat='{0:N2} cals'}"/>
-                                                            </Grid>
-                                                        </ViewCell>
-                                                    </DataTemplate>
-                                                </ListView.ItemTemplate>
-                                            </ListView>
-                                        </Frame>
-                                        
-                                    </StackLayout>
-                                </DataTemplate>
-                            </CarouselView.ItemTemplate>
-                        </CarouselView>
-                        <IndicatorView
-                            x:Name="indicatorView"
-                            IndicatorColor="LightGray"
-                            SelectedIndicatorColor="DarkGray"
-                            Margin="10"/>
-                    </StackLayout>
-                </Frame>
-                <Grid
-                    HorizontalOptions="FillAndExpand"
-                    Margin="20, 0, 20, 20">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto"/>
-                    </Grid.RowDefinitions>
-                    <Button
-                        IsVisible="{Binding SelectedMarkedMeal.IsChecked, Converter={StaticResource InvertBool}, FallbackValue=False}"
-                        CornerRadius="10"
-                        Text="Record as Meal Taken Today"
-                        Command="{Binding RecordMealTakenTodayCommand}"/>
-                    <Button
-                        IsVisible="{Binding SelectedMarkedMeal.IsChecked, FallbackValue=False}"
-                        CornerRadius="10"
-                        Text="Remove Meal Taken Today"
-                        Command="{Binding RemoveMealTakenTodayCommand}"/>
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="14">
+        <!-- Daily Progress Card with Pill-Step Bar -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}">
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Label Grid.Column="0" Text="Today's Progress" Style="{StaticResource SectionTitleStyle}" />
+                    <Label Grid.Column="1"
+                           Text="{Binding ProgressSummary}"
+                           Style="{StaticResource MutedLabelStyle}"
+                           VerticalTextAlignment="Center" />
                 </Grid>
-            </StackLayout>
-        </Grid>
-        
-    </ContentPage.Content>
+                <ctrl:PillStepProgressBar CompletedSteps="{Binding CompletedCount}"
+                                          TotalSteps="{Binding TotalCount}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Checkable Cel-Shaded Meal Cards -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding MarkedMeals}"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Border Style="{StaticResource CardBorderStyle}" VerticalOptions="Start">
+                    <Label Text="No meals scheduled for today."
+                           Style="{StaticResource MutedLabelStyle}"
+                           HorizontalTextAlignment="Center" />
+                </Border>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid MinimumHeightRequest="84">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={x:Reference MealsTodayRoot}, Path=BindingContext.ToggleMealCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Grid.GestureRecognizers>
+                        <ctrl:CelCardAccentView
+                            IsMuted="{Binding IsChecked, Converter={StaticResource InvertBool}}" />
+                        <Grid ColumnDefinitions="56*,44*" Padding="14,10" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding Meal.MealType}"
+                                       Style="{StaticResource CardTitleStyle}" />
+                                <Label Text="{Binding Meal.SummaryLine}"
+                                       Style="{StaticResource MutedLabelStyle}"
+                                       FontSize="12"
+                                       LineBreakMode="WordWrap"
+                                       MaxLines="2" />
+                                <Label Text="View macros ›"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="{DynamicResource AccentPrimary}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={x:Reference MealsTodayRoot}, Path=BindingContext.ViewMealCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center" HorizontalOptions="End">
+                                <Label Text="{Binding IsChecked, Converter={StaticResource MealStatusText}}"
+                                       Style="{StaticResource CelWedgeLabelStyle}"
+                                       FontSize="13">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsChecked}" Value="False">
+                                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Label Text="{Binding Meal.TotalCalories, StringFormat='{0:F0} kcal'}"
+                                       Style="{StaticResource CelWedgeLabelStyle}"
+                                       FontSize="12">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsChecked}" Value="False">
+                                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource MutedTextLight}, Dark={StaticResource MutedTextDark}}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
 </ContentPage>

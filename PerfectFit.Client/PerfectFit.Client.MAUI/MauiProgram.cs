@@ -5,6 +5,7 @@ using PerfectFit.Client.Core.Abstractions;
 using PerfectFit.Client.Core.ViewModels.Account;
 using PerfectFit.Client.Core.ViewModels.Auth;
 using PerfectFit.Client.Core.ViewModels.Dashboard;
+using PerfectFit.Client.Core.ViewModels.MealPlans;
 using PerfectFit.Client.MAUI.Services;
 using PerfectFit.Client.MAUI.Views;
 using PerfectFit.Client.MAUI.Views.DashboardV;
@@ -44,7 +45,14 @@ public static class MauiProgram
             .Register<EditPersonalInformationViewModel, EditPersonalInformationPage>()
             .Register<RecordBmiViewModel, RecordBmiPage>()
             .Register<AnthropometriesViewModel, BmiPage>()
-            .Register<ActivityViewModel, ActivityPage>();
+            .Register<ActivityViewModel, ActivityPage>()
+            .Register<ActivityViewModel, ActivityPage>()
+            .Register<MealPlanViewModel, MealPlanPage>()
+            .Register<MealPlanDetailsViewModel, MealPlanDetailsPage>()
+            .Register<SelectedMealPlanDetailsViewModel, SelectedMealPlanDetailsPage>()
+            .Register<MealsTodayViewModel, MealsTodayPage>()
+            .Register<MealDetailsViewModel, MealDetailsPage>()
+            .Register<RateMealPlanViewModel, RateMealPlanPage>();
 
         builder.Services.AddSingleton(registry);
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
@@ -63,6 +71,14 @@ public static class MauiProgram
         builder.Services.AddTransient<AnthropometryViewModel>();
         builder.Services.AddTransient<ActivityViewModel>();
         builder.Services.AddTransient<DashboardViewModel>();
+        builder.Services.AddTransient<MealPlanViewModel>();
+        builder.Services.AddTransient<MealPlanMiniViewModel>();
+        builder.Services.AddTransient<MealPlanDetailsViewModel>();
+        builder.Services.AddTransient<MealPlanDetailsControlViewModel>();
+        builder.Services.AddTransient<SelectedMealPlanDetailsViewModel>();
+        builder.Services.AddTransient<MealsTodayViewModel>();
+        builder.Services.AddTransient<MealDetailsViewModel>();
+        builder.Services.AddTransient<RateMealPlanViewModel>();
 
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<RegisterPage>();
@@ -73,6 +89,12 @@ public static class MauiProgram
         builder.Services.AddTransient<RecordBmiPage>();
         builder.Services.AddTransient<BmiPage>();
         builder.Services.AddTransient<ActivityPage>();
+        builder.Services.AddTransient<MealPlanPage>();
+        builder.Services.AddTransient<MealPlanDetailsPage>();
+        builder.Services.AddTransient<SelectedMealPlanDetailsPage>();
+        builder.Services.AddTransient<MealsTodayPage>();
+        builder.Services.AddTransient<MealDetailsPage>();
+        builder.Services.AddTransient<RateMealPlanPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

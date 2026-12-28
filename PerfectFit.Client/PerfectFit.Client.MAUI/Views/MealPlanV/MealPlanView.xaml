@@ -1,75 +1,55 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.MealPlanView"
-             xmlns:cvt="clr-namespace:PerfectFit.UI.Converters">
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             xmlns:cvt="clr-namespace:PerfectFit.Client.MAUI.Converters"
+             x:Class="PerfectFit.Client.MAUI.Views.MealPlanView">
     <ContentView.Resources>
         <ResourceDictionary>
-            <cvt:InverseBoolConverter x:Key="InvertBool"/>
+            <cvt:InverseBoolConverter x:Key="InvertBool" />
         </ResourceDictionary>
     </ContentView.Resources>
-    <ContentView.Content>
-        <StackLayout>
-            <StackLayout>
-                <StackLayout
-                    IsVisible="{Binding HasData}"
-                    Margin="10"
-                    Orientation="Horizontal">
-                    <Grid
-                        HorizontalOptions="FillAndExpand"
-                        Margin="0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="auto"/>
-                            <RowDefinition Height="auto"/>
-                            <RowDefinition Height="auto"/>
-                        </Grid.RowDefinitions>
-                        <BoxView
-                            Grid.Row="1"
-                            Grid.Column="0"
-                            Grid.RowSpan="2"
-                            BackgroundColor="{StaticResource Primary}"/>
-                        <Label
-                            Grid.Row="0"
-                            Grid.Column="0"
-                            Grid.ColumnSpan="2"
-                            TextColor="Black"
-                            FontAttributes="Bold"
-                            Text="{Binding SelectedMealPlanName, StringFormat='{0} (Selected)'}"/>
-                        <Button
-                            CornerRadius="5"
-                            Padding="-5"
-                            Margin="0"
-                            Grid.Row="1"
-                            Grid.Column="1"
-                            Text="Meals Today"
-                            FontAttributes="Bold"
-                            Command="{Binding ViewMealsTodayCommand}"
-                            FontSize="Micro"/>
-                        <Button 
-                            Padding="-5"
-                            Grid.Row="2"
-                            CornerRadius="5"
-                            Margin="0"
-                            Grid.Column="1"
-                            FontSize="Micro"
-                            FontAttributes="Bold"
-                            Command="{Binding ViewSelectedMealPlanCommand}"
-                            Text="View Details"/>
+
+    <Border Style="{StaticResource CardBorderStyle}">
+        <VerticalStackLayout Spacing="12">
+            <Label Text="Active Meal Plan" Style="{StaticResource SectionTitleStyle}" />
+
+            <VerticalStackLayout Spacing="10" IsVisible="{Binding HasData}">
+                <Grid MinimumHeightRequest="76">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ViewSelectedMealPlanCommand}" />
+                    </Grid.GestureRecognizers>
+                    <ctrl:CelCardAccentView />
+                    <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding SelectedMealPlanName}"
+                                   Style="{StaticResource CardTitleStyle}"
+                                   LineBreakMode="TailTruncation" />
+                            <Label Text="Tap to manage, rate, or view weekly schedule"
+                                   Style="{StaticResource MutedLabelStyle}"
+                                   LineBreakMode="WordWrap"
+                                   MaxLines="2" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1"
+                               Text="{Binding AverageRatings, StringFormat='★ {0:F1}'}"
+                               Style="{StaticResource CelWedgeLabelStyle}" />
                     </Grid>
-                </StackLayout>
-            </StackLayout>
-            <StackLayout
-                IsVisible="{Binding HasData, Converter={StaticResource InvertBool}}">
-                <Label
-                    Margin="20"
-                    HorizontalOptions="CenterAndExpand"
-                    VerticalOptions="CenterAndExpand"
-                    Text="You don't have a selected meal plan :("/>
-            </StackLayout>
-        </StackLayout>
-    </ContentView.Content>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Grid.Column="0"
+                            Text="Meals Today"
+                            Command="{Binding ViewMealsTodayCommand}" />
+                    <Button Grid.Column="1"
+                            Text="Plan Details"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding ViewSelectedMealPlanCommand}" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <Label Text="No active meal plan yet. Select one below to start tracking daily meals."
+                   Style="{StaticResource MutedLabelStyle}"
+                   IsVisible="{Binding HasData, Converter={StaticResource InvertBool}}" />
+        </VerticalStackLayout>
+    </Border>
 </ContentView>

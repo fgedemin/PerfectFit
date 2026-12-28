@@ -13,6 +13,10 @@
                       Icon="profile_icon_light.png"
                       Route="DashboardPage"
                       ContentTemplate="{DataTemplate views:DashboardPage}" />
+        <ShellContent Title="Meal Plans"
+                      Icon="meals_icon_light.png"
+                      Route="MealPlanPage"
+                      ContentTemplate="{DataTemplate views:MealPlanPage}" />
         <ShellContent Title="Account"
                       Icon="settings_icon_light.png"
                       Route="AccountPage"

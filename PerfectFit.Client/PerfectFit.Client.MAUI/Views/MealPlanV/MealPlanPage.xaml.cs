@@ -1,23 +1,23 @@
-﻿using PerfectFit.UI.Helpers;
-using PerfectFit.UI.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using PerfectFit.Client.Core.Abstractions;
+using PerfectFit.Client.Core.ViewModels.MealPlans;
 
-using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
+namespace PerfectFit.Client.MAUI.Views;
 
-namespace PerfectFit.UI.Views
+public partial class MealPlanPage : ContentPage
 {
-    [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class MealPlanPage : ContentPage
+    public MealPlanPage(MealPlanViewModel viewModel)
     {
-        public MealPlanPage()
+        InitializeComponent();
+        BindingContext = viewModel;
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is INavigationAware aware)
         {
-            InitializeComponent();
-            BindingContext = ServiceContainer.Instance.GetService<MealPlanViewModel>();
+            await aware.OnNavigatedToAsync();
         }
     }
 }

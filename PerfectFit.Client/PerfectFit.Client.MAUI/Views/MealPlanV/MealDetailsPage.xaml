@@ -1,128 +1,81 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PerfectFit.UI.Views.MealDetailsPage"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             x:Class="PerfectFit.Client.MAUI.Views.MealDetailsPage"
              Shell.TabBarIsVisible="False"
              Title="{Binding Meal.MealType}">
-    <ContentPage.Content>
-        <StackLayout>
-            <Frame
-                CornerRadius="10"
-                Margin="10, 10, 10, 5"
-                Padding="10">
-                <StackLayout
-                    Orientation="Horizontal">
-                    <Label
-                        Margin="10, 0"
-                        Grid.Column="0"
-                        TextColor="#212121"
-                        Text="{Binding Meal.DayOfWeek, StringFormat='Day of Week: {0}'}"/>
-                    <Label
-                        HorizontalOptions="EndAndExpand"
-                        Margin="10, 0"
-                        Grid.Column="1"
-                        TextColor="#212121"
-                        Text="{Binding Meal.TotalCalories, StringFormat='(Total: {0:N2} cal)'}"
-                        HorizontalTextAlignment="Center"/>
-                </StackLayout>
-            </Frame>
-            <Frame
-                CornerRadius="10"
-                Margin="10, 5, 10, 10"
-                Padding="0, 10">
-                <ListView
-                    SelectionMode="None"
-                    ItemsSource="{Binding Meal.Servings}"
-                    Header="{Binding}"
-                    HasUnevenRows="True">
-                    <ListView.HeaderTemplate>
-                        <DataTemplate>
-                            <Grid
-                                Margin="5">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="1.5*"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Label
-                                    Grid.Column="0"
-                                    Text="Food"
-                                    FontSize="Small"
-                                    FontAttributes="Bold"
-                                    TextColor="Black"/>
-                                <Label
-                                    Grid.Column="1"
-                                    Text="Carbs (g)"
-                                    TextColor="Black"
-                                    FontAttributes="Bold"
-                                    FontSize="Small"/>
-                                <Label
-                                    Grid.Column="2"
-                                    Text="Proteins (g)"
-                                    FontSize="Small"
-                                    FontAttributes="Bold"
-                                    TextColor="Black"/>
-                                <Label
-                                    Grid.Column="3"
-                                    Text="Fats (g)"
-                                    FontAttributes="Bold"
-                                    FontSize="Small"
-                                    TextColor="Black"/>
-                            </Grid>
-                        </DataTemplate>
-                    </ListView.HeaderTemplate>
-                    <ListView.ItemTemplate>
-                        <DataTemplate>
-                            <ViewCell>
-                                <StackLayout>
-                                    <Grid
-                                        Margin="5, 5, 5, 0">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="1.5*"/>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
+    <ScrollView>
+        <VerticalStackLayout Spacing="14" Padding="16">
+            <!-- Cel-Shaded Meal Header -->
+            <Grid MinimumHeightRequest="82">
+                <ctrl:CelCardAccentView />
+                <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                        <Label Text="{Binding Meal.MealType}"
+                               Style="{StaticResource PageTitleStyle}"
+                               FontSize="22" />
+                        <Label Text="{Binding Meal.DayOfWeek}"
+                               Style="{StaticResource MutedLabelStyle}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1"
+                           Text="{Binding Meal.TotalCalories, StringFormat='{0:F0} kcal'}"
+                           Style="{StaticResource CelWedgeLabelStyle}"
+                           FontSize="16" />
+                </Grid>
+            </Grid>
 
-                                        <Label
-                                            Grid.Row="0"
-                                            Grid.Column="0"
-                                            Text="{Binding Food.Name}"
-                                            TextColor="#212121"/>
-                                        <Label 
-                                            Grid.Row="0"
-                                            Grid.Column="1"
-                                            TextColor="#212121"
-                                            Text="{Binding Food.Nutrient.Carbohydrates, StringFormat='{0:N2}'}"/>
-                                        <Label 
-                                            Grid.Row="0"
-                                            Grid.Column="2"
-                                            TextColor="#212121"
-                                            Text="{Binding Food.Nutrient.Proteins, StringFormat='{0:N2}'}"/>
-                                        <Label 
-                                            Grid.Row="0"
-                                            Grid.Column="3"
-                                            TextColor="#212121"
-                                            Text="{Binding Food.Nutrient.Fats, StringFormat='{0:N2}'}"/>
-                                    </Grid>
+            <!-- Macro Capsule Pills -->
+            <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
+                <Border Style="{StaticResource BadgePillStyle}" Margin="0,0,8,8">
+                    <Label Text="{Binding Meal.TotalProtein, StringFormat='Protein {0:F0}g'}"
+                           Style="{StaticResource BadgePillLabelStyle}" />
+                </Border>
+                <Border Style="{StaticResource BadgePillStyle}" Margin="0,0,8,8">
+                    <Label Text="{Binding Meal.TotalCarbs, StringFormat='Carbs {0:F0}g'}"
+                           Style="{StaticResource BadgePillLabelStyle}" />
+                </Border>
+                <Border Style="{StaticResource BadgePillStyle}" Margin="0,0,8,8">
+                    <Label Text="{Binding Meal.TotalFats, StringFormat='Fats {0:F0}g'}"
+                           Style="{StaticResource BadgePillLabelStyle}" />
+                </Border>
+            </FlexLayout>
 
-                                    <StackLayout
-                                        HorizontalOptions="Center"
-                                        Orientation="Horizontal"
-                                        Margin="5">
-                                        <Label 
-                                            Text="{Binding Factor, StringFormat='{0} Servings'}"/>
-                                        <Label 
-                                            Text="{Binding TotalCalories, StringFormat='({0:N2} Calories)'}"
-                                            FontAttributes="Italic"/>
-                                    </StackLayout>
-                                </StackLayout>
-                            </ViewCell>
-                        </DataTemplate>
-                    </ListView.ItemTemplate>
-                </ListView>
-            </Frame>
-        </StackLayout>
-    </ContentPage.Content>
+            <!-- Servings List -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Servings" Style="{StaticResource SectionTitleStyle}" />
+                    <BoxView Style="{StaticResource DividerStyle}" />
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Meal.Servings}" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="0,4">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="{Binding Food.Name}"
+                                               Style="{StaticResource CardTitleStyle}"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Style="{StaticResource MutedLabelStyle}" FontSize="12">
+                                            <Label.Text>
+                                                <MultiBinding StringFormat="×{0} · Protein {1:F0}g · Carbs {2:F0}g · Fats {3:F0}g">
+                                                    <Binding Path="Factor" />
+                                                    <Binding Path="TotalProtein" />
+                                                    <Binding Path="TotalCarbs" />
+                                                    <Binding Path="TotalFats" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1"
+                                           Text="{Binding TotalCalories, StringFormat='{0:F0} kcal'}"
+                                           Style="{StaticResource CardTitleStyle}"
+                                           VerticalTextAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

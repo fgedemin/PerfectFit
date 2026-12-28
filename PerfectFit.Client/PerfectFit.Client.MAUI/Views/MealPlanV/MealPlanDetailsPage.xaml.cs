@@ -1,24 +1,12 @@
-﻿using PerfectFit.UI.Helpers;
-using PerfectFit.UI.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using PerfectFit.Client.Core.ViewModels.MealPlans;
 
-using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
+namespace PerfectFit.Client.MAUI.Views;
 
-namespace PerfectFit.UI.Views
+public partial class MealPlanDetailsPage : ContentPage
 {
-    [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class MealPlanDetailsPage : ContentPage
+    public MealPlanDetailsPage(MealPlanDetailsViewModel viewModel)
     {
-        public MealPlanDetailsPage()
-        {
-            InitializeComponent();
-
-            BindingContext = ServiceContainer.Instance.GetService<MealPlanDetailsViewModel>();
-        }
+        InitializeComponent();
+        BindingContext = viewModel;
     }
 }
