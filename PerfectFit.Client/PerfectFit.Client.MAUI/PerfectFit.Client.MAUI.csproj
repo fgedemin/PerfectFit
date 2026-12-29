@@ -10,7 +10,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 
-
+		<UseMaterial3>true</UseMaterial3>
 
 		<!-- Display name -->
 		<ApplicationTitle>PerfectFit</ApplicationTitle>
