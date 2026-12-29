@@ -30,6 +30,7 @@ namespace PerfectFit.API.Controllers
             using var context = contextFactory.CreateDbContext();
 
             var coaches = await context.Coaches
+                .AsSplitQuery()
                 .Include(e => e.Ratings)
                 .Include(e => e.PreferredMealPlans)
                 .ThenInclude(e => e.MealPlan)
@@ -58,6 +59,7 @@ namespace PerfectFit.API.Controllers
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
+                .AsSplitQuery()
                 .Include(e => e.SelectedCoach)
                 .ThenInclude(e => e.Ratings)
                 .Include(e => e.SelectedCoach)
