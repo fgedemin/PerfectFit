@@ -39,6 +39,9 @@ Filter and review logged meals and workout sessions.
 | <picture><img alt="Recent Activities" src="assets/Screenshot_20261229_080514.png" width="240"></picture> |
 
 ## Getting Started
+### Demo App
+Download the Windows (`.zip`) or Android (`.apk`) build from [Releases](https://github.com/fgedemin/PerfectFit/releases) to try the app immediately without setting up the backend locally.
+
 ### Requirements
 - [.NET 11 SDK](https://dotnet.microsoft.com/download) with the `maui` workload
 - Microsoft SQL Server (local instance or remote)
