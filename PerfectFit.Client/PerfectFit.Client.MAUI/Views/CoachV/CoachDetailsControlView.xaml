@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             x:Class="PerfectFit.Client.MAUI.Views.CoachDetailsControlView">
+    <VerticalStackLayout Spacing="14">
+        <!-- Coach Header Cel Card -->
+        <Grid MinimumHeightRequest="88">
+            <ctrl:CelCardAccentView />
+            <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center">
+                    <Label Text="{Binding Coach.PersonalInformation.FullName}"
+                           Style="{StaticResource PageTitleStyle}"
+                           FontSize="20"
+                           LineBreakMode="TailTruncation" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="{Binding Coach.Anthropometry.Height, StringFormat='{0:F0} cm'}"
+                               Style="{StaticResource MutedLabelStyle}" />
+                        <Label Text="{Binding Coach.Anthropometry.Weight, StringFormat='{0:F1} kg'}"
+                               Style="{StaticResource MutedLabelStyle}" />
+                        <Label Text="{Binding Coach.Anthropometry.BMI, StringFormat='BMI {0:F1}'}"
+                               Style="{StaticResource MutedLabelStyle}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+                <Label Grid.Column="1"
+                       Text="{Binding Coach.AverageRatings, StringFormat='★ {0:F1}'}"
+                       Style="{StaticResource CelWedgeLabelStyle}"
+                       FontSize="16" />
+            </Grid>
+        </Grid>
+
+        <Border Style="{StaticResource CardBorderStyle}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Recommended Programs" Style="{StaticResource SectionTitleStyle}" />
+                <BoxView Style="{StaticResource DividerStyle}" />
+                <Button Text="Preferred Meal Plans"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding ViewMealPlansCommand}" />
+                <Button Text="Preferred Workout Plans"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding ViewWorkoutPlansCommand}" />
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>

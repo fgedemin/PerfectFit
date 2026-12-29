@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.Client.MAUI.Views.LoginPage"
+             Style="{StaticResource AuthPageStyle}"
+             Shell.FlyoutBehavior="Disabled"
+             Shell.NavBarIsVisible="False">
+    <ScrollView VerticalOptions="Center">
+        <VerticalStackLayout Spacing="20" Padding="20">
+            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                <Label Text="PerfectFit"
+                       Style="{StaticResource PageTitleStyle}"
+                       FontSize="34"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{DynamicResource AccentPrimary}" />
+                <Label Text="Sign in to track your fitness, meals, and workouts"
+                       Style="{StaticResource MutedLabelStyle}"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Email Address" Style="{StaticResource MutedLabelStyle}" />
+                        <Entry Placeholder="you@example.com"
+                               Keyboard="Email"
+                               Text="{Binding EmailAddress}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Password" Style="{StaticResource MutedLabelStyle}" />
+                        <Entry Placeholder="Enter your password"
+                               IsPassword="True"
+                               Text="{Binding Password}" />
+                    </VerticalStackLayout>
+
+                    <Button Text="Login"
+                            Command="{Binding LoginCommand}"
+                            Margin="0,6,0,0" />
+
+                    <Button Text="Don't have an account? Register"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding RegisterCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

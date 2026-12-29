@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             x:Class="PerfectFit.Client.MAUI.Views.MealDetailsPage"
+             Shell.TabBarIsVisible="False"
+             Title="{Binding Meal.MealType}">
+    <ScrollView>
+        <VerticalStackLayout Spacing="14" Padding="16">
+            <!-- Cel-Shaded Meal Header -->
+            <Grid MinimumHeightRequest="82">
+                <ctrl:CelCardAccentView />
+                <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                        <Label Text="{Binding Meal.MealType}"
+                               Style="{StaticResource PageTitleStyle}"
+                               FontSize="22" />
+                        <Label Text="{Binding Meal.DayOfWeek}"
+                               Style="{StaticResource MutedLabelStyle}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1"
+                           Text="{Binding Meal.TotalCalories, StringFormat='{0:F0} kcal'}"
+                           Style="{StaticResource CelWedgeLabelStyle}"
+                           FontSize="16" />
+                </Grid>
+            </Grid>
+
+            <!-- Macro Capsule Pills -->
+            <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
+                <Border Style="{StaticResource BadgePillStyle}" Margin="0,0,8,8">
+                    <Label Text="{Binding Meal.TotalProtein, StringFormat='Protein {0:F0}g'}"
+                           Style="{StaticResource BadgePillLabelStyle}" />
+                </Border>
+                <Border Style="{StaticResource BadgePillStyle}" Margin="0,0,8,8">
+                    <Label Text="{Binding Meal.TotalCarbs, StringFormat='Carbs {0:F0}g'}"
+                           Style="{StaticResource BadgePillLabelStyle}" />
+                </Border>
+                <Border Style="{StaticResource BadgePillStyle}" Margin="0,0,8,8">
+                    <Label Text="{Binding Meal.TotalFats, StringFormat='Fats {0:F0}g'}"
+                           Style="{StaticResource BadgePillLabelStyle}" />
+                </Border>
+            </FlexLayout>
+
+            <!-- Servings List -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Servings" Style="{StaticResource SectionTitleStyle}" />
+                    <BoxView Style="{StaticResource DividerStyle}" />
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Meal.Servings}" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="0,4">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="{Binding Food.Name}"
+                                               Style="{StaticResource CardTitleStyle}"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Style="{StaticResource MutedLabelStyle}" FontSize="12">
+                                            <Label.Text>
+                                                <MultiBinding StringFormat="×{0} · Protein {1:F0}g · Carbs {2:F0}g · Fats {3:F0}g">
+                                                    <Binding Path="Factor" />
+                                                    <Binding Path="TotalProtein" />
+                                                    <Binding Path="TotalCarbs" />
+                                                    <Binding Path="TotalFats" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1"
+                                           Text="{Binding TotalCalories, StringFormat='{0:F0} kcal'}"
+                                           Style="{StaticResource CardTitleStyle}"
+                                           VerticalTextAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

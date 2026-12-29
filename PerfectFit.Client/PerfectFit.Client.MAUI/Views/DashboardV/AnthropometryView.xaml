@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             xmlns:cvt="clr-namespace:PerfectFit.Client.MAUI.Converters"
+             x:Class="PerfectFit.Client.MAUI.Views.AnthropometryView">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <cvt:InverseBoolConverter x:Key="InvertBool" />
+        </ResourceDictionary>
+    </ContentView.Resources>
+
+    <Border Style="{StaticResource CardBorderStyle}">
+        <VerticalStackLayout Spacing="12">
+            <Label Text="Body Mass Index (BMI)" Style="{StaticResource SectionTitleStyle}" />
+
+            <Grid MinimumHeightRequest="84" IsVisible="{Binding HasData}">
+                <ctrl:CelCardAccentView />
+                <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                        <Label Text="{Binding LatestRecord.BMI, StringFormat='{0:F2} BMI'}"
+                               Style="{StaticResource MetricValueStyle}"
+                               FontSize="24" />
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="{Binding LatestRecord.Height, StringFormat='{0:F1} cm'}"
+                                   Style="{StaticResource MutedLabelStyle}" />
+                            <Label Text="{Binding LatestRecord.Weight, StringFormat='{0:F1} kg'}"
+                                   Style="{StaticResource MutedLabelStyle}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <Label Grid.Column="1"
+                           Text="{Binding LatestRecord.StatusLabel}"
+                           Style="{StaticResource CelWedgeLabelStyle}"
+                           FontSize="15" />
+                </Grid>
+            </Grid>
+
+            <Label Text="No BMI records yet. Record your height and weight to begin tracking."
+                   Style="{StaticResource MutedLabelStyle}"
+                   IsVisible="{Binding HasData, Converter={StaticResource InvertBool}}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        Text="Record BMI"
+                        Command="{Binding RecordBmiCommand}" />
+                <Button Grid.Column="1"
+                        Text="History"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        IsEnabled="{Binding HasData}"
+                        Command="{Binding ViewRecordsCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+    </Border>
+</ContentView>

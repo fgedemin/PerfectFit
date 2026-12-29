@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             xmlns:cvt="clr-namespace:PerfectFit.Client.MAUI.Converters"
+             x:Class="PerfectFit.Client.MAUI.Views.WorkoutSessionPage"
+             Shell.TabBarIsVisible="False"
+             Title="{Binding WorkoutPlanName}">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <cvt:InverseBoolConverter x:Key="InvertBool" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="16">
+        <!-- Pill-Step Progress Bar -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}">
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Workout Progress" Style="{StaticResource SectionTitleStyle}" />
+                    <Label Grid.Column="1" Style="{StaticResource MutedLabelStyle}" VerticalTextAlignment="Center">
+                        <Label.Text>
+                            <MultiBinding StringFormat="Step {0} / {1}">
+                                <Binding Path="WorkoutRoutinePerformedCount" />
+                                <Binding Path="WorkoutRoutineCount" />
+                            </MultiBinding>
+                        </Label.Text>
+                    </Label>
+                </Grid>
+                <ctrl:PillStepProgressBar CompletedSteps="{Binding WorkoutRoutinePerformedCount}"
+                                          TotalSteps="{Binding WorkoutRoutineCount}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Active Routine & Live Timer -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" VerticalOptions="Center">
+            <VerticalStackLayout Spacing="16" HorizontalOptions="Fill">
+                <Label Text="{Binding WorkoutDurationInSeconds, StringFormat='{0}s'}"
+                       Style="{StaticResource MetricValueStyle}"
+                       FontSize="54"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{DynamicResource AccentPrimary}" />
+
+                <Grid MinimumHeightRequest="84" IsVisible="{Binding IsInitialized}">
+                    <ctrl:CelCardAccentView />
+                    <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding CurrentWorkoutRoutine.DisplayName}"
+                                   Style="{StaticResource CardTitleStyle}"
+                                   FontSize="17" />
+                            <Label Text="{Binding CurrentWorkoutRoutine.RoutineType}"
+                                   Style="{StaticResource MutedLabelStyle}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1"
+                               Text="{Binding CurrentWorkoutRoutine.Duration, StringFormat='Target {0}s'}"
+                               Style="{StaticResource CelWedgeLabelStyle}" />
+                    </Grid>
+                </Grid>
+
+                <Label Text="{Binding CurrentWorkoutSets, StringFormat='Sets remaining: {0}'}"
+                       Style="{StaticResource CardTitleStyle}"
+                       HorizontalTextAlignment="Center"
+                       IsVisible="{Binding HasCurrentSets}" />
+
+                <Label Text="Press Start when you're ready to begin this workout session."
+                       Style="{StaticResource MutedLabelStyle}"
+                       HorizontalTextAlignment="Center"
+                       IsVisible="{Binding IsInitialized, Converter={StaticResource InvertBool}}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Button Grid.Row="2"
+                Text="{Binding ButtonText}"
+                Command="{Binding NextRoutineCommand}"
+                HeightRequest="50" />
+    </Grid>
+</ContentPage>

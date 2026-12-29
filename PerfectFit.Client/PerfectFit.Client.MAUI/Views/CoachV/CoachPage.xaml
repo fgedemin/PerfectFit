@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.Client.MAUI.Views.CoachPage"
+             x:Name="CoachPageRoot"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             xmlns:vw="clr-namespace:PerfectFit.Client.MAUI.Views"
+             Title="Coaches">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="14">
+        <vw:SelectedCoachMiniView Grid.Row="0" BindingContext="{Binding SelectedCoachMini}" />
+
+        <Label Grid.Row="1"
+               Text="Available Coaches"
+               Style="{StaticResource SectionTitleStyle}"
+               Margin="4,4,4,0" />
+
+        <ctrl:StateViewHost Grid.Row="2"
+                            State="{Binding CurrentState}"
+                            LoadingText="Loading coaches..."
+                            EmptyText="No coaches available right now."
+                            ErrorMessage="{Binding ErrorMessage}"
+                            RetryCommand="{Binding LoadCoachesCommand}">
+            <CollectionView ItemsSource="{Binding Coaches}"
+                            SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid MinimumHeightRequest="76">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={x:Reference CoachPageRoot}, Path=BindingContext.ViewCoachDetailsCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                            <ctrl:CelCardAccentView />
+                            <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding PersonalInformation.FullName}"
+                                           Style="{StaticResource CardTitleStyle}"
+                                           LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Anthropometry.BMI, StringFormat='BMI {0:F1} · Tap for plans'}"
+                                           Style="{StaticResource MutedLabelStyle}"
+                                           LineBreakMode="WordWrap"
+                                           MaxLines="2" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{Binding AverageRatings, StringFormat='★ {0:F1}'}"
+                                       Style="{StaticResource CelWedgeLabelStyle}" />
+                            </Grid>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ctrl:StateViewHost>
+    </Grid>
+</ContentPage>

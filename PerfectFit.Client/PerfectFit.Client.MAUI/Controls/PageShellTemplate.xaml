@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:controls="clr-namespace:PerfectFit.Client.MAUI.Controls"
+                    x:Class="PerfectFit.Client.MAUI.Controls.PageShellTemplate">
+
+    <ControlTemplate x:Key="PerfectFitPageShellTemplate">
+        <Grid BackgroundColor="{AppThemeBinding Light={StaticResource ShellBackgroundLight}, Dark={StaticResource ShellBackgroundDark}}">
+            <Grid MaximumWidthRequest="760"
+                  HorizontalOptions="Fill"
+                  VerticalOptions="Fill">
+                <ContentPresenter />
+            </Grid>
+            <controls:ShellToastHost ZIndex="90" />
+            <controls:ShellLoadingHost ZIndex="100" />
+        </Grid>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="PerfectFitAuthPageShellTemplate">
+        <Grid BackgroundColor="{AppThemeBinding Light={StaticResource ShellBackgroundLight}, Dark={StaticResource ShellBackgroundDark}}">
+            <Grid MaximumWidthRequest="460"
+                  HorizontalOptions="Fill"
+                  VerticalOptions="Fill">
+                <ContentPresenter />
+            </Grid>
+            <controls:ShellToastHost ZIndex="90" />
+            <controls:ShellLoadingHost ZIndex="100" />
+        </Grid>
+    </ControlTemplate>
+
+</ResourceDictionary>

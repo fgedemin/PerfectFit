@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             x:Class="PerfectFit.Client.MAUI.Views.DashboardV.ActivityPage"
+             Title="Recent Activities"
+             Shell.TabBarIsVisible="False">
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="14">
+        <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                    <Label Text="Activity Date" Style="{StaticResource MutedLabelStyle}" />
+                    <DatePicker Date="{Binding ActivityDate}"
+                                MaximumDate="{x:Static sys:DateTime.Today}"
+                                HeightRequest="44"
+                                HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1"
+                        Text="Filter"
+                        VerticalOptions="End"
+                        Command="{Binding ViewActivitiesCommand}" />
+            </Grid>
+        </Border>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Activities}"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Border Style="{StaticResource CardBorderStyle}" VerticalOptions="Start">
+                    <Label Text="No activities recorded on this date."
+                           Style="{StaticResource MutedLabelStyle}"
+                           HorizontalTextAlignment="Center" />
+                </Border>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid MinimumHeightRequest="76">
+                        <ctrl:CelCardAccentView />
+                        <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding DisplayTitle}"
+                                       Style="{StaticResource CardTitleStyle}"
+                                       LineBreakMode="WordWrap"
+                                       MaxLines="2" />
+                                <Label Text="{Binding DisplaySubtitle}"
+                                       Style="{StaticResource MutedLabelStyle}"
+                                       LineBreakMode="WordWrap"
+                                       MaxLines="2" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="{Binding DisplayBadge}"
+                                   Style="{StaticResource CelWedgeLabelStyle}" />
+                        </Grid>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
