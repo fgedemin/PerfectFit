@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             xmlns:cvt="clr-namespace:PerfectFit.Client.MAUI.Converters"
+             x:Class="PerfectFit.Client.MAUI.Views.SelectedCoachMiniView">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <cvt:InverseBoolConverter x:Key="InvertBool" />
+        </ResourceDictionary>
+    </ContentView.Resources>
+
+    <Border Style="{StaticResource CardBorderStyle}">
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Active Coach" Style="{StaticResource SectionTitleStyle}" />
+
+            <Grid MinimumHeightRequest="76" IsVisible="{Binding HasData}">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ViewSelectedCoachCommand}" />
+                </Grid.GestureRecognizers>
+                <ctrl:CelCardAccentView />
+                <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                        <Label Text="{Binding SelectedCoach.PersonalInformation.FullName}"
+                               Style="{StaticResource CardTitleStyle}"
+                               LineBreakMode="TailTruncation" />
+                        <Label Text="Tap to manage, rate, or view plans"
+                               Style="{StaticResource MutedLabelStyle}"
+                               LineBreakMode="WordWrap"
+                               MaxLines="2" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1"
+                           Text="{Binding SelectedCoach.AverageRatings, StringFormat='★ {0:F1}'}"
+                           Style="{StaticResource CelWedgeLabelStyle}" />
+                </Grid>
+            </Grid>
+
+            <Label Text="No coach selected yet. Pick a coach below to unlock preferred workout plans."
+                   Style="{StaticResource MutedLabelStyle}"
+                   IsVisible="{Binding HasData, Converter={StaticResource InvertBool}}" />
+        </VerticalStackLayout>
+    </Border>
+</ContentView>

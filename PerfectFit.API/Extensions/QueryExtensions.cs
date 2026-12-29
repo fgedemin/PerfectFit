@@ -23,13 +23,12 @@ namespace PerfectFit.API.Extensions
         public static async Task<Account> GetByRefreshTokenAsync(this IQueryable<Account> query, string refreshToken, CancellationToken cancellationToken = default)
             => await query
             .FirstOrDefaultAsync(e => e.RefreshTokens
-            .Any(t => t.Value == refreshToken), 
+            .Any(t => t.Value == refreshToken),
                 cancellationToken);
 
-        public static async Task<Account> GetByLoginCredentialsAsync(this IQueryable<Account> query, string emailAddress, string password, CancellationToken cancellationToken = default)
+        public static async Task<Account> GetByEmailAddressAsync(this IQueryable<Account> query, string emailAddress, CancellationToken cancellationToken = default)
             => await query
-            .FirstOrDefaultAsync(e => e.EmailAddress == emailAddress.Trim() && e.Password == password.Trim(),
-                cancellationToken);
+            .FirstOrDefaultAsync(e => e.EmailAddress == emailAddress.Trim(), cancellationToken);
 
         public static async Task<bool> IsEmailAddressRegisteredAsync(this IQueryable<Account> query, string emailAddress, CancellationToken cancellationToken = default)
             => await query
@@ -39,6 +38,6 @@ namespace PerfectFit.API.Extensions
         public static Meal GetByMealType(this IEnumerable<Meal> query, int mealType)
             => query
             .FirstOrDefault(e => e.MealType == (MealType)mealType);
-        
+
     }
 }

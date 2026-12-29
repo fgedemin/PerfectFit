@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.Client.MAUI.Views.DashboardPage"
+             xmlns:cvt="clr-namespace:PerfectFit.Client.MAUI.Converters"
+             xmlns:vw="clr-namespace:PerfectFit.Client.MAUI.Views"
+             Title="Dashboard">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <cvt:InverseBoolConverter x:Key="InvertBool" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="14" Padding="16">
+            <vw:PersonalInformationView BindingContext="{Binding PersonalInfo}" />
+            <vw:AnthropometryView BindingContext="{Binding Anthropometry}" />
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Today's Meals" Style="{StaticResource SectionTitleStyle}" />
+                    <Label Text="Select a Meal Plan to start tracking meals taken today."
+                           Style="{StaticResource MutedLabelStyle}"
+                           IsVisible="{Binding HasMealPlanSelected, Converter={StaticResource InvertBool}}" />
+                    <Button Text="View Meals for Today"
+                            IsVisible="{Binding HasMealPlanSelected}"
+                            Command="{Binding ViewMealsTodayCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Activity Log" Style="{StaticResource SectionTitleStyle}" />
+                    <Label Text="Review meals and workout sessions logged by date."
+                           Style="{StaticResource MutedLabelStyle}" />
+                    <Button Text="View Recent Activities"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding ViewActivitiesCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

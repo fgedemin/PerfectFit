@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.Client.MAUI.Views.SelectedMealPlanDetailsPage"
+             xmlns:vw="clr-namespace:PerfectFit.Client.MAUI.Views"
+             Shell.TabBarIsVisible="False"
+             Title="{Binding MealPlan.Name}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Rate" Order="Secondary" Command="{Binding RateMealPlanCommand}" />
+        <ToolbarItem Text="Remove Meal Plan" Order="Secondary" Command="{Binding RemoveMealPlanCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="14" Padding="16">
+            <vw:MealPlanDetailsControlView BindingContext="{Binding Details}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        Text="Rate Plan"
+                        Command="{Binding RateMealPlanCommand}" />
+                <Button Grid.Column="1"
+                        Text="Remove Plan"
+                        Style="{StaticResource DangerButtonStyle}"
+                        Command="{Binding RemoveMealPlanCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

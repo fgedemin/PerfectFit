@@ -18,7 +18,9 @@ using PerfectFit.API.Models;
 using PerfectFit.API.Contracts;
 using PerfectFit.API.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.OpenApi.Models;
+using PerfectFit.Domain.Entities.Accounts;
 
 namespace PerfectFit.API
 {
@@ -39,6 +41,7 @@ namespace PerfectFit.API
             services.AddSingleton(jwtSettings);
             services.AddSingleton<ITokenValidator, TokenValidator>();
             services.AddSingleton<ITokenGenerator, TokenGenerator>();
+            services.AddSingleton<IPasswordHasher<Account>, PasswordHasher<Account>>();
             services.AddPersistenceLayer(Configuration);
 
             services.AddAuthentication(options =>

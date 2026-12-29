@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:PerfectFit.Client.MAUI.Views"
+       x:Class="PerfectFit.Client.MAUI.AppShell"
+       Shell.FlyoutBehavior="Disabled">
+
+    <ShellContent Route="LoginPage"
+                  ContentTemplate="{DataTemplate views:LoginPage}" />
+
+    <TabBar Route="MainTabs">
+        <ShellContent Title="Dashboard"
+                      Icon="profile_icon_light.png"
+                      Route="DashboardPage"
+                      ContentTemplate="{DataTemplate views:DashboardPage}" />
+        <ShellContent Title="Meal Plans"
+                      Icon="meals_icon_light.png"
+                      Route="MealPlanPage"
+                      ContentTemplate="{DataTemplate views:MealPlanPage}" />
+        <ShellContent Title="Workouts"
+                      Icon="workout_icon_light.png"
+                      Route="WorkoutPlanPage"
+                      ContentTemplate="{DataTemplate views:WorkoutPlanPage}" />
+        <ShellContent Title="Coaches"
+                      Icon="coaches_icon_light.png"
+                      Route="CoachPage"
+                      ContentTemplate="{DataTemplate views:CoachPage}" />
+        <ShellContent Title="Account"
+                      Icon="settings_icon_light.png"
+                      Route="AccountPage"
+                      ContentTemplate="{DataTemplate views:AccountPage}" />
+    </TabBar>
+
+</Shell>

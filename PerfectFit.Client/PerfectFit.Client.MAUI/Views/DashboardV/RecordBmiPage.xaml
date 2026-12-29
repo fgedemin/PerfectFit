@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.Client.MAUI.Views.RecordBmiPage"
+             Shell.TabBarIsVisible="False"
+             Title="Record BMI">
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="16">
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Body Measurements" Style="{StaticResource SectionTitleStyle}" />
+                    <BoxView Style="{StaticResource DividerStyle}" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Height (cm)" Style="{StaticResource MutedLabelStyle}" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+                            <Entry Grid.Column="0"
+                                   Keyboard="Numeric"
+                                   Text="{Binding Height, Mode=TwoWay}"
+                                   Placeholder="Height in cm" />
+                            <Stepper Grid.Column="1"
+                                     Minimum="50"
+                                     Maximum="260"
+                                     Increment="1"
+                                     Value="{Binding Height, Mode=TwoWay}"
+                                     VerticalOptions="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Weight (kg)" Style="{StaticResource MutedLabelStyle}" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+                            <Entry Grid.Column="0"
+                                   Keyboard="Numeric"
+                                   Text="{Binding Weight, Mode=TwoWay}"
+                                   Placeholder="Weight in kg" />
+                            <Stepper Grid.Column="1"
+                                     Minimum="20"
+                                     Maximum="300"
+                                     Increment="0.5"
+                                     Value="{Binding Weight, Mode=TwoWay}"
+                                     VerticalOptions="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <Button Text="Save BMI Record"
+                            Command="{Binding RecordCommand}"
+                            Margin="0,6,0,0" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

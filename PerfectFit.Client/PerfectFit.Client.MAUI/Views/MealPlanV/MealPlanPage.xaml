@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PerfectFit.Client.MAUI.Views.MealPlanPage"
+             x:Name="MealPlanPageRoot"
+             xmlns:vw="clr-namespace:PerfectFit.Client.MAUI.Views"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             Title="Meal Plans">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="14">
+        <vw:MealPlanView Grid.Row="0" BindingContext="{Binding SelectedMealPlanMini}" />
+
+        <Label Grid.Row="1"
+               Text="Available Meal Plans"
+               Style="{StaticResource SectionTitleStyle}"
+               Margin="4,4,4,0" />
+
+        <ctrl:StateViewHost Grid.Row="2"
+                            State="{Binding CurrentState}"
+                            LoadingText="Loading meal plans..."
+                            EmptyText="No meal plans available right now."
+                            ErrorMessage="{Binding ErrorMessage}"
+                            RetryCommand="{Binding LoadMealPlanCommand}">
+            <CollectionView ItemsSource="{Binding MealPlanList}"
+                            SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid MinimumHeightRequest="80">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={x:Reference MealPlanPageRoot}, Path=BindingContext.ViewMealPlanDetailsCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                            <ctrl:CelCardAccentView />
+                            <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           Style="{StaticResource CardTitleStyle}"
+                                           LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Description}"
+                                           Style="{StaticResource MutedLabelStyle}"
+                                           LineBreakMode="WordWrap"
+                                           MaxLines="2" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{Binding AverageRatings, StringFormat='★ {0:F1}'}"
+                                       Style="{StaticResource CelWedgeLabelStyle}" />
+                            </Grid>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ctrl:StateViewHost>
+    </Grid>
+</ContentPage>

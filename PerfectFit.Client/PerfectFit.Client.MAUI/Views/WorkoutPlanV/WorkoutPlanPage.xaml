@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ctrl="clr-namespace:PerfectFit.Client.MAUI.Controls"
+             xmlns:cvt="clr-namespace:PerfectFit.Client.MAUI.Converters"
+             x:Class="PerfectFit.Client.MAUI.Views.WorkoutPlanPage"
+             Title="Workout Plans">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <cvt:InverseBoolConverter x:Key="InvertBool" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="14">
+        <Border Grid.Row="0"
+                Style="{StaticResource CardBorderStyle}"
+                IsVisible="{Binding HasSelectedCoach, Converter={StaticResource InvertBool}}">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Coach Required" Style="{StaticResource SectionTitleStyle}" />
+                <Label Text="{Binding ErrorMessage}" Style="{StaticResource MutedLabelStyle}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <ctrl:StateViewHost Grid.Row="1"
+                            IsVisible="{Binding HasSelectedCoach}"
+                            State="{Binding CurrentState}"
+                            LoadingText="Loading workout plans..."
+                            EmptyText="No workout plans available from your coach."
+                            ErrorMessage="{Binding ErrorMessage}"
+                            RetryCommand="{Binding LoadWorkoutPlansCommand}">
+            <CollectionView ItemsSource="{Binding WorkoutPlans}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedWorkoutPlan, Mode=TwoWay}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid MinimumHeightRequest="74">
+                            <ctrl:CelCardAccentView />
+                            <Grid ColumnDefinitions="56*,44*" Padding="16,12" ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           Style="{StaticResource CardTitleStyle}"
+                                           LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding WorkoutRoutines.Count, StringFormat='{0} routines'}"
+                                           Style="{StaticResource MutedLabelStyle}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="Select"
+                                       Style="{StaticResource CelWedgeLabelStyle}" />
+                            </Grid>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ctrl:StateViewHost>
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="10"
+              IsVisible="{Binding HasData}">
+            <Button Grid.Column="0"
+                    Text="View Details"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Command="{Binding ViewWorkoutPlanDetailsCommand}" />
+            <Button Grid.Column="1"
+                    Text="Start Session"
+                    Command="{Binding StartWorkoutSessionCommand}" />
+        </Grid>
+    </Grid>
+</ContentPage>

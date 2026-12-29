@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+             x:Class="PerfectFit.Client.MAUI.Views.EditPersonalInformationPage"
+             Shell.TabBarIsVisible="False"
+             Title="Edit Personal Info">
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="16">
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Profile Details" Style="{StaticResource SectionTitleStyle}" />
+                    <BoxView Style="{StaticResource DividerStyle}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Full Name" Style="{StaticResource MutedLabelStyle}" />
+                        <Entry Placeholder="Full Name" Text="{Binding FullName}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Gender" Style="{StaticResource MutedLabelStyle}" />
+                            <Picker ItemsSource="{Binding GenderList, Mode=OneTime}"
+                                    ItemDisplayBinding="{Binding Name}"
+                                    SelectedItem="{Binding SelectedGender}"
+                                    HeightRequest="44" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Birth Date" Style="{StaticResource MutedLabelStyle}" />
+                            <DatePicker Date="{Binding BirthDate}"
+                                        MaximumDate="{x:Static sys:DateTime.Today}"
+                                        HeightRequest="44"
+                                        HorizontalOptions="Fill" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Button Text="Save Changes"
+                            Command="{Binding SaveChangesCommand}"
+                            Margin="0,6,0,0" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

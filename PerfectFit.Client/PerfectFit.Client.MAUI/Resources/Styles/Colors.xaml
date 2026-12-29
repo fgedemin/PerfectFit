@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Compatibility fallback accent ramp (Forest Green -> Yellow-Green) -->
+    <Color x:Key="DefaultAccentDeep">#14532D</Color>
+    <Color x:Key="DefaultAccentPrimary">#1B6B3A</Color>
+    <Color x:Key="DefaultAccentMid">#4D9A2A</Color>
+    <Color x:Key="DefaultAccentLight">#A3D929</Color>
+
+    <!-- Dynamic accent keys (updated live from OS accent by PlatformThemePaletteProvider) -->
+    <Color x:Key="AccentDeep">#14532D</Color>
+    <Color x:Key="AccentPrimary">#1B6B3A</Color>
+    <Color x:Key="AccentMid">#4D9A2A</Color>
+    <Color x:Key="AccentLight">#A3D929</Color>
+    <Color x:Key="CelWedgeSolid">#1B6B3A</Color>
+    <Color x:Key="CelWedgeText">#FFFFFF</Color>
+    <Color x:Key="PillBackground">#1B6B3A</Color>
+    <Color x:Key="PillText">#FFFFFF</Color>
+
+    <!-- Light theme colors -->
+    <Color x:Key="ShellBackgroundLight">#F4F6F5</Color>
+    <Color x:Key="CardBackgroundLight">#FFFFFF</Color>
+    <Color x:Key="CelCardBackgroundLight">#FFFFFF</Color>
+    <Color x:Key="LoadingCardBackgroundLight">#FFFFFF</Color>
+    <Color x:Key="CardBorderLight">#E4E4E7</Color>
+    <Color x:Key="PrimaryTextLight">#111827</Color>
+    <Color x:Key="MutedTextLight">#6B7280</Color>
+    <Color x:Key="InputBackgroundLight">#FFFFFF</Color>
+    <Color x:Key="InputBorderLight">#D4D4D8</Color>
+    <Color x:Key="DividerColorLight">#E4E4E7</Color>
+    <Color x:Key="DangerColorLight">#DC2626</Color>
+    <Color x:Key="InactiveStarColorLight">#D4D4D8</Color>
+    <Color x:Key="ToastCardBackgroundLight">#FFFFFF</Color>
+    <Color x:Key="ToastCardBorderLight">#E4E4E7</Color>
+    <Color x:Key="NeutralBand0Light">#F4F4F5</Color>
+    <Color x:Key="NeutralBand1Light">#EAECEF</Color>
+    <Color x:Key="NeutralBand2Light">#DFE3E8</Color>
+    <Color x:Key="NeutralBand3Light">#D4D8DF</Color>
+
+    <!-- Dark theme colors -->
+    <Color x:Key="ShellBackgroundDark">#09090B</Color>
+    <Color x:Key="CardBackgroundDark">#111215</Color>
+    <Color x:Key="CelCardBackgroundDark">#16181D</Color>
+    <Color x:Key="LoadingCardBackgroundDark">#14161B</Color>
+    <Color x:Key="CardBorderDark">#27272A</Color>
+    <Color x:Key="PrimaryTextDark">#FAFAFA</Color>
+    <Color x:Key="MutedTextDark">#A1A1AA</Color>
+    <Color x:Key="InputBackgroundDark">#18181B</Color>
+    <Color x:Key="InputBorderDark">#3F3F46</Color>
+    <Color x:Key="DividerColorDark">#27272A</Color>
+    <Color x:Key="DangerColorDark">#F87171</Color>
+    <Color x:Key="InactiveStarColorDark">#3F3F46</Color>
+    <Color x:Key="ToastCardBackgroundDark">#18181B</Color>
+    <Color x:Key="ToastCardBorderDark">#3F3F46</Color>
+    <Color x:Key="NeutralBand0Dark">#1B1D24</Color>
+    <Color x:Key="NeutralBand1Dark">#22252E</Color>
+    <Color x:Key="NeutralBand2Dark">#292D38</Color>
+    <Color x:Key="NeutralBand3Dark">#323746</Color>
+
+    <!-- Shared overlay/toast/button colors -->
+    <Color x:Key="OverlayScrim">#80000000</Color>
+    <Color x:Key="ToastInfoColor">#2563EB</Color>
+    <Color x:Key="OnAccentText">#FFFFFF</Color>
+
+</ResourceDictionary>

@@ -1,10 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PerfectFit.API.Contracts;
 using PerfectFit.API.Extensions;
 using PerfectFit.API.Models;
+using PerfectFit.API.Models.Account;
 using PerfectFit.API.Models.Requests.Account;
 using PerfectFit.API.Services;
 using PerfectFit.Domain.Entities.Accounts;
@@ -31,22 +33,28 @@ namespace PerfectFit.API.Controllers
     {
         private readonly ITokenGenerator tokenGenerator;
         private readonly ITokenValidator tokenValidator;
+        private readonly IPasswordHasher<Account> passwordHasher;
 
         public AccountController(
             IDbContextFactory<PerfectFitContext> contextFactory,
             ITokenGenerator tokenGenerator,
-            ITokenValidator tokenValidator)
+            ITokenValidator tokenValidator,
+            IPasswordHasher<Account> passwordHasher)
             : base(contextFactory)
         {
             this.tokenGenerator = tokenGenerator;
             this.tokenValidator = tokenValidator;
+            this.passwordHasher = passwordHasher;
         }
 
         #region Authentication Routes
         [HttpGet("verify")]
-        public IActionResult VerifyAsync()
+        public async Task<IActionResult> VerifyAsync(CancellationToken cancellationToken = default)
         {
-            return Ok();
+            using var context = contextFactory.CreateDbContext();
+            var exists = await context.Accounts.AnyAsync(e => e.ID == AccountID, cancellationToken);
+
+            return exists ? Ok() : Unauthorized();
         }
 
         [HttpPost("register")]
@@ -61,7 +69,10 @@ namespace PerfectFit.API.Controllers
             if (isEmailAddressRegistered)
                 return BadRequest(new ErrorResponse("E-Mail Address is already Registered!"));
 
-            var account = (model.EmailAddress, model.Password, (model.FullName, model.Gender, model.BirthDate));
+            Account account = (model.EmailAddress, model.Password, (model.FullName, model.Gender, model.BirthDate));
+            account.Password = passwordHasher.HashPassword(account, model.Password.Trim());
+
+
 
             context.Accounts.Add(account);
 
@@ -77,9 +88,9 @@ namespace PerfectFit.API.Controllers
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
-                .GetByLoginCredentialsAsync(model.EmailAddress, model.Password, cancellationToken);
+                .GetByEmailAddressAsync(model.EmailAddress, cancellationToken);
 
-            if (account == null)
+            if (account == null || passwordHasher.VerifyHashedPassword(account, account.Password, model.Password.Trim()) == PasswordVerificationResult.Failed)
                 return BadRequest(new ErrorResponse("Invalid Login Credentials!"));
 
             var accessToken = tokenGenerator.GenerateAccessToken(account.ID);
@@ -147,7 +158,7 @@ namespace PerfectFit.API.Controllers
                 .Include(e => e.Anthropometries)
                 .GetAsync(AccountID, cancellationToken);
 
-            return Ok(account);
+            return Ok(AccountResponse.FromAccount(account));
         }
 
         [HttpPut]
@@ -158,10 +169,10 @@ namespace PerfectFit.API.Controllers
             var account = await context.Accounts
                 .GetAsync(AccountID, cancellationToken);
 
-            if (!account.IsPasswordMatch(model.OldPassword))
+            if (passwordHasher.VerifyHashedPassword(account, account.Password, model.OldPassword.Trim()) == PasswordVerificationResult.Failed)
                 return BadRequest(new ErrorResponse("Current Password does not match with the Password entered!"));
 
-            account.Password = model.NewPassword;
+            account.Password = passwordHasher.HashPassword(account, model.NewPassword.Trim());
 
             await context.SaveChangesAsync(cancellationToken);
 
@@ -170,7 +181,7 @@ namespace PerfectFit.API.Controllers
 
         [HttpPut("personalinfo")]
         public async Task<IActionResult> UpdatePersonalInformationAsync([FromBody]UpdatePersonalInformationModel model, CancellationToken cancellationToken = default)
-        { 
+        {
             using var context = contextFactory.CreateDbContext();
 
             var account = await context.Accounts
