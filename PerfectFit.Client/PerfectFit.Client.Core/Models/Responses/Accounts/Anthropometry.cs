@@ -14,7 +14,7 @@ public sealed class Anthropometry
     public DateTime DateRecorded { get; set; }
 
     [JsonIgnore]
-    public double BMI => Height > 0 ? Weight / (Height * Weight * 0.0001) : 0;
+    public double BMI => Height > 0 ? Weight / (Height * Height * 0.0001) : 0;
 
     [JsonIgnore]
     public string StausLabel => BMI switch
